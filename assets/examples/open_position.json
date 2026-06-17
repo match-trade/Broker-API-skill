@@ -1,0 +1,9 @@
+{
+  "login": "149937",
+  "symbol": "EURUSD",
+  "orderSide": "BUY",
+  "volume": 0.10,
+  "stopLoss": null,
+  "takeProfit": null,
+  "comment": "opened via broker-api-v2"
+}

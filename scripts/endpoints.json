@@ -1,0 +1,2283 @@
+[
+  {
+    "section": "balance-operations",
+    "operationId": "credit-in",
+    "method": "POST",
+    "path": "/v1/trading-accounts/{tradingAccountLogin}/credit-in",
+    "summary": "Increases the trading account credit by the specified amount.",
+    "query": [],
+    "body": [
+      {
+        "name": "amount",
+        "type": "number",
+        "required": true,
+        "example": "100"
+      },
+      {
+        "name": "comment",
+        "type": "string",
+        "required": false,
+        "example": "test"
+      }
+    ],
+    "successCodes": [
+      204
+    ],
+    "errorCodes": [
+      400,
+      401,
+      403,
+      500
+    ]
+  },
+  {
+    "section": "balance-operations",
+    "operationId": "credit-out",
+    "method": "POST",
+    "path": "/v1/trading-accounts/{tradingAccountLogin}/credit-out",
+    "summary": "Decreases the trading account credit by the specified amount.",
+    "query": [],
+    "body": [
+      {
+        "name": "amount",
+        "type": "number",
+        "required": true,
+        "example": 123
+      },
+      {
+        "name": "comment",
+        "type": "string",
+        "required": false,
+        "example": "test"
+      }
+    ],
+    "successCodes": [
+      204
+    ],
+    "errorCodes": [
+      400,
+      401,
+      403,
+      500
+    ]
+  },
+  {
+    "section": "balance-operations",
+    "operationId": "deposit",
+    "method": "POST",
+    "path": "/v1/trading-accounts/{tradingAccountLogin}/deposit",
+    "summary": "Credits the trading account balance by the specified amount.",
+    "query": [],
+    "body": [
+      {
+        "name": "amount",
+        "type": "number",
+        "required": true,
+        "example": 123
+      },
+      {
+        "name": "comment",
+        "type": "string",
+        "required": false,
+        "example": "test"
+      },
+      {
+        "name": "additionalType",
+        "type": "string",
+        "required": false,
+        "example": "NONE",
+        "desc": "Type of financial operation"
+      }
+    ],
+    "successCodes": [
+      204
+    ],
+    "errorCodes": [
+      400,
+      401,
+      403,
+      500
+    ]
+  },
+  {
+    "section": "balance-operations",
+    "operationId": "withdraw",
+    "method": "POST",
+    "path": "/v1/trading-accounts/{tradingAccountLogin}/withdraw",
+    "summary": "Debits the trading account balance by the specified amount.",
+    "query": [],
+    "body": [
+      {
+        "name": "amount",
+        "type": "number",
+        "required": true,
+        "example": 1
+      },
+      {
+        "name": "comment",
+        "type": "string",
+        "required": false,
+        "example": "test"
+      },
+      {
+        "name": "additionalType",
+        "type": "string",
+        "required": false,
+        "example": "NONE",
+        "desc": "Type of financial operation"
+      }
+    ],
+    "successCodes": [
+      204
+    ],
+    "errorCodes": [
+      400,
+      401,
+      403,
+      500
+    ]
+  },
+  {
+    "section": "prediction-market",
+    "operationId": "get-bet-by-uuid",
+    "method": "GET",
+    "path": "/v1/bets/{uuid}",
+    "summary": "Returns full metadata for a single Bet, identified by its UUID. Use this endpoint to build a detail or event view in your project - for example, displaying the event title, description, category, and ",
+    "query": [],
+    "body": [],
+    "successCodes": [
+      200
+    ],
+    "errorCodes": [
+      400,
+      401,
+      403,
+      500
+    ]
+  },
+  {
+    "section": "prediction-market",
+    "operationId": "get-bet-outcomes",
+    "method": "GET",
+    "path": "/v1/bets/{uuid}/outcomes",
+    "summary": "Returns the list of possible outcomes for a specific Bet. Each outcome includes the names of its corresponding YES and NO trading instruments in the engine, allowing your project to directly link an o",
+    "query": [],
+    "body": [],
+    "successCodes": [
+      200
+    ],
+    "errorCodes": [
+      400,
+      401,
+      403,
+      500
+    ]
+  },
+  {
+    "section": "prediction-market",
+    "operationId": "get-bets",
+    "method": "GET",
+    "path": "/v1/bets",
+    "summary": "<span style=\"color:rgba(20, 23, 25, 0.84);background-color:rgb(255, 255, 255)\">Returns a paginated list of Bets (events) available on the platform. Results can be filtered by status to show only curre",
+    "query": [
+      {
+        "name": "page",
+        "type": "integer",
+        "required": false,
+        "example": "0",
+        "desc": "Page number to retrieve (zero-based or one-based depending on your configuration).",
+        "format": "int32"
+      },
+      {
+        "name": "size",
+        "type": "integer",
+        "required": false,
+        "example": "20",
+        "desc": "Number of Bet items to return per page.",
+        "format": "int32"
+      },
+      {
+        "name": "status",
+        "type": "string",
+        "required": false,
+        "example": null,
+        "desc": "Current lifecycle status of the Bet."
+      }
+    ],
+    "body": [],
+    "successCodes": [
+      200
+    ],
+    "errorCodes": [
+      400,
+      401,
+      403,
+      500
+    ]
+  },
+  {
+    "section": "trading-accounts",
+    "operationId": "bulk-delete-trading-accounts",
+    "method": "POST",
+    "path": "/v1/trading-accounts/bulk-delete",
+    "summary": "Deletes multiple trading accounts in a single request.",
+    "query": [],
+    "body": [
+      {
+        "name": "logins",
+        "type": "array",
+        "required": true,
+        "example": "",
+        "desc": "List of trading account login numbers to delete.",
+        "arrayItems": [
+          {
+            "name": "0",
+            "type": "string",
+            "required": false,
+            "example": "321"
+          },
+          {
+            "name": "1",
+            "type": "string",
+            "required": false,
+            "example": "319"
+          }
+        ]
+      }
+    ],
+    "successCodes": [
+      200
+    ],
+    "errorCodes": [
+      400,
+      401,
+      403,
+      500
+    ]
+  },
+  {
+    "section": "trading-accounts",
+    "operationId": "create-trading-account",
+    "method": "POST",
+    "path": "/v1/user-accounts/{userAccountUuid}/trading-accounts",
+    "summary": "Creates a new trading account and assigns it to the specified user account.",
+    "query": [],
+    "body": [
+      {
+        "name": "login",
+        "type": "string",
+        "required": false,
+        "example": null,
+        "desc": "Custom login number. If omitted, the next available login is assigned automatically"
+      },
+      {
+        "name": "group",
+        "type": "string",
+        "required": true,
+        "example": "testUSD",
+        "desc": "The trading group for this account",
+        "minLength": 1
+      },
+      {
+        "name": "leverageRatioPercent",
+        "type": "integer",
+        "required": true,
+        "example": 100,
+        "desc": "Leverage ratio percentage",
+        "format": "int32"
+      },
+      {
+        "name": "accessRight",
+        "type": "string",
+        "required": false,
+        "example": "FULL",
+        "desc": "It's the initial access-rights state of the newly created trading account"
+      },
+      {
+        "name": "isProView",
+        "type": "boolean",
+        "required": false,
+        "example": false,
+        "desc": "If set to true, it indicates that the trading account is in professional mode, which provides access to market depth and additional advanced features."
+      },
+      {
+        "name": "accountType",
+        "type": "string",
+        "required": true,
+        "example": "DEMO",
+        "desc": "DEMO or REAL"
+      },
+      {
+        "name": "accountDetails",
+        "type": "object",
+        "required": true,
+        "example": "",
+        "arrayItems": [
+          {
+            "name": "firstName",
+            "type": "string",
+            "required": true,
+            "example": "Name",
+            "minLength": 1
+          },
+          {
+            "name": "lastName",
+            "type": "string",
+            "required": true,
+            "example": "Surname"
+          },
+          {
+            "name": "phoneNumber",
+            "type": "string",
+            "required": false,
+            "example": ""
+          },
+          {
+            "name": "dateOfBirth",
+            "type": "string",
+            "required": false,
+            "example": "",
+            "format": "date"
+          },
+          {
+            "name": "bankAccount",
+            "type": "string",
+            "required": false,
+            "example": ""
+          },
+          {
+            "name": "addressDetails",
+            "type": "object",
+            "required": false,
+            "example": "",
+            "arrayItems": [
+              {
+                "name": "address",
+                "type": "string",
+                "required": false,
+                "example": ""
+              },
+              {
+                "name": "country",
+                "type": "string",
+                "required": false,
+                "example": "PL",
+                "desc": "Must be a valid ISO 3166-1 alpha-2 country code (e.g. PL, GB, US)"
+              },
+              {
+                "name": "state",
+                "type": "string",
+                "required": false,
+                "example": ""
+              },
+              {
+                "name": "city",
+                "type": "string",
+                "required": false,
+                "example": ""
+              },
+              {
+                "name": "zipCode",
+                "type": "string",
+                "required": false,
+                "example": ""
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "initialDeposit",
+        "type": "object",
+        "required": false,
+        "example": "",
+        "arrayItems": [
+          {
+            "name": "amount",
+            "type": "number",
+            "required": true,
+            "example": 0
+          },
+          {
+            "name": "comment",
+            "type": "string",
+            "required": false,
+            "example": ""
+          }
+        ]
+      },
+      {
+        "name": "initialCredit",
+        "type": "object",
+        "required": false,
+        "example": "",
+        "arrayItems": [
+          {
+            "name": "amount",
+            "type": "number",
+            "required": true,
+            "example": 0
+          },
+          {
+            "name": "comment",
+            "type": "string",
+            "required": false,
+            "example": ""
+          }
+        ]
+      },
+      {
+        "name": "remarks",
+        "type": "string",
+        "required": false,
+        "example": ""
+      }
+    ],
+    "successCodes": [
+      200
+    ],
+    "errorCodes": [
+      400,
+      401,
+      403,
+      404,
+      500
+    ]
+  },
+  {
+    "section": "trading-accounts",
+    "operationId": "delete-trading-account",
+    "method": "DELETE",
+    "path": "/v1/trading-accounts/{tradingAccountLogin}",
+    "summary": "Deletes a single trading account.",
+    "query": [],
+    "body": [],
+    "successCodes": [
+      200
+    ],
+    "errorCodes": [
+      400,
+      401,
+      403,
+      500
+    ]
+  },
+  {
+    "section": "trading-accounts",
+    "operationId": "get-trading-account-by-login",
+    "method": "GET",
+    "path": "/v1/trading-accounts/{tradingAccountLogin}",
+    "summary": "Retrieves a single trading account by its login number.",
+    "query": [],
+    "body": [],
+    "successCodes": [
+      200
+    ],
+    "errorCodes": [
+      400,
+      401,
+      403,
+      500
+    ]
+  },
+  {
+    "section": "trading-accounts",
+    "operationId": "get-trading-account-by-uuid",
+    "method": "GET",
+    "path": "/v1/trading-accounts/uuid/{tradingAccountUuid}",
+    "summary": "Retrieves a single trading account by its UUID.",
+    "query": [],
+    "body": [],
+    "successCodes": [
+      200
+    ],
+    "errorCodes": [
+      400,
+      401,
+      403,
+      500
+    ]
+  },
+  {
+    "section": "trading-accounts",
+    "operationId": "get-trading-accounts",
+    "method": "GET",
+    "path": "/v1/trading-accounts",
+    "summary": "Retrieves a paginated list of all trading accounts within the broker's scope. Supports optional filtering by group and access rights.",
+    "query": [
+      {
+        "name": "group",
+        "type": "string",
+        "required": false,
+        "example": null,
+        "desc": "Filter by exact group name"
+      },
+      {
+        "name": "accessRights",
+        "type": "array",
+        "required": false,
+        "example": null,
+        "desc": "Filter by one or more access right values"
+      },
+      {
+        "name": "page",
+        "type": "string",
+        "required": false,
+        "example": "1",
+        "desc": "Get the number of a specific page, e.g., 23"
+      },
+      {
+        "name": "size",
+        "type": "string",
+        "required": false,
+        "example": "5",
+        "desc": "Get the number of elements "
+      }
+    ],
+    "body": [],
+    "successCodes": [
+      200
+    ],
+    "errorCodes": [
+      400,
+      401,
+      403,
+      500
+    ]
+  },
+  {
+    "section": "trading-accounts",
+    "operationId": "get-user-s-trading-accounts",
+    "method": "GET",
+    "path": "/v1/user-accounts/{userAccountUuid}/trading-accounts",
+    "summary": "Retrieves all trading accounts belonging to a specific user account.",
+    "query": [
+      {
+        "name": "accessRightsFilter",
+        "type": "string",
+        "required": false,
+        "example": "FULL"
+      }
+    ],
+    "body": [],
+    "successCodes": [
+      200
+    ],
+    "errorCodes": [
+      400,
+      401,
+      403,
+      500
+    ]
+  },
+  {
+    "section": "trading-accounts",
+    "operationId": "update-trading-account",
+    "method": "PATCH",
+    "path": "/v1/trading-accounts/{tradingAccountLogin}",
+    "summary": "Partially updates an existing trading account. Only fields included in the request body are modified - omitted fields remain unchanged.",
+    "query": [],
+    "body": [
+      {
+        "name": "group",
+        "type": "string",
+        "required": false,
+        "example": "string"
+      },
+      {
+        "name": "leverageRatioPercent",
+        "type": "number",
+        "required": false,
+        "example": 0
+      },
+      {
+        "name": "accessRight",
+        "type": "string",
+        "required": false,
+        "example": "string"
+      },
+      {
+        "name": "isProView",
+        "type": "boolean",
+        "required": false,
+        "example": false
+      },
+      {
+        "name": "version",
+        "type": "string",
+        "required": true,
+        "example": "string",
+        "desc": "Current revision number of the trading account, used for optimistic locking. Must match the value returned by the most recent GET - see Optimistic Locking."
+      },
+      {
+        "name": "accountDetails",
+        "type": "object",
+        "required": false,
+        "example": "",
+        "arrayItems": [
+          {
+            "name": "firstName",
+            "type": "string",
+            "required": false,
+            "example": "string"
+          },
+          {
+            "name": "lastName",
+            "type": "string",
+            "required": false,
+            "example": "string"
+          },
+          {
+            "name": "phoneNumber",
+            "type": "string",
+            "required": false,
+            "example": "string"
+          },
+          {
+            "name": "dateOfBirth",
+            "type": "string",
+            "required": false,
+            "example": "string"
+          },
+          {
+            "name": "bankAccount",
+            "type": "string",
+            "required": false,
+            "example": "string"
+          },
+          {
+            "name": "addressDetails",
+            "type": "object",
+            "required": false,
+            "example": "",
+            "arrayItems": [
+              {
+                "name": "address",
+                "type": "string",
+                "required": false,
+                "example": "string"
+              },
+              {
+                "name": "country",
+                "type": "string",
+                "required": false,
+                "example": "PL"
+              },
+              {
+                "name": "state",
+                "type": "string",
+                "required": false,
+                "example": "string"
+              },
+              {
+                "name": "city",
+                "type": "string",
+                "required": false,
+                "example": "string"
+              },
+              {
+                "name": "zipCode",
+                "type": "string",
+                "required": false,
+                "example": "string"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "remarks",
+        "type": "string",
+        "required": false,
+        "example": "string"
+      }
+    ],
+    "successCodes": [
+      204
+    ],
+    "errorCodes": [
+      400,
+      401,
+      403,
+      500
+    ]
+  },
+  {
+    "section": "trading-data",
+    "operationId": "get-balance-snapshots",
+    "method": "POST",
+    "path": "/v1/trading-accounts/trading-data/balance-snapshots",
+    "summary": "Retrieves point-in-time balance snapshots for one or more trading accounts within a given time range. Snapshots capture the full financial state of an account at a specific moment and are typically ge",
+    "query": [],
+    "body": [
+      {
+        "name": "logins",
+        "type": "array",
+        "required": true,
+        "example": "",
+        "desc": "List of trading account logins",
+        "arrayItems": [
+          {
+            "name": "0",
+            "type": "string",
+            "required": false,
+            "example": "149831"
+          }
+        ]
+      },
+      {
+        "name": "from",
+        "type": "string",
+        "required": true,
+        "example": "2026-05-28T09:20:04.651Z",
+        "desc": "Start of the snapshot time range",
+        "format": "date-time"
+      },
+      {
+        "name": "to",
+        "type": "string",
+        "required": true,
+        "example": "2029-01-13T09:20:04.651Z",
+        "desc": "End of the snapshot time range",
+        "format": "date-time"
+      }
+    ],
+    "successCodes": [
+      200
+    ],
+    "errorCodes": [
+      400,
+      401,
+      403,
+      500
+    ]
+  },
+  {
+    "section": "trading-data",
+    "operationId": "get-candles",
+    "method": "GET",
+    "path": "/v1/candles",
+    "summary": "Retrieves OHLC candlestick data for a given instrument symbol and time interval. This endpoint is not subject to group-based access validation.",
+    "query": [
+      {
+        "name": "symbol",
+        "type": "string",
+        "required": true,
+        "example": "EURUSD",
+        "desc": "Instrument symbol"
+      },
+      {
+        "name": "interval",
+        "type": "string",
+        "required": true,
+        "example": "M1",
+        "desc": "Candle interval. Supported values: M1, M5, M15, M30, H1, H4, D1"
+      },
+      {
+        "name": "from",
+        "type": "string",
+        "required": false,
+        "example": "2026-05-29T11:00:00.000Z",
+        "desc": "Start of the requested candle range",
+        "format": "date-time"
+      },
+      {
+        "name": "to",
+        "type": "string",
+        "required": false,
+        "example": "2026-05-29T11:02:00.000Z",
+        "desc": "End of the requested candle range",
+        "format": "date-time"
+      }
+    ],
+    "body": [],
+    "successCodes": [
+      200
+    ],
+    "errorCodes": [
+      400,
+      401,
+      403,
+      500
+    ]
+  },
+  {
+    "section": "trading-data",
+    "operationId": "get-closed-positions-by-ids",
+    "method": "POST",
+    "path": "/v1/trading-accounts/trading-data/closed-positions-by-ids",
+    "summary": "Retrieves specific closed positions by their IDs for a single trading account within an optional time range.",
+    "query": [],
+    "body": [
+      {
+        "name": "login",
+        "type": "string",
+        "required": true,
+        "example": "149937",
+        "desc": "Trading account login"
+      },
+      {
+        "name": "ids",
+        "type": "array",
+        "required": true,
+        "example": "",
+        "desc": "List of closed position identifiers Order ID",
+        "arrayItems": [
+          {
+            "name": "0",
+            "type": "string",
+            "required": false,
+            "example": "W0222619880145"
+          }
+        ]
+      },
+      {
+        "name": "from",
+        "type": "string",
+        "required": true,
+        "example": "2026-01-13T09:20:04.651Z",
+        "desc": "Start of the search window",
+        "format": "date-time"
+      },
+      {
+        "name": "to",
+        "type": "string",
+        "required": true,
+        "example": "2028-01-13T09:20:04.651Z",
+        "desc": "End of the search window",
+        "format": "date-time"
+      }
+    ],
+    "successCodes": [
+      200
+    ],
+    "errorCodes": [
+      400,
+      401,
+      403,
+      500
+    ]
+  },
+  {
+    "section": "trading-data",
+    "operationId": "get-closed-positions",
+    "method": "POST",
+    "path": "/v1/trading-accounts/trading-data/closed-positions",
+    "summary": "Retrieves closed positions for one or more trading accounts within a specified time range.",
+    "query": [],
+    "body": [
+      {
+        "name": "logins",
+        "type": "array",
+        "required": false,
+        "example": "",
+        "desc": "List of trading account logins",
+        "arrayItems": [
+          {
+            "name": "0",
+            "type": "string",
+            "required": false,
+            "example": "149937"
+          }
+        ]
+      },
+      {
+        "name": "groups",
+        "type": "array",
+        "required": false,
+        "example": "",
+        "desc": "List of group names",
+        "arrayItems": [
+          {
+            "name": "0",
+            "type": "string",
+            "required": false,
+            "example": ""
+          }
+        ]
+      },
+      {
+        "name": "from",
+        "type": "string",
+        "required": true,
+        "example": "2026-01-13T09:20:04.651Z",
+        "desc": "Start of the close-time range",
+        "format": "date-time"
+      },
+      {
+        "name": "to",
+        "type": "string",
+        "required": true,
+        "example": "2028-01-13T09:20:04.651Z",
+        "desc": "End of the close-time range",
+        "format": "date-time"
+      },
+      {
+        "name": "accessTypeFilter",
+        "type": "array",
+        "required": false,
+        "example": "",
+        "desc": "Filter by account access rights type",
+        "arrayItems": [
+          {
+            "name": "0",
+            "type": "String",
+            "required": false,
+            "example": ""
+          }
+        ]
+      },
+      {
+        "name": "limit",
+        "type": "integer",
+        "required": false,
+        "example": 1,
+        "desc": "Maximum number of records per account",
+        "format": "int32"
+      }
+    ],
+    "successCodes": [
+      200
+    ],
+    "errorCodes": [
+      400,
+      401,
+      403,
+      500
+    ]
+  },
+  {
+    "section": "trading-data",
+    "operationId": "get-group-names",
+    "method": "GET",
+    "path": "/v1/group-names",
+    "summary": "Returns a flat list of all trading group names accessible to the caller. Intended for lightweight discovery without fetching full group configuration.",
+    "query": [],
+    "body": [],
+    "successCodes": [
+      200
+    ],
+    "errorCodes": [
+      400,
+      401,
+      403,
+      500
+    ]
+  },
+  {
+    "section": "trading-data",
+    "operationId": "get-groups",
+    "method": "POST",
+    "path": "/v1/groups",
+    "summary": "Retrieves detailed configuration for one or more trading groups, including per-symbol trading parameters such as markups, leverage, swap rates, commission, and volume constraints.",
+    "query": [],
+    "body": [
+      {
+        "name": "names",
+        "type": "array",
+        "required": true,
+        "example": "",
+        "desc": "List of group names to retrieve.",
+        "arrayItems": [
+          {
+            "name": "0",
+            "type": "array",
+            "required": false,
+            "example": ""
+          }
+        ]
+      }
+    ],
+    "successCodes": [
+      200
+    ],
+    "errorCodes": [
+      400,
+      401,
+      403,
+      500
+    ]
+  },
+  {
+    "section": "trading-data",
+    "operationId": "get-ledgers",
+    "method": "POST",
+    "path": "/v1/trading-accounts/trading-data/ledgers",
+    "summary": "Retrieves finance and ledger records (deposits, withdrawals, commissions, swaps, credit operations, etc.) for one or more trading accounts within a time range.",
+    "query": [],
+    "body": [
+      {
+        "name": "types",
+        "type": "array",
+        "required": true,
+        "example": "",
+        "desc": "Primary operation types to include.",
+        "arrayItems": [
+          {
+            "name": "0",
+            "type": "string",
+            "required": false,
+            "example": "DEPOSIT"
+          }
+        ]
+      },
+      {
+        "name": "logins",
+        "type": "array",
+        "required": false,
+        "example": "",
+        "desc": "List of trading account logins",
+        "arrayItems": [
+          {
+            "name": "0",
+            "type": "string",
+            "required": false,
+            "example": "149937"
+          }
+        ]
+      },
+      {
+        "name": "groups",
+        "type": "array",
+        "required": false,
+        "example": "",
+        "desc": "List of group names"
+      },
+      {
+        "name": "from",
+        "type": "string",
+        "required": false,
+        "example": "2026-01-13T09:20:04.651Z",
+        "desc": "Start of the time range",
+        "format": "date-time"
+      },
+      {
+        "name": "to",
+        "type": "string",
+        "required": false,
+        "example": "2029-01-13T09:20:04.651Z",
+        "desc": "End of the time range",
+        "format": "date-time"
+      },
+      {
+        "name": "limit",
+        "type": "integer",
+        "required": false,
+        "example": null,
+        "desc": "Maximum number of records per account",
+        "format": "int32"
+      },
+      {
+        "name": "additionalTypes",
+        "type": "array",
+        "required": false,
+        "example": "",
+        "desc": "Filter by account access rights type"
+      },
+      {
+        "name": "accessTypeFilter",
+        "type": "array",
+        "required": false,
+        "example": "",
+        "desc": "Extended classification filter (e.g. CORRECTION, CPA, INTERNAL_TRANSFER)"
+      }
+    ],
+    "successCodes": [
+      200
+    ],
+    "errorCodes": [
+      400,
+      401,
+      403,
+      500
+    ]
+  },
+  {
+    "section": "trading-data",
+    "operationId": "get-open-positions-by-ids",
+    "method": "POST",
+    "path": "/v1/trading-accounts/trading-data/open-positions-by-ids",
+    "summary": "Retrieves specific open positions by their IDs for a single trading account.",
+    "query": [],
+    "body": [
+      {
+        "name": "login",
+        "type": "string",
+        "required": true,
+        "example": "149937",
+        "desc": "Trading account login"
+      },
+      {
+        "name": "ids",
+        "type": "array",
+        "required": true,
+        "example": "",
+        "desc": "List of open position identifiers to retrieve",
+        "arrayItems": [
+          {
+            "name": "0",
+            "type": "string",
+            "required": false,
+            "example": "W0222619880147"
+          }
+        ]
+      }
+    ],
+    "successCodes": [
+      200
+    ],
+    "errorCodes": [
+      400,
+      401,
+      403,
+      500
+    ]
+  },
+  {
+    "section": "trading-data",
+    "operationId": "get-open-positions",
+    "method": "POST",
+    "path": "/v1/trading-accounts/trading-data/open-positions",
+    "summary": "Retrieves all currently open positions for one or more trading accounts, filterable by login list, group, and access type.",
+    "query": [],
+    "body": [
+      {
+        "name": "logins",
+        "type": "array",
+        "required": false,
+        "example": "",
+        "desc": "List of trading account logins",
+        "arrayItems": [
+          {
+            "name": "0",
+            "type": "string",
+            "required": false,
+            "example": "149937"
+          }
+        ]
+      },
+      {
+        "name": "groups",
+        "type": "array",
+        "required": false,
+        "example": "",
+        "desc": "List of group names",
+        "arrayItems": [
+          {
+            "name": "0",
+            "type": "string",
+            "required": false,
+            "example": ""
+          }
+        ]
+      },
+      {
+        "name": "accessRights",
+        "type": "array",
+        "required": false,
+        "example": "",
+        "desc": "Filter by account access rights type",
+        "arrayItems": [
+          {
+            "name": "0",
+            "type": "string",
+            "required": false,
+            "example": "FULL"
+          }
+        ]
+      },
+      {
+        "name": "limit",
+        "type": "integer",
+        "required": false,
+        "example": null,
+        "desc": "Maximum number of positions returned per account",
+        "format": "int32"
+      }
+    ],
+    "successCodes": [
+      200
+    ],
+    "errorCodes": [
+      400,
+      401,
+      403,
+      500
+    ]
+  },
+  {
+    "section": "trading-data",
+    "operationId": "get-orders-by-ids",
+    "method": "POST",
+    "path": "/v1/trading-accounts/trading-data/orders-history-by-ids",
+    "summary": "Retrieves specific historical orders by their IDs for a single trading account within an optional time range.",
+    "query": [],
+    "body": [
+      {
+        "name": "login",
+        "type": "string",
+        "required": true,
+        "example": "149937",
+        "desc": "Trading account login"
+      },
+      {
+        "name": "ids",
+        "type": "array",
+        "required": true,
+        "example": "",
+        "desc": "List of order identifiers to retrieve",
+        "arrayItems": [
+          {
+            "name": "0",
+            "type": "string",
+            "required": false,
+            "example": "W0222619880146"
+          }
+        ]
+      },
+      {
+        "name": "from",
+        "type": "string",
+        "required": true,
+        "example": "2026-01-14T14:56:04.867Z",
+        "desc": "Start of the search window",
+        "format": "date-time"
+      },
+      {
+        "name": "to",
+        "type": "string",
+        "required": true,
+        "example": "2029-01-14T14:56:04.867Z",
+        "desc": "End of the search window",
+        "format": "date-time"
+      }
+    ],
+    "successCodes": [
+      200
+    ],
+    "errorCodes": [
+      400,
+      401,
+      403,
+      500
+    ]
+  },
+  {
+    "section": "trading-data",
+    "operationId": "get-orders-history",
+    "method": "POST",
+    "path": "/v1/trading-accounts/trading-data/orders-history",
+    "summary": "Retrieves historical orders (market, pending, correction) for one or more trading accounts, optionally filtered by login list, group, time range, and order status.",
+    "query": [],
+    "body": [
+      {
+        "name": "statuses",
+        "type": "array",
+        "required": true,
+        "example": "",
+        "desc": "Filter by order status. Allowed values: ADDED, CANCELLED, PARTIALLY_FILLED, FILLED, REJECTED, ACTIVATED, PROCESSED, ACTIVE_ORDER_PRICE_EDITED",
+        "arrayItems": [
+          {
+            "name": "0",
+            "type": "string",
+            "required": false,
+            "example": "ADDED"
+          },
+          {
+            "name": "1",
+            "type": "string",
+            "required": false,
+            "example": "FILLED"
+          }
+        ]
+      },
+      {
+        "name": "logins",
+        "type": "array",
+        "required": false,
+        "example": "",
+        "desc": "List of trading account logins to query",
+        "arrayItems": [
+          {
+            "name": "0",
+            "type": "string",
+            "required": false,
+            "example": "149937"
+          }
+        ]
+      },
+      {
+        "name": "groups",
+        "type": "array",
+        "required": false,
+        "example": "",
+        "desc": "List of group names to query",
+        "arrayItems": [
+          {
+            "name": "0",
+            "type": "string",
+            "required": false,
+            "example": ""
+          }
+        ]
+      },
+      {
+        "name": "from",
+        "type": "string",
+        "required": false,
+        "example": "",
+        "desc": "Start of the time range (inclusive)",
+        "format": "date-time"
+      },
+      {
+        "name": "to",
+        "type": "string",
+        "required": false,
+        "example": "",
+        "desc": "End of the time range (inclusive)",
+        "format": "date-time"
+      },
+      {
+        "name": "limit",
+        "type": "integer",
+        "required": false,
+        "example": 1,
+        "desc": "Maximum number of orders returned per account",
+        "format": "int32"
+      }
+    ],
+    "successCodes": [
+      200
+    ],
+    "errorCodes": [
+      400,
+      401,
+      403,
+      500
+    ]
+  },
+  {
+    "section": "trading-data",
+    "operationId": "get-pending-orders",
+    "method": "POST",
+    "path": "/v1/trading-accounts/trading-data/pending-orders",
+    "summary": "Retrieves active pending orders for a single trading account.",
+    "query": [],
+    "body": [
+      {
+        "name": "login",
+        "type": "string",
+        "required": true,
+        "example": "149937",
+        "desc": "Trading account login"
+      },
+      {
+        "name": "ids",
+        "type": "array",
+        "required": false,
+        "example": null,
+        "desc": "Specific pending order IDs. If empty, all pending orders are returned"
+      }
+    ],
+    "successCodes": [
+      200
+    ],
+    "errorCodes": [
+      400,
+      401,
+      403,
+      500
+    ]
+  },
+  {
+    "section": "trading-data",
+    "operationId": "get-platform-logs",
+    "method": "POST",
+    "path": "/v1/platform-logs",
+    "summary": "Retrieves platform-level audit and activity logs generated by client terminals. Logs capture user activity events such as logins, trade actions, and payment operations, along with client metadata (dev",
+    "query": [
+      {
+        "name": "from",
+        "type": "string",
+        "required": false,
+        "example": null,
+        "format": "date-time"
+      },
+      {
+        "name": "to",
+        "type": "string",
+        "required": false,
+        "example": null,
+        "format": "date-time"
+      },
+      {
+        "name": "size",
+        "type": "string",
+        "required": false,
+        "example": "1"
+      }
+    ],
+    "body": [
+      {
+        "name": "accountUuid",
+        "type": "string",
+        "required": false,
+        "example": "",
+        "format": "uuid"
+      },
+      {
+        "name": "accountEmail",
+        "type": "string",
+        "required": false,
+        "example": "hubert@match-trade.com"
+      },
+      {
+        "name": "tradingAccountUuid",
+        "type": "string",
+        "required": false,
+        "example": "",
+        "format": "uuid"
+      },
+      {
+        "name": "tradingAccountLogin",
+        "type": "string",
+        "required": false,
+        "example": ""
+      },
+      {
+        "name": "clientIp",
+        "type": "string",
+        "required": false,
+        "example": ""
+      },
+      {
+        "name": "browserId",
+        "type": "string",
+        "required": false,
+        "example": ""
+      },
+      {
+        "name": "level",
+        "type": "string",
+        "required": false,
+        "example": ""
+      },
+      {
+        "name": "event",
+        "type": "string",
+        "required": false,
+        "example": ""
+      },
+      {
+        "name": "country",
+        "type": "string",
+        "required": false,
+        "example": ""
+      },
+      {
+        "name": "appVersion",
+        "type": "string",
+        "required": false,
+        "example": ""
+      },
+      {
+        "name": "appType",
+        "type": "string",
+        "required": false,
+        "example": ""
+      },
+      {
+        "name": "deviceType",
+        "type": "string",
+        "required": false,
+        "example": ""
+      },
+      {
+        "name": "view",
+        "type": "string",
+        "required": false,
+        "example": ""
+      },
+      {
+        "name": "userAgent",
+        "type": "string",
+        "required": false,
+        "example": ""
+      },
+      {
+        "name": "appResolution",
+        "type": "string",
+        "required": false,
+        "example": ""
+      }
+    ],
+    "successCodes": [
+      200
+    ],
+    "errorCodes": [
+      400,
+      401,
+      403,
+      500
+    ]
+  },
+  {
+    "section": "trading",
+    "operationId": "cancel-pending-order",
+    "method": "DELETE",
+    "path": "/v1/trading-accounts/pending-order/cancel",
+    "summary": "Cancels an existing pending order.",
+    "query": [
+      {
+        "name": "login",
+        "type": "string",
+        "required": true,
+        "example": "149937",
+        "desc": "Trading account login"
+      },
+      {
+        "name": "orderId",
+        "type": "string",
+        "required": true,
+        "example": "W0222619880136",
+        "desc": "Pending order identifier Order ID"
+      }
+    ],
+    "body": [],
+    "successCodes": [
+      200
+    ],
+    "errorCodes": [
+      400,
+      401,
+      403,
+      500
+    ]
+  },
+  {
+    "section": "trading",
+    "operationId": "close-all-positions",
+    "method": "POST",
+    "path": "/v1/trading-accounts/positions/close-all",
+    "summary": "Closes all open positions for one or more trading accounts in a single request.",
+    "query": [],
+    "body": [
+      {
+        "name": "logins",
+        "type": "array",
+        "required": true,
+        "example": "",
+        "desc": "List of trading account logins",
+        "arrayItems": [
+          {
+            "name": "0",
+            "type": "number",
+            "required": false,
+            "example": 149937
+          },
+          {
+            "name": "1",
+            "type": "number",
+            "required": false,
+            "example": 149938
+          }
+        ]
+      },
+      {
+        "name": "comment",
+        "type": "string",
+        "required": false,
+        "example": "all",
+        "desc": "Optional audit note applied to all closed positions"
+      }
+    ],
+    "successCodes": [
+      200
+    ],
+    "errorCodes": [
+      400,
+      401,
+      403,
+      500
+    ]
+  },
+  {
+    "section": "trading",
+    "operationId": "close-position-partially",
+    "method": "POST",
+    "path": "/v1/trading-accounts/positions/close-partially",
+    "summary": "Partially closes an open position by reducing its volume.",
+    "query": [],
+    "body": [
+      {
+        "name": "login",
+        "type": "string",
+        "required": true,
+        "example": "149937",
+        "desc": "Trading account login"
+      },
+      {
+        "name": "positionId",
+        "type": "string",
+        "required": true,
+        "example": "W0222619880131",
+        "desc": "Position identifier Order ID"
+      },
+      {
+        "name": "volume",
+        "type": "number",
+        "required": true,
+        "example": 0.05,
+        "desc": "Volume to close from the position"
+      },
+      {
+        "name": "comment",
+        "type": "string",
+        "required": false,
+        "example": "partial",
+        "desc": "Optional audit note"
+      }
+    ],
+    "successCodes": [
+      200
+    ],
+    "errorCodes": [
+      400,
+      401,
+      403,
+      500
+    ]
+  },
+  {
+    "section": "trading",
+    "operationId": "close-positions",
+    "method": "POST",
+    "path": "/v1/trading-accounts/positions/close",
+    "summary": "Closes one or more specified open positions for a given trading account.",
+    "query": [],
+    "body": [
+      {
+        "name": "login",
+        "type": "string",
+        "required": true,
+        "example": "149937",
+        "desc": "Trading account login",
+        "minLength": 1
+      },
+      {
+        "name": "closePositions",
+        "type": "array",
+        "required": true,
+        "example": "",
+        "arrayItems": [
+          {
+            "name": "0",
+            "type": "object",
+            "required": false,
+            "example": "",
+            "desc": "List of positions to close",
+            "arrayItems": [
+              {
+                "name": "positionId",
+                "type": "string",
+                "required": true,
+                "example": "W0222619880127",
+                "desc": "Position identifier"
+              },
+              {
+                "name": "comment",
+                "type": "string",
+                "required": false,
+                "example": "string",
+                "desc": "Optional audit note attached to the close record"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "successCodes": [
+      200
+    ],
+    "errorCodes": [
+      400,
+      401,
+      403,
+      500
+    ]
+  },
+  {
+    "section": "trading",
+    "operationId": "create-correction-order",
+    "method": "POST",
+    "path": "/v1/trading-accounts/correction-order/create",
+    "summary": "Creates a correction order - an operation used to adjust or compensate a trading account's history (e.g. price corrections or manual adjustments linked to a closing order).",
+    "query": [],
+    "body": [
+      {
+        "name": "login",
+        "type": "string",
+        "required": true,
+        "example": "149937",
+        "desc": "Trading account login"
+      },
+      {
+        "name": "symbol",
+        "type": "string",
+        "required": true,
+        "example": "BTCUSD",
+        "desc": "Instrument symbol"
+      },
+      {
+        "name": "volume",
+        "type": "number",
+        "required": true,
+        "example": "1",
+        "desc": "Volume of the correction"
+      },
+      {
+        "name": "side",
+        "type": "string",
+        "required": true,
+        "example": "SELL",
+        "desc": "Trade direction"
+      },
+      {
+        "name": "price",
+        "type": "number",
+        "required": true,
+        "example": 72000,
+        "desc": "Correction price"
+      },
+      {
+        "name": "closingOrderId",
+        "type": "string",
+        "required": false,
+        "example": "W0222619880145",
+        "desc": "Links the correction to an existing closing order"
+      },
+      {
+        "name": "comment",
+        "type": "string",
+        "required": false,
+        "example": "close correction",
+        "desc": "Optional audit note"
+      }
+    ],
+    "successCodes": [
+      200
+    ],
+    "errorCodes": [
+      400,
+      401,
+      403,
+      500
+    ]
+  },
+  {
+    "section": "trading",
+    "operationId": "create-pending-order",
+    "method": "POST",
+    "path": "/v1/trading-accounts/pending-order/create",
+    "summary": "Creates a pending order (e.g. LIMIT or STOP) for a specified trading account.",
+    "query": [],
+    "body": [
+      {
+        "name": "login",
+        "type": "string",
+        "required": true,
+        "example": "149937",
+        "desc": "Trading account login",
+        "minLength": 1
+      },
+      {
+        "name": "symbol",
+        "type": "string",
+        "required": true,
+        "example": "BTCUSD",
+        "desc": "Instrument symbol"
+      },
+      {
+        "name": "orderSide",
+        "type": "string",
+        "required": true,
+        "example": "BUY",
+        "desc": "Order direction: BUY or SELL"
+      },
+      {
+        "name": "volume",
+        "type": "number",
+        "required": true,
+        "example": 1,
+        "desc": "Volume in lots"
+      },
+      {
+        "name": "slPrice",
+        "type": "number",
+        "required": false,
+        "example": 72000,
+        "desc": "Stop-loss price"
+      },
+      {
+        "name": "tpPrice",
+        "type": "number",
+        "required": false,
+        "example": null,
+        "desc": "Take-profit price"
+      },
+      {
+        "name": "activationPrice",
+        "type": "number",
+        "required": true,
+        "example": 76000,
+        "desc": "Price at which the order is triggered"
+      },
+      {
+        "name": "type",
+        "type": "string",
+        "required": true,
+        "example": "STOP",
+        "desc": "Pending order type: LIMIT or STOP"
+      },
+      {
+        "name": "goodTillDate",
+        "type": "string",
+        "required": false,
+        "example": "",
+        "desc": "Expiry timestamp for GTD orders (RFC 3339)",
+        "format": "date-time"
+      }
+    ],
+    "successCodes": [
+      200
+    ],
+    "errorCodes": [
+      400,
+      401,
+      403,
+      500
+    ]
+  },
+  {
+    "section": "trading",
+    "operationId": "edit-position",
+    "method": "POST",
+    "path": "/v1/trading-accounts/positions/edit",
+    "summary": "Modifies the stop-loss and/or take-profit levels of an existing open position.",
+    "query": [],
+    "body": [
+      {
+        "name": "login",
+        "type": "string",
+        "required": true,
+        "example": "149937",
+        "desc": "Trading account login",
+        "minLength": 1
+      },
+      {
+        "name": "id",
+        "type": "string",
+        "required": true,
+        "example": "W0222619880127",
+        "desc": "Position identifier Order ID",
+        "minLength": 1
+      },
+      {
+        "name": "slPrice",
+        "type": "number",
+        "required": false,
+        "example": 72089.6,
+        "desc": "New stop-loss price"
+      },
+      {
+        "name": "tpPrice",
+        "type": "number",
+        "required": false,
+        "example": null,
+        "desc": "New take-profit price"
+      }
+    ],
+    "successCodes": [
+      200
+    ],
+    "errorCodes": [
+      400,
+      401,
+      403,
+      500
+    ]
+  },
+  {
+    "section": "trading",
+    "operationId": "get-symbols",
+    "method": "GET",
+    "path": "/v1/symbols",
+    "summary": "Retrieves the effective instrument configuration for a given trading group, including trading parameters such as precision, volume constraints, markups, leverage, stop/freeze levels, and trading hours",
+    "query": [
+      {
+        "name": "group",
+        "type": "string",
+        "required": true,
+        "example": "testUSD",
+        "desc": "Group name used to resolve effective instruments"
+      },
+      {
+        "name": "symbols",
+        "type": "array",
+        "required": false,
+        "example": null,
+        "desc": "Comma-separated list of symbols to filter the response (e.g. EURUSD,BTCUSD)"
+      }
+    ],
+    "body": [],
+    "successCodes": [
+      200
+    ],
+    "errorCodes": [
+      400,
+      401,
+      403,
+      500
+    ]
+  },
+  {
+    "section": "trading",
+    "operationId": "open-position",
+    "method": "POST",
+    "path": "/v1/trading-accounts/positions/open",
+    "summary": "Submits a market order to open a new position for the specified trading account.",
+    "query": [],
+    "body": [
+      {
+        "name": "login",
+        "type": "string",
+        "required": true,
+        "example": "149937",
+        "desc": "Trading account login",
+        "minLength": 1
+      },
+      {
+        "name": "symbol",
+        "type": "string",
+        "required": true,
+        "example": "BTCUSD",
+        "desc": "Instrument symbol"
+      },
+      {
+        "name": "orderSide",
+        "type": "string",
+        "required": true,
+        "example": "BUY",
+        "desc": "Position direction: BUY or SELL"
+      },
+      {
+        "name": "volume",
+        "type": "number",
+        "required": true,
+        "example": 0.01,
+        "desc": "Volume in lots"
+      },
+      {
+        "name": "slPrice",
+        "type": "number",
+        "required": false,
+        "example": null,
+        "desc": "Initial stop-loss price"
+      },
+      {
+        "name": "tpPrice",
+        "type": "number",
+        "required": false,
+        "example": null,
+        "desc": "Initial take-profit price"
+      }
+    ],
+    "successCodes": [
+      200
+    ],
+    "errorCodes": [
+      400,
+      401,
+      403,
+      500
+    ]
+  },
+  {
+    "section": "trading",
+    "operationId": "reopen-position",
+    "method": "POST",
+    "path": "/v1/trading-accounts/positions/reopen",
+    "summary": "Reopens a previously closed position, identified by its position ID and close timestamp.",
+    "query": [],
+    "body": [
+      {
+        "name": "login",
+        "type": "string",
+        "required": true,
+        "example": "149937",
+        "desc": "Trading account login"
+      },
+      {
+        "name": "positionId",
+        "type": "string",
+        "required": true,
+        "example": "W0222619880132",
+        "desc": "Position identifier",
+        "minLength": 1
+      },
+      {
+        "name": "closedDateTime",
+        "type": "string",
+        "required": false,
+        "example": "2026-05-29T10:22:20.062Z",
+        "desc": "Timestamp at which the position was closed"
+      },
+      {
+        "name": "uid",
+        "type": "string",
+        "required": false,
+        "example": null,
+        "desc": "A unique identifier of a closed position partial. If this parameter is not provided, all partials are reopened."
+      }
+    ],
+    "successCodes": [
+      200
+    ],
+    "errorCodes": [
+      400,
+      401,
+      403,
+      500
+    ]
+  },
+  {
+    "section": "user-accounts",
+    "operationId": "bulk-delete-user-accounts",
+    "method": "POST",
+    "path": "/v1/user-accounts/bulk-delete",
+    "summary": "**Deletes multiple user accounts** in a single request.",
+    "query": [],
+    "body": [
+      {
+        "name": "deleteFromTradingSystem",
+        "type": "boolean",
+        "required": false,
+        "example": true,
+        "desc": "If true, all trading accounts linked to this user account will also be deleted from the trading system"
+      },
+      {
+        "name": "uuids",
+        "type": "array",
+        "required": true,
+        "example": "",
+        "desc": "List of user account UUIDs to delete.",
+        "arrayItems": [
+          {
+            "name": "0",
+            "type": "string",
+            "required": false,
+            "example": "23314e1b-d7b4-45c9-9ba2-cb0c9711c02c"
+          },
+          {
+            "name": "1",
+            "type": "string",
+            "required": false,
+            "example": "20b53096-1a4a-4fca-83fc-30099911784e"
+          }
+        ]
+      }
+    ],
+    "successCodes": [
+      200
+    ],
+    "errorCodes": [
+      400,
+      401,
+      403,
+      500
+    ]
+  },
+  {
+    "section": "user-accounts",
+    "operationId": "change-user-s-password",
+    "method": "POST",
+    "path": "/v1/user-accounts/{userAccountUuid}/change-password",
+    "summary": "Changes the password for a specified user account.",
+    "query": [],
+    "body": [
+      {
+        "name": "password",
+        "type": "string",
+        "required": true,
+        "example": "your_strong_password",
+        "desc": "Use at least one uppercase letter, one lowercase letter, and one number, totalling 8 or more characters"
+      }
+    ],
+    "successCodes": [
+      204
+    ],
+    "errorCodes": [
+      400,
+      401,
+      403,
+      500
+    ]
+  },
+  {
+    "section": "user-accounts",
+    "operationId": "create-user-account",
+    "method": "POST",
+    "path": "/v1/user-accounts",
+    "summary": "Creates a new user account under the authenticated broker. The account is registered directly on the Match-Trader platform.",
+    "query": [],
+    "body": [
+      {
+        "name": "email",
+        "type": "string",
+        "required": true,
+        "example": "test@match-trade.com",
+        "desc": "The email address for the new user account",
+        "minLength": 1
+      },
+      {
+        "name": "password",
+        "type": "string",
+        "required": true,
+        "example": "your_strong_password",
+        "desc": "Use at least one uppercase letter, one lowercase letter, and one number, totalling 8 or more characters",
+        "minLength": 1
+      }
+    ],
+    "successCodes": [
+      200
+    ],
+    "errorCodes": [
+      400,
+      401,
+      403,
+      500
+    ]
+  },
+  {
+    "section": "user-accounts",
+    "operationId": "delete-user-account",
+    "method": "DELETE",
+    "path": "/v1/user-accounts/{userAccountUuid}",
+    "summary": "Deletes a single user account by its UUID. The optional query parameter `deleteFromTradingSystem` controls whether the associated trading accounts are also removed from the trading system.",
+    "query": [
+      {
+        "name": "deleteFromTradingSystem",
+        "type": "boolean",
+        "required": false,
+        "example": "true",
+        "desc": "If true, all trading accounts linked to this user account will also be deleted from the trading system"
+      }
+    ],
+    "body": [],
+    "successCodes": [
+      200
+    ],
+    "errorCodes": [
+      400,
+      401,
+      403,
+      500
+    ]
+  },
+  {
+    "section": "user-accounts",
+    "operationId": "get-user-account-by-email",
+    "method": "GET",
+    "path": "/v1/user-accounts/email/{email}",
+    "summary": "This endpoint retrieves a User Account by email address. On the Match-Trader platform, the email is the user identifier - **one email = one user account**, so duplicate user accounts with the same ema",
+    "query": [],
+    "body": [],
+    "successCodes": [
+      200
+    ],
+    "errorCodes": [
+      400,
+      401,
+      403,
+      500
+    ]
+  },
+  {
+    "section": "user-accounts",
+    "operationId": "get-user-account-by-uuid",
+    "method": "GET",
+    "path": "/v1/user-accounts/{userAccountUuid}",
+    "summary": "Retrieves a single user account by its UUID.",
+    "query": [],
+    "body": [],
+    "successCodes": [
+      200
+    ],
+    "errorCodes": [
+      400,
+      401,
+      403,
+      500
+    ]
+  },
+  {
+    "section": "user-accounts",
+    "operationId": "get-user-accounts",
+    "method": "GET",
+    "path": "/v1/user-accounts",
+    "summary": "Retrieves a paginated list of all user accounts within the authenticated broker's scope.",
+    "query": [
+      {
+        "name": "filters",
+        "type": "object",
+        "required": false,
+        "example": null,
+        "desc": "Filter criteria (e.g. by email, created, updated)"
+      },
+      {
+        "name": "pageable",
+        "type": "object",
+        "required": false,
+        "example": null,
+        "desc": "Pagination and sorting config"
+      }
+    ],
+    "body": [],
+    "successCodes": [
+      200
+    ],
+    "errorCodes": [
+      400,
+      401,
+      403,
+      500
+    ]
+  },
+  {
+    "section": "user-accounts",
+    "operationId": "update-user-account",
+    "method": "PUT",
+    "path": "/v1/user-accounts/{userAccountUuid}",
+    "summary": "Updates the email address of an existing user account",
+    "query": [],
+    "body": [
+      {
+        "name": "email",
+        "type": "string",
+        "required": true,
+        "example": "test@match-trade.com",
+        "desc": "The new email address for the user account",
+        "minLength": 1
+      }
+    ],
+    "successCodes": [
+      204
+    ],
+    "errorCodes": [
+      400,
+      401,
+      403,
+      500
+    ]
+  }
+]

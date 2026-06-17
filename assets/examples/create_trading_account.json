@@ -1,0 +1,22 @@
+{
+  "group": "testUSD",
+  "leverageRatioPercent": 100,
+  "accountType": "DEMO",
+  "accessRight": "FULL",
+  "isProView": false,
+  "initialDeposit": 1000,
+  "accountDetails": {
+    "firstName": "Name",
+    "lastName": "Surname",
+    "phoneNumber": "",
+    "dateOfBirth": "1990-01-01",
+    "bankAccount": "",
+    "addressDetails": {
+      "address": "",
+      "country": "PL",
+      "state": "",
+      "city": "",
+      "zipCode": ""
+    }
+  }
+}

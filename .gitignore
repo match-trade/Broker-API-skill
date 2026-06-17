@@ -1,0 +1,18 @@
+# Secrets — never commit real credentials
+.local.md
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Generated gRPC stubs
+*_pb2.py
+*_pb2_grpc.py
+mtr_broker_grpc_stubs/
+
+# Editor / OS
+.DS_Store
+.idea/
+.vscode/
