@@ -1,3 +1,14 @@
+// Scope note: this file describes the payloads of the gRPC *streaming*
+// services only (equity, positions, orders, quotations, groups, symbols,
+// account info, ledgers, trading events). It is not a schema for the REST
+// API's JSON responses. Messages here can look similar to a REST response for
+// a conceptually related resource without being the same shape — e.g.
+// `PBPosition` / `PBPositionWithGroup` (gRPC open-positions stream) do not
+// necessarily match the field names/shape of the REST closed-positions
+// response (`POST /v1/trading-accounts/trading-data/closed-positions`).
+// Cross-check against `scripts/endpoints.json` / `references/*.md` before
+// assuming a REST payload mirrors a message defined here.
+
 syntax = 'proto3';
 option java_multiple_files = true;
 option java_package = 'com.matchtrade.mtr.broker_api.grpc';

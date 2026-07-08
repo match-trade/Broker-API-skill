@@ -87,3 +87,16 @@ Ordered by how often they bite. Each: **symptom → discriminating check → fix
 - Creating under a `userAccountUuid` you don't own / can't see → `404`.
 - **Fix**: confirm the user exists and is in your broker scope
   (`GET /v1/user-accounts/{uuid}`) before creating the trading account.
+
+## 12. Hitting `429` sooner than expected
+- **Symptom**: you get throttled well before you think you've sent 500
+  requests in a minute.
+- **Discriminator**: the **500 req/min** figure is a hard ceiling for the whole
+  token/broker, not a per-integration budget you can plan up to — concurrent
+  callers on the same token/broker (multiple services, retries, parallel
+  workers) share it, and bursts count against the same window even if your
+  average rate is well under 500/min. See `environments.md`.
+- **Fix**: throttle client-side to a rate comfortably **below** the ceiling
+  (don't design to run right up against it), add jittered backoff on `429`, and
+  prefer the `*-by-ids` / bulk endpoints and the gRPC streams over tight polling
+  loops (see §10 above).

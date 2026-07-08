@@ -1,0 +1,32 @@
+[
+  {
+    "id": "8a1c3f",
+    "type": "COMMISSIONS",
+    "additionalType": null,
+    "time": "2026-05-29T11:00:00.000Z",
+    "profit": -0.35,
+    "comment": "Open commission EURUSD 0.10 lot",
+    "group": "testUSD",
+    "login": "149937"
+  },
+  {
+    "id": "9f2c1a",
+    "type": "CLOSED_POSITION",
+    "additionalType": null,
+    "time": "2026-05-29T12:00:00.000Z",
+    "profit": 17.0,
+    "comment": "Closed position W0222619880145 EURUSD 0.10 lot",
+    "group": "testUSD",
+    "login": "149937"
+  },
+  {
+    "id": "b7d40e",
+    "type": "COMMISSIONS",
+    "additionalType": null,
+    "time": "2026-05-29T12:00:00.000Z",
+    "profit": -0.35,
+    "comment": "Close commission EURUSD 0.10 lot",
+    "group": "testUSD",
+    "login": "149937"
+  }
+]

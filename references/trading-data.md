@@ -32,8 +32,50 @@ Query endpoints for reporting, risk monitoring, and reconciliation. Most are
   `accessRights` / `accessTypeFilter`).
 - **Candles**: the count parameter is **`size`** (max **1000**) — *not* `amount`
   (renamed for parity with Trading API). `interval` ∈ `M1, M5, M15, M30, H1, H4, D1`.
-- **Pagination**: list endpoints use `page`/`size` (and bets use `page`/`size`
-  with `items`/`total`). Page through rather than requesting huge sizes.
+- **Pagination**: two different envelopes are in use — see the table below. Page
+  through rather than requesting huge sizes.
+
+### Pagination envelopes
+
+| Envelope | Applies to | Request pagination | Response shape |
+|---|---|---|---|
+| Standard list | `GET /v1/trading-accounts` | `page`, `size` query params | **No wrapper** — a flat array of objects. There is no `items`/`total`/`content` envelope on this shape. |
+| `/v1/bets` envelope | `GET /v1/bets` | `page`, `size` query params | **Wrapped**: `{ items: [...], total, page, size }` — see `prediction-market.md`. |
+
+Don't assume the two are interchangeable: code written against the bets shape
+(reading `.items`) will silently get `undefined`/`None` against the standard-list
+shape, and vice versa. `GET /v1/user-accounts` uses a third, unrelated shape
+(Spring `{content, totalElements, totalPages, number, size}` — see
+`user-accounts.md`); don't conflate it with either of the two above.
+
+## Position ↔ ledger correlation (closed positions & commissions)
+
+Two facts that matter for any P&L/reconciliation logic built on top of closed
+positions and the ledger:
+
+- **`uid` encodes the ledger entry.** A closed position's `uid` has the form
+  `{positionId}_{ledgerEntryId}`. The `{ledgerEntryId}` half is not arbitrary —
+  it is exactly the `id` of that position's `CLOSED_POSITION` ledger entry
+  (`POST /v1/trading-accounts/trading-data/ledgers`, `types: ["CLOSED_POSITION"]`).
+  You can use this to join a closed position back to its ledger row (and vice
+  versa) without an extra lookup, by splitting on the last `_` and matching the
+  suffix against the ledger entry's `id`.
+- **`commission` on a position is two ledger entries, not one.** The `commission`
+  field you see on a position (open or closed) is the *sum* of two separate
+  `COMMISSIONS`-type ledger entries: one booked when the position is **opened**
+  and a second one booked when it is **closed**. If you're reconciling
+  commission totals against the ledger, expect two `COMMISSIONS` rows per
+  round-trip trade, not one — summing only one leg will under-count by roughly
+  half.
+- **`comment` on ledger entries is free text, not a parseable field.** Its
+  format differs by account type and execution path (manual op vs. engine-
+  generated vs. correction), and wording has changed across releases. Use `type`
+  / `additionalType` (the enums) to drive logic; treat `comment` as
+  display-only. See `assets/examples/ledgers_response.json`.
+
+See `assets/examples/closed_positions_response.json` and
+`assets/examples/ledgers_response.json` for a worked shape of both sides of this
+correlation.
 
 ## Prefer streams for "live"
 

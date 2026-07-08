@@ -1,0 +1,34 @@
+[
+  {
+    "login": "149937",
+    "uuid": "23314e1b-d7b4-45c9-9ba2-cb0c9711c02c",
+    "version": "-634912661",
+    "group": "testUSD",
+    "accountType": "DEMO",
+    "accessRight": "FULL",
+    "isProView": false,
+    "financeInfo": {
+      "balance": 1000.0,
+      "equity": 1006.3,
+      "margin": 0.0,
+      "currency": "USD",
+      "currencyPrecision": 2
+    }
+  },
+  {
+    "login": "149938",
+    "uuid": "20b53096-1a4a-4fca-83fc-30099911784e",
+    "version": "12",
+    "group": "testUSD",
+    "accountType": "REAL",
+    "accessRight": "FULL",
+    "isProView": false,
+    "financeInfo": {
+      "balance": 500.0,
+      "equity": 500.0,
+      "margin": 0.0,
+      "currency": "USD",
+      "currencyPrecision": 2
+    }
+  }
+]

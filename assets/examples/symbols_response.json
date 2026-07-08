@@ -1,0 +1,28 @@
+[
+  {
+    "symbol": "EURUSD",
+    "description": "Euro vs US Dollar",
+    "baseCurrency": "EUR",
+    "quoteCurrency": "USD",
+    "type": "FOREX",
+    "pricePrecision": 5,
+    "volumePrecision": 2,
+    "volumeMin": "0.01",
+    "volumeMax": "100",
+    "volumeStep": "0.01",
+    "contractSize": "100000",
+    "leverage": 100,
+    "swapBuy": "-2.5",
+    "swapSell": "0.8",
+    "commission": 0,
+    "tradingHours": [
+      {
+        "dayNumber": 1,
+        "openHours": 0,
+        "openMinutes": 0,
+        "closeHours": 23,
+        "closeMinutes": 59
+      }
+    ]
+  }
+]

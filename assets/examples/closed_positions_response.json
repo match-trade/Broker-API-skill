@@ -1,0 +1,22 @@
+[
+  {
+    "positionId": "W0222619880145",
+    "uid": "W0222619880145_9f2c1a",
+    "login": "149937",
+    "group": "testUSD",
+    "symbol": "EURUSD",
+    "orderSide": "BUY",
+    "volume": 0.1,
+    "openTime": "2026-05-29T11:00:00.000Z",
+    "openPrice": 1.0854,
+    "closeTime": "2026-05-29T12:00:00.000Z",
+    "closePrice": 1.0871,
+    "stopLoss": null,
+    "takeProfit": null,
+    "swap": 0.0,
+    "commission": -0.7,
+    "profit": 17.0,
+    "netProfit": 16.3,
+    "comment": "closed via broker-api-v2"
+  }
+]

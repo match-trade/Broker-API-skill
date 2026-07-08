@@ -33,6 +33,11 @@ All REST paths are prefixed with `/v1` (e.g. `POST https://broker-api-v2-demo.ma
 - **Rate limit**: default **500 requests/minute**. Above that expect throttling —
   batch with the `*-by-ids` / bulk endpoints and the gRPC streams instead of
   polling tight loops.
+  - Treat this number as a **ceiling to stay under**, not a budget to plan up
+    to. It's shared per token/broker across every caller (parallel workers,
+    retries, other services on the same token), so designing to run right up
+    against 500/min leaves no headroom and trips `429` sooner than expected.
+    Client-side throttle comfortably below it — see `troubleshooting.md` §12.
 - **brokerID** is encoded in your token and scopes every call. You never pass it
   explicitly. In the shared sandbox it is `0`.
 - **Content-Type**: `application/json` for all REST bodies.

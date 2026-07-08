@@ -67,6 +67,12 @@ unique `brokerID` encoded in the token — you never pass it in requests.
    `type: error://broker-api/user-account/already-exists`). Older builds historically
    returned `200` and silently minted a new UUID, so still treat email as unique on
    your side and check before create. See `references/user-accounts.md`.
+7. **A `groups`-scoped trading-data query can return logins that aren't yours.**
+   Filtering `open-positions` / `closed-positions` / `ledgers` / etc. by
+   `groups[]` returns everything in that group — on a shared group that can
+   include other integrations' accounts, not just the ones you provisioned.
+   Verify every returned `login` via `GET /v1/trading-accounts/{login}` (it can
+   `404`, or belong to someone else) before treating it as your own.
 
 ## How to use this skill
 
@@ -82,21 +88,25 @@ unique `brokerID` encoded in the token — you never pass it in requests.
 
 ## Reference index
 
-| File | What's in it |
-|---|---|
-| `references/environments.md` | Base URLs, per-broker pattern, gRPC host/port, TLS, rate limit, time |
-| `references/authentication.md` | Bearer token, REST header vs gRPC metadata, how to obtain/rotate |
-| `references/endpoints-rest.md` | All 46 REST endpoints by section (method, path, body, query, codes) |
-| `references/user-accounts.md` | User-account lifecycle, duplicate/409, bulk delete, change password |
-| `references/trading-accounts.md` | Create/update, **optimistic locking**, account types, access rights, groups |
-| `references/balance-operations.md` | deposit/withdraw/credit-in/out, **non-idempotency**, 204 semantics |
-| `references/trading.md` | open/close/edit/reopen, pending & correction orders, ack model, partials |
-| `references/trading-data.md` | Read endpoints, filters, pagination, candles (`size`≤1000) |
-| `references/prediction-market.md` | Bets/outcomes, YES/NO PRED instruments, how to trade them |
-| `references/grpc-streaming.md` | 9 streams, heartbeat, stub generation, reconnection |
-| `references/enums.md` | All enums (REST + gRPC): account types, sides, statuses, ledger types… |
-| `references/troubleshooting.md` | Symptom → check → fix decision trees |
-| `references/error-model.md` | Standard error body, status codes, what each means |
+| File | What's in it | Request / Response |
+|---|---|---|
+| `references/environments.md` | Base URLs, per-broker pattern, gRPC host/port, TLS, rate limit, time | — |
+| `references/authentication.md` | Bearer token, REST header vs gRPC metadata, how to obtain/rotate | — |
+| `references/endpoints-rest.md` | All 46 REST endpoints by section (method, path, body, query, codes) | Request |
+| `references/user-accounts.md` | User-account lifecycle, duplicate/409, bulk delete, change password | Both |
+| `references/trading-accounts.md` | Create/update, **optimistic locking**, account types, access rights, groups | Both |
+| `references/balance-operations.md` | deposit/withdraw/credit-in/out, **non-idempotency**, 204 semantics | Request |
+| `references/trading.md` | open/close/edit/reopen, pending & correction orders, ack model, partials | Both |
+| `references/trading-data.md` | Read endpoints, filters, pagination, candles (`size`≤1000), position↔ledger correlation | Both |
+| `references/prediction-market.md` | Bets/outcomes, YES/NO PRED instruments, how to trade them, worked P&L example | Both |
+| `references/grpc-streaming.md` | 9 streams, heartbeat, stub generation, reconnection | Both |
+| `references/enums.md` | All enums (REST + gRPC): account types, sides, statuses, ledger types… | Both |
+| `references/troubleshooting.md` | Symptom → check → fix decision trees | — |
+| `references/error-model.md` | Standard error body, status codes, what each means | Response |
+
+Response field schemas live in `scripts/endpoints.json` (`response` key, added
+alongside `body`) and worked examples in `assets/examples/*_response.json` —
+the reference `.md` files above point into both.
 
 ## Status codes (standard across the API)
 
