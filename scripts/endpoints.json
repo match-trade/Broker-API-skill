@@ -149,53 +149,61 @@
       {
         "name": "uuid",
         "type": "string",
-        "required": true,
-        "example": "3c2f9b3e-...",
-        "desc": "Confirmed by the endpoint's own summary text (get-bet-by-uuid).",
-        "format": "uuid"
+        "example": "019d0b83-94b4-7a91-8567-20807cb81375",
+        "desc": "Unique identifier of the Bet. — Docs-confirmed (official API docs response schema)."
       },
       {
         "name": "title",
         "type": "string",
-        "required": true,
-        "example": "Will Team A win the match?",
-        "desc": "Confirmed by the endpoint's own summary text (\"event title\")."
+        "example": "Will Stranger Things release a new episode this year?",
+        "desc": "The main event question or title (e.g. \"Who will win the F1 Championship?\"). — Docs-confirmed (official API docs response schema)."
       },
       {
-        "name": "description",
+        "name": "subtitle",
         "type": "string",
-        "required": false,
-        "example": "",
-        "desc": "Confirmed by the endpoint's own summary text."
+        "example": "Before Jan 1, 2027",
+        "desc": "An optional secondary description providing additional context for the event. — Docs-confirmed (official API docs response schema)."
+      },
+      {
+        "name": "imageUrl",
+        "type": "string",
+        "desc": "URL of the event's display image or icon. — Docs-confirmed (official API docs response schema)."
       },
       {
         "name": "category",
         "type": "string",
-        "required": false,
-        "example": "Sport",
-        "desc": "Confirmed by the endpoint's own summary text."
+        "example": "Entertainment",
+        "desc": "Category of the event (e.g. Politics, Sports, Economics). — Docs-confirmed (official API docs response schema)."
       },
       {
         "name": "type",
         "type": "string",
-        "required": true,
         "example": "BINARY",
-        "desc": "BINARY or MULTI_CHOICE — see enums.md."
+        "desc": "Internal type classification of the Bet. — Docs-confirmed (official API docs response schema)."
       },
       {
         "name": "status",
         "type": "string",
-        "required": true,
         "example": "ACTIVE",
-        "desc": "Lifecycle status, e.g. ACTIVE, RESOLVED — see enums.md."
+        "desc": "Current lifecycle status of the Bet. See GET /v1/bets for the full list of possible values and their meanings. — Docs-confirmed (official API docs response schema)."
       },
       {
-        "name": "expectedCloseTime",
+        "name": "closeDate",
         "type": "string",
-        "required": false,
-        "example": "2026-08-01T18:00:00.000Z",
-        "desc": "TODO: field name/shape not confirmed by API docs — present on Outcome per prediction-market.md; presence at the Bet level is unconfirmed.",
-        "format": "date-time"
+        "example": "2027-01-01T04:59:00Z",
+        "desc": "The date and time when trading on this Bet will close (no new positions accepted after this point). — Docs-confirmed (official API docs response schema)."
+      },
+      {
+        "name": "resolvedDate",
+        "type": "string",
+        "example": "null",
+        "desc": "The date and time when the Bet was or is expected to be resolved and all positions settled. — Docs-confirmed (official API docs response schema)."
+      },
+      {
+        "name": "created",
+        "type": "string",
+        "example": "2026-03-20T13:51:05.912289Z",
+        "desc": "Timestamp of when the Bet was created. — Docs-confirmed (official API docs response schema)."
       }
     ],
     "successCodes": [
@@ -206,7 +214,8 @@
       401,
       403,
       500
-    ]
+    ],
+    "responseSource": "Official broker-api-v2 docs (Theneo) response schema; cross-checked against live-verified integrator findings 2026-07."
   },
   {
     "section": "prediction-market",
@@ -220,53 +229,53 @@
       {
         "name": "0",
         "type": "object",
-        "required": false,
-        "example": "",
-        "desc": "Array of outcome objects for the Bet.",
+        "desc": "Docs-confirmed (official API docs response schema).",
         "arrayItems": [
+          {
+            "name": "title",
+            "type": "string",
+            "example": "Yes",
+            "desc": "The name of this outcome as displayed to the end user (e.g. \"Verstappen\", \"Yes\", \"Candidate A\"). — Docs-confirmed (official API docs response schema)."
+          },
           {
             "name": "externalId",
             "type": "string",
-            "required": true,
-            "example": "OUTC-123",
-            "desc": "Confirmed — see prediction-market.md (current name, was `ticker`)."
-          },
-          {
-            "name": "expectedCloseTime",
-            "type": "string",
-            "required": false,
-            "example": "2026-08-01T18:00:00.000Z",
-            "desc": "Confirmed — see prediction-market.md (current name, was `closeTime`).",
-            "format": "date-time"
+            "example": "XYZ-27JAN01",
+            "desc": "The external ticker identifier for this outcome, used as the basis for instrument naming in the trading engine. — Docs-confirmed (official API docs response schema)."
           },
           {
             "name": "instrumentYesName",
             "type": "string",
-            "required": true,
-            "example": "OUTC-123-YES",
-            "desc": "Confirmed — see prediction-market.md."
+            "example": "XYZ-27JAN01-YES",
+            "desc": "The name of the YES-side PRED instrument in the trading engine. Pass this as the symbol when opening a BUY position if the client believes this outcome will occur. — Docs-confirmed (official API docs response schema)."
           },
           {
             "name": "instrumentNoName",
             "type": "string",
-            "required": true,
-            "example": "OUTC-123-NO",
-            "desc": "Confirmed — see prediction-market.md."
+            "example": "XYZ-27JAN01-NO",
+            "desc": "The name of the NO-side PRED instrument in the trading engine. Pass this as the symbol when opening a BUY position if the client believes this outcome will not occur. — Docs-confirmed (official API docs response schema)."
           },
           {
             "name": "status",
             "type": "string",
-            "required": true,
             "example": "ACTIVE",
-            "desc": "Confirmed — see prediction-market.md."
+            "desc": "Current status of this outcome. — Docs-confirmed (official API docs response schema)."
           },
           {
-            "name": "uuid",
+            "name": "result",
+            "type": "boolean",
+            "desc": "The settlement result of this outcome. true means this outcome was determined to be correct (YES wins); false means it was not (NO wins). null or absent if the Bet has not yet been resolved. — Docs-confirmed (official API docs response schema)."
+          },
+          {
+            "name": "resolvedDate",
             "type": "string",
-            "required": false,
-            "example": "6f1a2b3c-...",
-            "desc": "TODO: field name/shape not confirmed by API docs — an outcome identifier is implied (it's addressed individually) but no id field name is confirmed in any reference doc.",
-            "format": "uuid"
+            "desc": "The date and time when this outcome was resolved and positions were settled. — Docs-confirmed (official API docs response schema)."
+          },
+          {
+            "name": "expectedCloseTime",
+            "type": "string",
+            "example": "2027-01-01T04:59:00Z",
+            "desc": "The date and time when trading on this outcome closed. — Docs-confirmed (official API docs response schema)."
           }
         ]
       }
@@ -279,7 +288,8 @@
       401,
       403,
       500
-    ]
+    ],
+    "responseSource": "Official broker-api-v2 docs (Theneo) response schema; cross-checked against live-verified integrator findings 2026-07."
   },
   {
     "section": "prediction-market",
@@ -317,86 +327,68 @@
       {
         "name": "items",
         "type": "array",
-        "required": true,
-        "example": "",
-        "desc": "Confirmed — see prediction-market.md.",
+        "desc": "List items have NO `description` field (a previous version of this file invented one). `imageUrl` and `created` are real (live-verified + docs). Docs-confirmed (official API docs response schema).",
         "arrayItems": [
           {
             "name": "uuid",
             "type": "string",
-            "required": true,
-            "example": "3c2f9b3e-...",
-            "desc": "Confirmed by the endpoint's own summary text (get-bet-by-uuid).",
-            "format": "uuid"
+            "example": "019e3faa-7489-7c05-b304-33eb4fd3addb",
+            "desc": "Docs-confirmed (official API docs response schema)."
           },
           {
             "name": "title",
             "type": "string",
-            "required": true,
-            "example": "Will Team A win the match?",
-            "desc": "Confirmed by the endpoint's own summary text (\"event title\")."
+            "example": "Freiburg vs Aston Villa",
+            "desc": "Docs-confirmed (official API docs response schema)."
           },
           {
-            "name": "description",
+            "name": "imageUrl",
             "type": "string",
-            "required": false,
-            "example": "",
-            "desc": "Confirmed by the endpoint's own summary text."
+            "desc": "Docs-confirmed (official API docs response schema)."
           },
           {
             "name": "category",
             "type": "string",
-            "required": false,
-            "example": "Sport",
-            "desc": "Confirmed by the endpoint's own summary text."
+            "example": "Sports",
+            "desc": "Docs-confirmed (official API docs response schema)."
           },
           {
             "name": "type",
             "type": "string",
-            "required": true,
-            "example": "BINARY",
-            "desc": "BINARY or MULTI_CHOICE — see enums.md."
+            "example": "MULTI_CHOICE",
+            "desc": "Docs-confirmed (official API docs response schema)."
           },
           {
             "name": "status",
             "type": "string",
-            "required": true,
-            "example": "ACTIVE",
-            "desc": "Lifecycle status, e.g. ACTIVE, RESOLVED — see enums.md."
+            "example": "RESOLVED",
+            "desc": "Docs-confirmed (official API docs response schema)."
           },
           {
-            "name": "expectedCloseTime",
+            "name": "created",
             "type": "string",
-            "required": false,
-            "example": "2026-08-01T18:00:00.000Z",
-            "desc": "TODO: field name/shape not confirmed by API docs — present on Outcome per prediction-market.md; presence at the Bet level is unconfirmed.",
-            "format": "date-time"
+            "example": "2026-05-19T09:56:36.107977Z",
+            "desc": "Docs-confirmed (official API docs response schema)."
           }
         ]
       },
       {
         "name": "total",
         "type": "integer",
-        "required": true,
-        "example": 1,
-        "desc": "Confirmed — see prediction-market.md.",
-        "format": "int64"
+        "example": 64,
+        "desc": "Total number of Bets matching the filter. — Docs-confirmed (official API docs response schema)."
       },
       {
         "name": "page",
         "type": "integer",
-        "required": true,
         "example": 0,
-        "desc": "Confirmed — see prediction-market.md.",
-        "format": "int32"
+        "desc": "Current page number returned. — Docs-confirmed (official API docs response schema)."
       },
       {
         "name": "size",
         "type": "integer",
-        "required": true,
-        "example": 20,
-        "desc": "Confirmed — see prediction-market.md.",
-        "format": "int32"
+        "example": 2,
+        "desc": "Number of items per page in this response. — Docs-confirmed (official API docs response schema)."
       }
     ],
     "successCodes": [
@@ -407,7 +399,8 @@
       401,
       403,
       500
-    ]
+    ],
+    "responseSource": "Official broker-api-v2 docs (Theneo) response schema; cross-checked against live-verified integrator findings 2026-07."
   },
   {
     "section": "trading-accounts",
@@ -666,179 +659,128 @@
     "body": [],
     "response": [
       {
-        "name": "login",
-        "type": "string",
-        "required": true,
-        "example": "149937",
-        "desc": "Confirmed in trading-accounts.md (fields explicitly listed as echoed on the 200 response)."
-      },
-      {
         "name": "uuid",
         "type": "string",
-        "required": true,
-        "example": "23314e1b-d7b4-45c9-9ba2-cb0c9711c02c",
-        "desc": "Confirmed in trading-accounts.md (fields explicitly listed as echoed on the 200 response).",
-        "format": "uuid"
+        "example": "21483d4d-1f86-4ed8-978b-352c9727049b",
+        "desc": "Docs-confirmed (official API docs response schema)."
       },
       {
-        "name": "version",
+        "name": "created",
         "type": "string",
-        "required": true,
-        "example": "-634912661",
-        "desc": "Confirmed in trading-accounts.md (fields explicitly listed as echoed on the 200 response). Opaque signed integer — treat as a token, not a counter (see trading-accounts.md)."
+        "example": "2026-05-28T07:32:15.299760Z",
+        "desc": "Docs-confirmed (official API docs response schema)."
+      },
+      {
+        "name": "brokerId",
+        "type": "number",
+        "example": 1,
+        "desc": "Docs-confirmed (official API docs response schema)."
+      },
+      {
+        "name": "login",
+        "type": "string",
+        "example": "226",
+        "desc": "Docs-confirmed (official API docs response schema)."
       },
       {
         "name": "group",
         "type": "string",
-        "required": true,
         "example": "testUSD",
-        "desc": "TODO: field name/shape not confirmed by API docs — not explicitly listed in the 200-response summary but required to render/update the account."
+        "desc": "Docs-confirmed (official API docs response schema)."
       },
       {
-        "name": "accountType",
-        "type": "string",
-        "required": true,
-        "example": "DEMO",
-        "desc": "Confirmed in trading-accounts.md (fields explicitly listed as echoed on the 200 response)."
+        "name": "leverageRatioPercent",
+        "type": "integer",
+        "example": 100,
+        "desc": "Docs-confirmed (official API docs response schema)."
       },
       {
         "name": "accessRight",
         "type": "string",
-        "required": true,
         "example": "FULL",
-        "desc": "Confirmed in trading-accounts.md (fields explicitly listed as echoed on the 200 response)."
+        "desc": "Docs-confirmed (official API docs response schema). One of: FULL, CLOSE_ONLY, TRADING_DISABLED, TRADING_AND_LOGIN_DISABLED, LOCKED_CLOSE_ONLY."
       },
       {
         "name": "isProView",
         "type": "boolean",
-        "required": false,
         "example": false,
-        "desc": "TODO: field name/shape not confirmed by API docs — mirrors the create request field."
+        "desc": "Docs-confirmed (official API docs response schema)."
       },
       {
-        "name": "financeInfo",
-        "type": "object",
-        "required": true,
-        "example": "",
-        "desc": "Confirmed in trading-accounts.md (fields explicitly listed as echoed on the 200 response).",
-        "arrayItems": [
-          {
-            "name": "balance",
-            "type": "number",
-            "required": true,
-            "example": 1000,
-            "desc": "Current balance. Confirmed in trading-accounts.md (fields explicitly listed as echoed on the 200 response)."
-          },
-          {
-            "name": "equity",
-            "type": "number",
-            "required": true,
-            "example": 1000,
-            "desc": "Current equity. Confirmed in trading-accounts.md (fields explicitly listed as echoed on the 200 response)."
-          },
-          {
-            "name": "margin",
-            "type": "number",
-            "required": true,
-            "example": 0,
-            "desc": "Used margin. Confirmed in trading-accounts.md (fields explicitly listed as echoed on the 200 response)."
-          },
-          {
-            "name": "currency",
-            "type": "string",
-            "required": true,
-            "example": "USD",
-            "desc": "Confirmed in trading-accounts.md (fields explicitly listed as echoed on the 200 response)."
-          },
-          {
-            "name": "currencyPrecision",
-            "type": "integer",
-            "required": true,
-            "example": 2,
-            "desc": "Confirmed in trading-accounts.md (fields explicitly listed as echoed on the 200 response).",
-            "format": "int32"
-          }
-        ]
+        "name": "accountType",
+        "type": "string",
+        "example": "REAL",
+        "desc": "Docs-confirmed (official API docs response schema). One of: DEMO, REAL."
       },
       {
         "name": "accountDetails",
         "type": "object",
-        "required": false,
-        "example": "",
-        "desc": "TODO: field name/shape not confirmed by API docs — plausible but unconfirmed — mirrors the create request shape.",
+        "desc": "Docs-confirmed (official API docs response schema).",
         "arrayItems": [
           {
             "name": "firstName",
             "type": "string",
-            "required": true,
-            "example": "Name",
-            "desc": "TODO: field name/shape not confirmed by API docs — mirrors the create request field; not confirmed as echoed verbatim on GET."
+            "example": "MTR",
+            "desc": "Docs-confirmed (official API docs response schema)."
           },
           {
             "name": "lastName",
             "type": "string",
-            "required": true,
-            "example": "Surname",
-            "desc": "TODO: field name/shape not confirmed by API docs — mirrors the create request field."
+            "example": "Broker Api",
+            "desc": "Docs-confirmed (official API docs response schema)."
           },
           {
             "name": "phoneNumber",
             "type": "string",
-            "required": false,
-            "example": "",
-            "desc": "TODO: field name/shape not confirmed by API docs — mirrors the create request field."
+            "example": "123456789",
+            "desc": "Docs-confirmed (official API docs response schema)."
           },
           {
             "name": "dateOfBirth",
             "type": "string",
-            "required": false,
-            "example": "1990-01-01",
-            "desc": "TODO: field name/shape not confirmed by API docs — mirrors the create request field.",
-            "format": "date"
+            "example": "1990-12-05",
+            "desc": "Docs-confirmed (official API docs response schema)."
           },
           {
             "name": "bankAccount",
             "type": "string",
-            "required": false,
-            "example": "",
-            "desc": "TODO: field name/shape not confirmed by API docs — mirrors the create request field."
+            "example": "bank account",
+            "desc": "Docs-confirmed (official API docs response schema)."
           },
           {
             "name": "addressDetails",
             "type": "object",
-            "required": false,
-            "example": "",
-            "desc": "TODO: field name/shape not confirmed by API docs — mirrors the create request field.",
+            "desc": "Docs-confirmed (official API docs response schema).",
             "arrayItems": [
               {
                 "name": "address",
                 "type": "string",
-                "required": false,
-                "example": ""
+                "example": "home",
+                "desc": "Docs-confirmed (official API docs response schema)."
               },
               {
                 "name": "country",
                 "type": "string",
-                "required": false,
-                "example": "PL"
+                "example": "PL",
+                "desc": "Docs-confirmed (official API docs response schema)."
               },
               {
                 "name": "state",
                 "type": "string",
-                "required": false,
-                "example": ""
+                "example": "yes",
+                "desc": "Docs-confirmed (official API docs response schema)."
               },
               {
                 "name": "city",
                 "type": "string",
-                "required": false,
-                "example": ""
+                "example": "Pzn",
+                "desc": "Docs-confirmed (official API docs response schema)."
               },
               {
                 "name": "zipCode",
                 "type": "string",
-                "required": false,
-                "example": ""
+                "example": "61-484",
+                "desc": "Docs-confirmed (official API docs response schema)."
               }
             ]
           }
@@ -847,9 +789,86 @@
       {
         "name": "remarks",
         "type": "string",
-        "required": false,
-        "example": "",
-        "desc": "TODO: field name/shape not confirmed by API docs — mirrors the create request field."
+        "desc": "Docs-confirmed (official API docs response schema)."
+      },
+      {
+        "name": "financeInfo",
+        "type": "object",
+        "desc": "Docs-confirmed (official API docs response schema).",
+        "arrayItems": [
+          {
+            "name": "balance",
+            "type": "number",
+            "example": 10000,
+            "desc": "Docs-confirmed (official API docs response schema)."
+          },
+          {
+            "name": "equity",
+            "type": "number",
+            "example": 10000,
+            "desc": "Docs-confirmed (official API docs response schema)."
+          },
+          {
+            "name": "profit",
+            "type": "number",
+            "example": 0,
+            "desc": "Docs-confirmed (official API docs response schema)."
+          },
+          {
+            "name": "netProfit",
+            "type": "number",
+            "example": 0,
+            "desc": "Docs-confirmed (official API docs response schema)."
+          },
+          {
+            "name": "margin",
+            "type": "number",
+            "example": 0,
+            "desc": "Docs-confirmed (official API docs response schema)."
+          },
+          {
+            "name": "freeMargin",
+            "type": "number",
+            "example": 10000,
+            "desc": "Docs-confirmed (official API docs response schema)."
+          },
+          {
+            "name": "marginLevel",
+            "type": "number",
+            "example": 0,
+            "desc": "Docs-confirmed (official API docs response schema)."
+          },
+          {
+            "name": "credit",
+            "type": "number",
+            "example": 0,
+            "desc": "Docs-confirmed (official API docs response schema)."
+          },
+          {
+            "name": "currency",
+            "type": "string",
+            "example": "USD",
+            "desc": "Docs-confirmed (official API docs response schema)."
+          },
+          {
+            "name": "currencyPrecision",
+            "type": "integer",
+            "example": 2,
+            "desc": "Docs-confirmed (official API docs response schema)."
+          }
+        ]
+      },
+      {
+        "name": "missingInTradingSystem",
+        "type": "boolean",
+        "example": false,
+        "desc": "Docs-confirmed (official API docs response schema)."
+      },
+      {
+        "name": "version",
+        "type": "number",
+        "example": 166505260,
+        "desc": "Docs-confirmed (official API docs response schema)."
       }
     ],
     "successCodes": [
@@ -860,7 +879,8 @@
       401,
       403,
       500
-    ]
+    ],
+    "responseSource": "Official broker-api-v2 docs (Theneo) response schema; cross-checked against live-verified integrator findings 2026-07."
   },
   {
     "section": "trading-accounts",
@@ -872,179 +892,128 @@
     "body": [],
     "response": [
       {
-        "name": "login",
-        "type": "string",
-        "required": true,
-        "example": "149937",
-        "desc": "Confirmed in trading-accounts.md (fields explicitly listed as echoed on the 200 response)."
-      },
-      {
         "name": "uuid",
         "type": "string",
-        "required": true,
-        "example": "23314e1b-d7b4-45c9-9ba2-cb0c9711c02c",
-        "desc": "Confirmed in trading-accounts.md (fields explicitly listed as echoed on the 200 response).",
-        "format": "uuid"
+        "example": "21483d4d-1f86-4ed8-978b-352c9727049b",
+        "desc": "Docs-confirmed (official API docs response schema)."
       },
       {
-        "name": "version",
+        "name": "created",
         "type": "string",
-        "required": true,
-        "example": "-634912661",
-        "desc": "Confirmed in trading-accounts.md (fields explicitly listed as echoed on the 200 response). Opaque signed integer — treat as a token, not a counter (see trading-accounts.md)."
+        "example": "2026-05-28T07:32:15.299760Z",
+        "desc": "Docs-confirmed (official API docs response schema)."
+      },
+      {
+        "name": "brokerId",
+        "type": "number",
+        "example": 1,
+        "desc": "Docs-confirmed (official API docs response schema)."
+      },
+      {
+        "name": "login",
+        "type": "string",
+        "example": "226",
+        "desc": "Docs-confirmed (official API docs response schema)."
       },
       {
         "name": "group",
         "type": "string",
-        "required": true,
         "example": "testUSD",
-        "desc": "TODO: field name/shape not confirmed by API docs — not explicitly listed in the 200-response summary but required to render/update the account."
+        "desc": "Docs-confirmed (official API docs response schema)."
       },
       {
-        "name": "accountType",
-        "type": "string",
-        "required": true,
-        "example": "DEMO",
-        "desc": "Confirmed in trading-accounts.md (fields explicitly listed as echoed on the 200 response)."
+        "name": "leverageRatioPercent",
+        "type": "integer",
+        "example": 100,
+        "desc": "Docs-confirmed (official API docs response schema)."
       },
       {
         "name": "accessRight",
         "type": "string",
-        "required": true,
         "example": "FULL",
-        "desc": "Confirmed in trading-accounts.md (fields explicitly listed as echoed on the 200 response)."
+        "desc": "Docs-confirmed (official API docs response schema). One of: FULL, CLOSE_ONLY, TRADING_DISABLED, TRADING_AND_LOGIN_DISABLED, LOCKED_CLOSE_ONLY."
       },
       {
         "name": "isProView",
         "type": "boolean",
-        "required": false,
         "example": false,
-        "desc": "TODO: field name/shape not confirmed by API docs — mirrors the create request field."
+        "desc": "Docs-confirmed (official API docs response schema)."
       },
       {
-        "name": "financeInfo",
-        "type": "object",
-        "required": true,
-        "example": "",
-        "desc": "Confirmed in trading-accounts.md (fields explicitly listed as echoed on the 200 response).",
-        "arrayItems": [
-          {
-            "name": "balance",
-            "type": "number",
-            "required": true,
-            "example": 1000,
-            "desc": "Current balance. Confirmed in trading-accounts.md (fields explicitly listed as echoed on the 200 response)."
-          },
-          {
-            "name": "equity",
-            "type": "number",
-            "required": true,
-            "example": 1000,
-            "desc": "Current equity. Confirmed in trading-accounts.md (fields explicitly listed as echoed on the 200 response)."
-          },
-          {
-            "name": "margin",
-            "type": "number",
-            "required": true,
-            "example": 0,
-            "desc": "Used margin. Confirmed in trading-accounts.md (fields explicitly listed as echoed on the 200 response)."
-          },
-          {
-            "name": "currency",
-            "type": "string",
-            "required": true,
-            "example": "USD",
-            "desc": "Confirmed in trading-accounts.md (fields explicitly listed as echoed on the 200 response)."
-          },
-          {
-            "name": "currencyPrecision",
-            "type": "integer",
-            "required": true,
-            "example": 2,
-            "desc": "Confirmed in trading-accounts.md (fields explicitly listed as echoed on the 200 response).",
-            "format": "int32"
-          }
-        ]
+        "name": "accountType",
+        "type": "string",
+        "example": "REAL",
+        "desc": "Docs-confirmed (official API docs response schema). One of: DEMO, REAL."
       },
       {
         "name": "accountDetails",
         "type": "object",
-        "required": false,
-        "example": "",
-        "desc": "TODO: field name/shape not confirmed by API docs — plausible but unconfirmed — mirrors the create request shape.",
+        "desc": "Docs-confirmed (official API docs response schema).",
         "arrayItems": [
           {
             "name": "firstName",
             "type": "string",
-            "required": true,
-            "example": "Name",
-            "desc": "TODO: field name/shape not confirmed by API docs — mirrors the create request field; not confirmed as echoed verbatim on GET."
+            "example": "MTR",
+            "desc": "Docs-confirmed (official API docs response schema)."
           },
           {
             "name": "lastName",
             "type": "string",
-            "required": true,
-            "example": "Surname",
-            "desc": "TODO: field name/shape not confirmed by API docs — mirrors the create request field."
+            "example": "Broker Api",
+            "desc": "Docs-confirmed (official API docs response schema)."
           },
           {
             "name": "phoneNumber",
             "type": "string",
-            "required": false,
-            "example": "",
-            "desc": "TODO: field name/shape not confirmed by API docs — mirrors the create request field."
+            "example": "123456789",
+            "desc": "Docs-confirmed (official API docs response schema)."
           },
           {
             "name": "dateOfBirth",
             "type": "string",
-            "required": false,
-            "example": "1990-01-01",
-            "desc": "TODO: field name/shape not confirmed by API docs — mirrors the create request field.",
-            "format": "date"
+            "example": "1990-12-05",
+            "desc": "Docs-confirmed (official API docs response schema)."
           },
           {
             "name": "bankAccount",
             "type": "string",
-            "required": false,
-            "example": "",
-            "desc": "TODO: field name/shape not confirmed by API docs — mirrors the create request field."
+            "example": "bank account",
+            "desc": "Docs-confirmed (official API docs response schema)."
           },
           {
             "name": "addressDetails",
             "type": "object",
-            "required": false,
-            "example": "",
-            "desc": "TODO: field name/shape not confirmed by API docs — mirrors the create request field.",
+            "desc": "Docs-confirmed (official API docs response schema).",
             "arrayItems": [
               {
                 "name": "address",
                 "type": "string",
-                "required": false,
-                "example": ""
+                "example": "home",
+                "desc": "Docs-confirmed (official API docs response schema)."
               },
               {
                 "name": "country",
                 "type": "string",
-                "required": false,
-                "example": "PL"
+                "example": "PL",
+                "desc": "Docs-confirmed (official API docs response schema)."
               },
               {
                 "name": "state",
                 "type": "string",
-                "required": false,
-                "example": ""
+                "example": "yes",
+                "desc": "Docs-confirmed (official API docs response schema)."
               },
               {
                 "name": "city",
                 "type": "string",
-                "required": false,
-                "example": ""
+                "example": "Pzn",
+                "desc": "Docs-confirmed (official API docs response schema)."
               },
               {
                 "name": "zipCode",
                 "type": "string",
-                "required": false,
-                "example": ""
+                "example": "61-484",
+                "desc": "Docs-confirmed (official API docs response schema)."
               }
             ]
           }
@@ -1053,9 +1022,86 @@
       {
         "name": "remarks",
         "type": "string",
-        "required": false,
-        "example": "",
-        "desc": "TODO: field name/shape not confirmed by API docs — mirrors the create request field."
+        "desc": "Docs-confirmed (official API docs response schema)."
+      },
+      {
+        "name": "financeInfo",
+        "type": "object",
+        "desc": "Docs-confirmed (official API docs response schema).",
+        "arrayItems": [
+          {
+            "name": "balance",
+            "type": "number",
+            "example": 10000,
+            "desc": "Docs-confirmed (official API docs response schema)."
+          },
+          {
+            "name": "equity",
+            "type": "number",
+            "example": 10000,
+            "desc": "Docs-confirmed (official API docs response schema)."
+          },
+          {
+            "name": "profit",
+            "type": "number",
+            "example": 0,
+            "desc": "Docs-confirmed (official API docs response schema)."
+          },
+          {
+            "name": "netProfit",
+            "type": "number",
+            "example": 0,
+            "desc": "Docs-confirmed (official API docs response schema)."
+          },
+          {
+            "name": "margin",
+            "type": "number",
+            "example": 0,
+            "desc": "Docs-confirmed (official API docs response schema)."
+          },
+          {
+            "name": "freeMargin",
+            "type": "number",
+            "example": 10000,
+            "desc": "Docs-confirmed (official API docs response schema)."
+          },
+          {
+            "name": "marginLevel",
+            "type": "number",
+            "example": 0,
+            "desc": "Docs-confirmed (official API docs response schema)."
+          },
+          {
+            "name": "credit",
+            "type": "number",
+            "example": 0,
+            "desc": "Docs-confirmed (official API docs response schema)."
+          },
+          {
+            "name": "currency",
+            "type": "string",
+            "example": "USD",
+            "desc": "Docs-confirmed (official API docs response schema)."
+          },
+          {
+            "name": "currencyPrecision",
+            "type": "integer",
+            "example": 2,
+            "desc": "Docs-confirmed (official API docs response schema)."
+          }
+        ]
+      },
+      {
+        "name": "missingInTradingSystem",
+        "type": "boolean",
+        "example": false,
+        "desc": "Docs-confirmed (official API docs response schema)."
+      },
+      {
+        "name": "version",
+        "type": "number",
+        "example": 166505260,
+        "desc": "Docs-confirmed (official API docs response schema)."
       }
     ],
     "successCodes": [
@@ -1066,7 +1112,8 @@
       401,
       403,
       500
-    ]
+    ],
+    "responseSource": "Official broker-api-v2 docs (Theneo) response schema; cross-checked against live-verified integrator findings 2026-07."
   },
   {
     "section": "trading-accounts",
@@ -1107,186 +1154,125 @@
     "body": [],
     "response": [
       {
-        "name": "0",
-        "type": "object",
-        "required": false,
-        "example": "",
-        "desc": "One trading-account object — see get-trading-account-by-login response. Response is a flat array (NOT an items/total wrapper — that shape is specific to GET /v1/bets; see trading-data.md pagination section).",
+        "name": "content",
+        "type": "array",
+        "desc": "Spring page envelope {content, totalPages, totalElements, number, size} — live-verified and docs-confirmed. (An earlier version of this skill wrongly claimed a flat array here.)",
         "arrayItems": [
-          {
-            "name": "login",
-            "type": "string",
-            "required": true,
-            "example": "149937",
-            "desc": "Confirmed in trading-accounts.md (fields explicitly listed as echoed on the 200 response)."
-          },
           {
             "name": "uuid",
             "type": "string",
-            "required": true,
-            "example": "23314e1b-d7b4-45c9-9ba2-cb0c9711c02c",
-            "desc": "Confirmed in trading-accounts.md (fields explicitly listed as echoed on the 200 response).",
-            "format": "uuid"
+            "example": "1511e388-8df8-43d1-a593-61fc8547c178",
+            "desc": "Docs-confirmed (official API docs response schema)."
           },
           {
-            "name": "version",
+            "name": "created",
             "type": "string",
-            "required": true,
-            "example": "-634912661",
-            "desc": "Confirmed in trading-accounts.md (fields explicitly listed as echoed on the 200 response). Opaque signed integer — treat as a token, not a counter (see trading-accounts.md)."
+            "example": "2026-05-28T08:49:44.008430Z",
+            "desc": "Docs-confirmed (official API docs response schema)."
+          },
+          {
+            "name": "brokerId",
+            "type": "number",
+            "example": 1,
+            "desc": "Docs-confirmed (official API docs response schema)."
+          },
+          {
+            "name": "login",
+            "type": "string",
+            "example": "229",
+            "desc": "Docs-confirmed (official API docs response schema)."
           },
           {
             "name": "group",
             "type": "string",
-            "required": true,
             "example": "testUSD",
-            "desc": "TODO: field name/shape not confirmed by API docs — not explicitly listed in the 200-response summary but required to render/update the account."
+            "desc": "Docs-confirmed (official API docs response schema)."
           },
           {
-            "name": "accountType",
-            "type": "string",
-            "required": true,
-            "example": "DEMO",
-            "desc": "Confirmed in trading-accounts.md (fields explicitly listed as echoed on the 200 response)."
+            "name": "leverageRatioPercent",
+            "type": "integer",
+            "example": 100,
+            "desc": "Docs-confirmed (official API docs response schema)."
           },
           {
             "name": "accessRight",
             "type": "string",
-            "required": true,
             "example": "FULL",
-            "desc": "Confirmed in trading-accounts.md (fields explicitly listed as echoed on the 200 response)."
+            "desc": "Docs-confirmed (official API docs response schema). One of: FULL, CLOSE_ONLY, TRADING_DISABLED, TRADING_AND_LOGIN_DISABLED, LOCKED_CLOSE_ONLY."
           },
           {
             "name": "isProView",
             "type": "boolean",
-            "required": false,
             "example": false,
-            "desc": "TODO: field name/shape not confirmed by API docs — mirrors the create request field."
+            "desc": "Docs-confirmed (official API docs response schema)."
           },
           {
-            "name": "financeInfo",
-            "type": "object",
-            "required": true,
-            "example": "",
-            "desc": "Confirmed in trading-accounts.md (fields explicitly listed as echoed on the 200 response).",
-            "arrayItems": [
-              {
-                "name": "balance",
-                "type": "number",
-                "required": true,
-                "example": 1000,
-                "desc": "Current balance. Confirmed in trading-accounts.md (fields explicitly listed as echoed on the 200 response)."
-              },
-              {
-                "name": "equity",
-                "type": "number",
-                "required": true,
-                "example": 1000,
-                "desc": "Current equity. Confirmed in trading-accounts.md (fields explicitly listed as echoed on the 200 response)."
-              },
-              {
-                "name": "margin",
-                "type": "number",
-                "required": true,
-                "example": 0,
-                "desc": "Used margin. Confirmed in trading-accounts.md (fields explicitly listed as echoed on the 200 response)."
-              },
-              {
-                "name": "currency",
-                "type": "string",
-                "required": true,
-                "example": "USD",
-                "desc": "Confirmed in trading-accounts.md (fields explicitly listed as echoed on the 200 response)."
-              },
-              {
-                "name": "currencyPrecision",
-                "type": "integer",
-                "required": true,
-                "example": 2,
-                "desc": "Confirmed in trading-accounts.md (fields explicitly listed as echoed on the 200 response).",
-                "format": "int32"
-              }
-            ]
+            "name": "accountType",
+            "type": "string",
+            "example": "DEMO",
+            "desc": "Docs-confirmed (official API docs response schema). One of: DEMO, REAL."
           },
           {
             "name": "accountDetails",
             "type": "object",
-            "required": false,
-            "example": "",
-            "desc": "TODO: field name/shape not confirmed by API docs — plausible but unconfirmed — mirrors the create request shape.",
+            "desc": "Docs-confirmed (official API docs response schema).",
             "arrayItems": [
               {
                 "name": "firstName",
                 "type": "string",
-                "required": true,
                 "example": "Name",
-                "desc": "TODO: field name/shape not confirmed by API docs — mirrors the create request field; not confirmed as echoed verbatim on GET."
+                "desc": "Docs-confirmed (official API docs response schema)."
               },
               {
                 "name": "lastName",
                 "type": "string",
-                "required": true,
                 "example": "Surname",
-                "desc": "TODO: field name/shape not confirmed by API docs — mirrors the create request field."
+                "desc": "Docs-confirmed (official API docs response schema)."
               },
               {
                 "name": "phoneNumber",
                 "type": "string",
-                "required": false,
-                "example": "",
-                "desc": "TODO: field name/shape not confirmed by API docs — mirrors the create request field."
+                "desc": "Docs-confirmed (official API docs response schema)."
               },
               {
                 "name": "dateOfBirth",
                 "type": "string",
-                "required": false,
-                "example": "1990-01-01",
-                "desc": "TODO: field name/shape not confirmed by API docs — mirrors the create request field.",
-                "format": "date"
+                "desc": "Docs-confirmed (official API docs response schema)."
               },
               {
                 "name": "bankAccount",
                 "type": "string",
-                "required": false,
-                "example": "",
-                "desc": "TODO: field name/shape not confirmed by API docs — mirrors the create request field."
+                "desc": "Docs-confirmed (official API docs response schema)."
               },
               {
                 "name": "addressDetails",
                 "type": "object",
-                "required": false,
-                "example": "",
-                "desc": "TODO: field name/shape not confirmed by API docs — mirrors the create request field.",
+                "desc": "Docs-confirmed (official API docs response schema).",
                 "arrayItems": [
                   {
                     "name": "address",
                     "type": "string",
-                    "required": false,
-                    "example": ""
+                    "desc": "Docs-confirmed (official API docs response schema)."
                   },
                   {
                     "name": "country",
                     "type": "string",
-                    "required": false,
-                    "example": "PL"
+                    "desc": "Docs-confirmed (official API docs response schema)."
                   },
                   {
                     "name": "state",
                     "type": "string",
-                    "required": false,
-                    "example": ""
+                    "desc": "Docs-confirmed (official API docs response schema)."
                   },
                   {
                     "name": "city",
                     "type": "string",
-                    "required": false,
-                    "example": ""
+                    "desc": "Docs-confirmed (official API docs response schema)."
                   },
                   {
                     "name": "zipCode",
                     "type": "string",
-                    "required": false,
-                    "example": ""
+                    "desc": "Docs-confirmed (official API docs response schema)."
                   }
                 ]
               }
@@ -1295,11 +1281,112 @@
           {
             "name": "remarks",
             "type": "string",
-            "required": false,
-            "example": "",
-            "desc": "TODO: field name/shape not confirmed by API docs — mirrors the create request field."
+            "desc": "Docs-confirmed (official API docs response schema)."
+          },
+          {
+            "name": "financeInfo",
+            "type": "object",
+            "desc": "Docs-confirmed (official API docs response schema).",
+            "arrayItems": [
+              {
+                "name": "balance",
+                "type": "number",
+                "example": 0,
+                "desc": "Docs-confirmed (official API docs response schema)."
+              },
+              {
+                "name": "equity",
+                "type": "number",
+                "example": 0,
+                "desc": "Docs-confirmed (official API docs response schema)."
+              },
+              {
+                "name": "profit",
+                "type": "number",
+                "example": 0,
+                "desc": "Docs-confirmed (official API docs response schema)."
+              },
+              {
+                "name": "netProfit",
+                "type": "number",
+                "example": 0,
+                "desc": "Docs-confirmed (official API docs response schema)."
+              },
+              {
+                "name": "margin",
+                "type": "number",
+                "example": 0,
+                "desc": "Docs-confirmed (official API docs response schema)."
+              },
+              {
+                "name": "freeMargin",
+                "type": "number",
+                "example": 0,
+                "desc": "Docs-confirmed (official API docs response schema)."
+              },
+              {
+                "name": "marginLevel",
+                "type": "number",
+                "example": 0,
+                "desc": "Docs-confirmed (official API docs response schema)."
+              },
+              {
+                "name": "credit",
+                "type": "number",
+                "example": 0,
+                "desc": "Docs-confirmed (official API docs response schema)."
+              },
+              {
+                "name": "currency",
+                "type": "string",
+                "example": "USD",
+                "desc": "Docs-confirmed (official API docs response schema)."
+              },
+              {
+                "name": "currencyPrecision",
+                "type": "integer",
+                "example": 2,
+                "desc": "Docs-confirmed (official API docs response schema)."
+              }
+            ]
+          },
+          {
+            "name": "missingInTradingSystem",
+            "type": "boolean",
+            "example": false,
+            "desc": "Docs-confirmed (official API docs response schema)."
+          },
+          {
+            "name": "version",
+            "type": "number",
+            "example": 1409242137,
+            "desc": "JSON number (live capture: -634912661), opaque signed integer — treat as a token, not a counter. Docs-confirmed (official API docs response schema)."
           }
         ]
+      },
+      {
+        "name": "totalPages",
+        "type": "integer",
+        "example": 7,
+        "desc": "Docs-confirmed (official API docs response schema)."
+      },
+      {
+        "name": "totalElements",
+        "type": "integer",
+        "example": 7,
+        "desc": "Docs-confirmed (official API docs response schema)."
+      },
+      {
+        "name": "number",
+        "type": "integer",
+        "example": 0,
+        "desc": "Docs-confirmed (official API docs response schema)."
+      },
+      {
+        "name": "size",
+        "type": "integer",
+        "example": 1,
+        "desc": "Docs-confirmed (official API docs response schema)."
       }
     ],
     "successCodes": [
@@ -1310,7 +1397,8 @@
       401,
       403,
       500
-    ]
+    ],
+    "responseSource": "Official broker-api-v2 docs (Theneo) response schema; cross-checked against live-verified integrator findings 2026-07."
   },
   {
     "section": "trading-accounts",
@@ -1331,184 +1419,123 @@
       {
         "name": "0",
         "type": "object",
-        "required": false,
-        "example": "",
-        "desc": "One trading-account object — see get-trading-account-by-login response. Response is a flat array (NOT an items/total wrapper — that shape is specific to GET /v1/bets; see trading-data.md pagination section).",
+        "desc": "Docs-confirmed (official API docs response schema).",
         "arrayItems": [
-          {
-            "name": "login",
-            "type": "string",
-            "required": true,
-            "example": "149937",
-            "desc": "Confirmed in trading-accounts.md (fields explicitly listed as echoed on the 200 response)."
-          },
           {
             "name": "uuid",
             "type": "string",
-            "required": true,
-            "example": "23314e1b-d7b4-45c9-9ba2-cb0c9711c02c",
-            "desc": "Confirmed in trading-accounts.md (fields explicitly listed as echoed on the 200 response).",
-            "format": "uuid"
+            "example": "1511e388-8df8-43d1-a593-61fc8547c178",
+            "desc": "Docs-confirmed (official API docs response schema)."
           },
           {
-            "name": "version",
+            "name": "created",
             "type": "string",
-            "required": true,
-            "example": "-634912661",
-            "desc": "Confirmed in trading-accounts.md (fields explicitly listed as echoed on the 200 response). Opaque signed integer — treat as a token, not a counter (see trading-accounts.md)."
+            "example": "2026-05-28T08:49:44.008430Z",
+            "desc": "Docs-confirmed (official API docs response schema)."
+          },
+          {
+            "name": "brokerId",
+            "type": "number",
+            "example": 1,
+            "desc": "Docs-confirmed (official API docs response schema)."
+          },
+          {
+            "name": "login",
+            "type": "string",
+            "example": "229",
+            "desc": "Docs-confirmed (official API docs response schema)."
           },
           {
             "name": "group",
             "type": "string",
-            "required": true,
             "example": "testUSD",
-            "desc": "TODO: field name/shape not confirmed by API docs — not explicitly listed in the 200-response summary but required to render/update the account."
+            "desc": "Docs-confirmed (official API docs response schema)."
           },
           {
-            "name": "accountType",
-            "type": "string",
-            "required": true,
-            "example": "DEMO",
-            "desc": "Confirmed in trading-accounts.md (fields explicitly listed as echoed on the 200 response)."
+            "name": "leverageRatioPercent",
+            "type": "integer",
+            "example": 100,
+            "desc": "Docs-confirmed (official API docs response schema)."
           },
           {
             "name": "accessRight",
             "type": "string",
-            "required": true,
             "example": "FULL",
-            "desc": "Confirmed in trading-accounts.md (fields explicitly listed as echoed on the 200 response)."
+            "desc": "Docs-confirmed (official API docs response schema). One of: FULL, CLOSE_ONLY, TRADING_DISABLED, TRADING_AND_LOGIN_DISABLED, LOCKED_CLOSE_ONLY."
           },
           {
             "name": "isProView",
             "type": "boolean",
-            "required": false,
             "example": false,
-            "desc": "TODO: field name/shape not confirmed by API docs — mirrors the create request field."
+            "desc": "Docs-confirmed (official API docs response schema)."
           },
           {
-            "name": "financeInfo",
-            "type": "object",
-            "required": true,
-            "example": "",
-            "desc": "Confirmed in trading-accounts.md (fields explicitly listed as echoed on the 200 response).",
-            "arrayItems": [
-              {
-                "name": "balance",
-                "type": "number",
-                "required": true,
-                "example": 1000,
-                "desc": "Current balance. Confirmed in trading-accounts.md (fields explicitly listed as echoed on the 200 response)."
-              },
-              {
-                "name": "equity",
-                "type": "number",
-                "required": true,
-                "example": 1000,
-                "desc": "Current equity. Confirmed in trading-accounts.md (fields explicitly listed as echoed on the 200 response)."
-              },
-              {
-                "name": "margin",
-                "type": "number",
-                "required": true,
-                "example": 0,
-                "desc": "Used margin. Confirmed in trading-accounts.md (fields explicitly listed as echoed on the 200 response)."
-              },
-              {
-                "name": "currency",
-                "type": "string",
-                "required": true,
-                "example": "USD",
-                "desc": "Confirmed in trading-accounts.md (fields explicitly listed as echoed on the 200 response)."
-              },
-              {
-                "name": "currencyPrecision",
-                "type": "integer",
-                "required": true,
-                "example": 2,
-                "desc": "Confirmed in trading-accounts.md (fields explicitly listed as echoed on the 200 response).",
-                "format": "int32"
-              }
-            ]
+            "name": "accountType",
+            "type": "string",
+            "example": "DEMO",
+            "desc": "Docs-confirmed (official API docs response schema). One of: DEMO, REAL."
           },
           {
             "name": "accountDetails",
             "type": "object",
-            "required": false,
-            "example": "",
-            "desc": "TODO: field name/shape not confirmed by API docs — plausible but unconfirmed — mirrors the create request shape.",
+            "desc": "Docs-confirmed (official API docs response schema).",
             "arrayItems": [
               {
                 "name": "firstName",
                 "type": "string",
-                "required": true,
                 "example": "Name",
-                "desc": "TODO: field name/shape not confirmed by API docs — mirrors the create request field; not confirmed as echoed verbatim on GET."
+                "desc": "Docs-confirmed (official API docs response schema)."
               },
               {
                 "name": "lastName",
                 "type": "string",
-                "required": true,
                 "example": "Surname",
-                "desc": "TODO: field name/shape not confirmed by API docs — mirrors the create request field."
+                "desc": "Docs-confirmed (official API docs response schema)."
               },
               {
                 "name": "phoneNumber",
                 "type": "string",
-                "required": false,
-                "example": "",
-                "desc": "TODO: field name/shape not confirmed by API docs — mirrors the create request field."
+                "desc": "Docs-confirmed (official API docs response schema)."
               },
               {
                 "name": "dateOfBirth",
                 "type": "string",
-                "required": false,
-                "example": "1990-01-01",
-                "desc": "TODO: field name/shape not confirmed by API docs — mirrors the create request field.",
-                "format": "date"
+                "desc": "Docs-confirmed (official API docs response schema)."
               },
               {
                 "name": "bankAccount",
                 "type": "string",
-                "required": false,
-                "example": "",
-                "desc": "TODO: field name/shape not confirmed by API docs — mirrors the create request field."
+                "desc": "Docs-confirmed (official API docs response schema)."
               },
               {
                 "name": "addressDetails",
                 "type": "object",
-                "required": false,
-                "example": "",
-                "desc": "TODO: field name/shape not confirmed by API docs — mirrors the create request field.",
+                "desc": "Docs-confirmed (official API docs response schema).",
                 "arrayItems": [
                   {
                     "name": "address",
                     "type": "string",
-                    "required": false,
-                    "example": ""
+                    "desc": "Docs-confirmed (official API docs response schema)."
                   },
                   {
                     "name": "country",
                     "type": "string",
-                    "required": false,
-                    "example": "PL"
+                    "desc": "Docs-confirmed (official API docs response schema)."
                   },
                   {
                     "name": "state",
                     "type": "string",
-                    "required": false,
-                    "example": ""
+                    "desc": "Docs-confirmed (official API docs response schema)."
                   },
                   {
                     "name": "city",
                     "type": "string",
-                    "required": false,
-                    "example": ""
+                    "desc": "Docs-confirmed (official API docs response schema)."
                   },
                   {
                     "name": "zipCode",
                     "type": "string",
-                    "required": false,
-                    "example": ""
+                    "desc": "Docs-confirmed (official API docs response schema)."
                   }
                 ]
               }
@@ -1517,9 +1544,86 @@
           {
             "name": "remarks",
             "type": "string",
-            "required": false,
-            "example": "",
-            "desc": "TODO: field name/shape not confirmed by API docs — mirrors the create request field."
+            "desc": "Docs-confirmed (official API docs response schema)."
+          },
+          {
+            "name": "financeInfo",
+            "type": "object",
+            "desc": "Docs-confirmed (official API docs response schema).",
+            "arrayItems": [
+              {
+                "name": "balance",
+                "type": "number",
+                "example": 0,
+                "desc": "Docs-confirmed (official API docs response schema)."
+              },
+              {
+                "name": "equity",
+                "type": "number",
+                "example": 0,
+                "desc": "Docs-confirmed (official API docs response schema)."
+              },
+              {
+                "name": "profit",
+                "type": "number",
+                "example": 0,
+                "desc": "Docs-confirmed (official API docs response schema)."
+              },
+              {
+                "name": "netProfit",
+                "type": "number",
+                "example": 0,
+                "desc": "Docs-confirmed (official API docs response schema)."
+              },
+              {
+                "name": "margin",
+                "type": "number",
+                "example": 0,
+                "desc": "Docs-confirmed (official API docs response schema)."
+              },
+              {
+                "name": "freeMargin",
+                "type": "number",
+                "example": 0,
+                "desc": "Docs-confirmed (official API docs response schema)."
+              },
+              {
+                "name": "marginLevel",
+                "type": "number",
+                "example": 0,
+                "desc": "Docs-confirmed (official API docs response schema)."
+              },
+              {
+                "name": "credit",
+                "type": "number",
+                "example": 0,
+                "desc": "Docs-confirmed (official API docs response schema)."
+              },
+              {
+                "name": "currency",
+                "type": "string",
+                "example": "USD",
+                "desc": "Docs-confirmed (official API docs response schema)."
+              },
+              {
+                "name": "currencyPrecision",
+                "type": "integer",
+                "example": 2,
+                "desc": "Docs-confirmed (official API docs response schema)."
+              }
+            ]
+          },
+          {
+            "name": "missingInTradingSystem",
+            "type": "boolean",
+            "example": false,
+            "desc": "Docs-confirmed (official API docs response schema)."
+          },
+          {
+            "name": "version",
+            "type": "number",
+            "example": 1409242137,
+            "desc": "Docs-confirmed (official API docs response schema)."
           }
         ]
       }
@@ -1532,7 +1636,8 @@
       401,
       403,
       500
-    ]
+    ],
+    "responseSource": "Official broker-api-v2 docs (Theneo) response schema; cross-checked against live-verified integrator findings 2026-07."
   },
   {
     "section": "trading-accounts",
@@ -1708,63 +1813,89 @@
     ],
     "response": [
       {
-        "name": "0",
-        "type": "object",
-        "required": false,
-        "example": "",
-        "desc": "One snapshot per element per login/timestamp.",
+        "name": "snapshots",
+        "type": "array",
+        "desc": "Docs-confirmed (official API docs response schema).",
         "arrayItems": [
           {
             "name": "login",
-            "type": "string",
-            "required": true,
-            "example": "149937",
-            "desc": "TODO: field name/shape not confirmed by API docs — inferred from the analogous gRPC PBEquityResponseExternal message."
+            "type": "integer",
+            "example": 149831,
+            "desc": "Docs-confirmed (official API docs response schema)."
           },
           {
-            "name": "time",
+            "name": "group",
             "type": "string",
-            "required": true,
-            "example": "2026-05-29T00:00:00.000Z",
-            "desc": "TODO: field name/shape not confirmed by API docs — snapshot timestamp field name unconfirmed.",
-            "format": "date-time"
+            "example": "testUSD",
+            "desc": "Docs-confirmed (official API docs response schema)."
           },
           {
             "name": "balance",
             "type": "number",
-            "required": true,
-            "example": 1000,
-            "desc": "TODO: field name/shape not confirmed by API docs — inferred from PBEquityResponseExternal."
+            "example": 5229.86,
+            "desc": "Docs-confirmed (official API docs response schema)."
           },
           {
             "name": "equity",
             "type": "number",
-            "required": true,
-            "example": 1006.3,
-            "desc": "TODO: field name/shape not confirmed by API docs — inferred from PBEquityResponseExternal."
+            "example": 5229.86,
+            "desc": "Docs-confirmed (official API docs response schema)."
           },
           {
-            "name": "credit",
+            "name": "profit",
             "type": "number",
-            "required": false,
             "example": 0,
-            "desc": "TODO: field name/shape not confirmed by API docs — inferred from PBEquityResponseExternal."
+            "desc": "Docs-confirmed (official API docs response schema)."
           },
           {
             "name": "margin",
             "type": "number",
-            "required": false,
             "example": 0,
-            "desc": "TODO: field name/shape not confirmed by API docs — inferred from trading-account financeInfo; not confirmed on this endpoint."
+            "desc": "Docs-confirmed (official API docs response schema)."
           },
           {
-            "name": "currency",
+            "name": "marginLevel",
+            "type": "number",
+            "example": 100000000,
+            "desc": "Docs-confirmed (official API docs response schema)."
+          },
+          {
+            "name": "pendingMargin",
+            "type": "number",
+            "example": 0,
+            "desc": "Docs-confirmed (official API docs response schema)."
+          },
+          {
+            "name": "credit",
+            "type": "number",
+            "example": 0,
+            "desc": "Docs-confirmed (official API docs response schema)."
+          },
+          {
+            "name": "dailyMinEquity",
+            "type": "number",
+            "example": 5229.86,
+            "desc": "Docs-confirmed (official API docs response schema)."
+          },
+          {
+            "name": "dailyMaxEquity",
+            "type": "number",
+            "example": 5229.86,
+            "desc": "Docs-confirmed (official API docs response schema)."
+          },
+          {
+            "name": "timestamp",
             "type": "string",
-            "required": false,
-            "example": "USD",
-            "desc": "TODO: field name/shape not confirmed by API docs — inferred from trading-account financeInfo."
+            "example": "2026-05-29T00:00:00.522Z",
+            "desc": "Docs-confirmed (official API docs response schema)."
           }
         ]
+      },
+      {
+        "name": "status",
+        "type": "string",
+        "example": "FULL",
+        "desc": "Docs-confirmed (official API docs response schema). One of: FULL, PARTIAL."
       }
     ],
     "successCodes": [
@@ -1775,7 +1906,8 @@
       401,
       403,
       500
-    ]
+    ],
+    "responseSource": "Official broker-api-v2 docs (Theneo) response schema; cross-checked against live-verified integrator findings 2026-07."
   },
   {
     "section": "trading-data",
@@ -1818,50 +1950,51 @@
     "body": [],
     "response": [
       {
-        "name": "0",
-        "type": "object",
-        "required": false,
-        "example": "",
-        "desc": "One OHLC candle per element, ordered by time.",
+        "name": "symbol",
+        "type": "string",
+        "example": "EURUSD",
+        "desc": "Docs-confirmed (official API docs response schema)."
+      },
+      {
+        "name": "interval",
+        "type": "string",
+        "example": "M1",
+        "desc": "Docs-confirmed (official API docs response schema). One of: M1, M5, M15, M30, H1, H4, D1, W1, MN1."
+      },
+      {
+        "name": "candles",
+        "type": "array",
+        "desc": "Docs-confirmed (official API docs response schema).",
         "arrayItems": [
           {
             "name": "time",
             "type": "string",
-            "required": true,
-            "example": "2026-05-29T11:00:00.000Z",
-            "desc": "TODO: field name/shape not confirmed by API docs — candle bucket start; exact key name (time/openTime/timestamp) unconfirmed.",
-            "format": "date-time"
+            "example": "2026-05-29T11:00:00Z",
+            "desc": "Docs-confirmed (official API docs response schema)."
           },
           {
             "name": "open",
             "type": "number",
-            "required": true,
-            "example": 1.085
+            "example": 1.16428,
+            "desc": "Docs-confirmed (official API docs response schema)."
           },
           {
             "name": "high",
             "type": "number",
-            "required": true,
-            "example": 1.0862
+            "example": 1.16442,
+            "desc": "Docs-confirmed (official API docs response schema)."
           },
           {
             "name": "low",
             "type": "number",
-            "required": true,
-            "example": 1.0845
+            "example": 1.16423,
+            "desc": "Docs-confirmed (official API docs response schema)."
           },
           {
             "name": "close",
             "type": "number",
-            "required": true,
-            "example": 1.0858
-          },
-          {
-            "name": "volume",
-            "type": "number",
-            "required": false,
-            "example": 120,
-            "desc": "TODO: field name/shape not confirmed by API docs — tick/volume field presence unconfirmed."
+            "example": 1.16437,
+            "desc": "Docs-confirmed (official API docs response schema)."
           }
         ]
       }
@@ -1874,7 +2007,8 @@
       401,
       403,
       500
-    ]
+    ],
+    "responseSource": "Official broker-api-v2 docs (Theneo) response schema; cross-checked against live-verified integrator findings 2026-07."
   },
   {
     "section": "trading-data",
@@ -1925,135 +2059,123 @@
     ],
     "response": [
       {
-        "name": "0",
-        "type": "object",
-        "required": false,
-        "example": "",
-        "desc": "One closed-position object per element. TODO: confirm whether this list is a flat array or wrapped (no wrapper seen in any reference doc; assumed flat, consistent with the 'standard list' envelope in trading-data.md).",
+        "name": "closedPositions",
+        "type": "array",
+        "desc": "Envelope is {\"closedPositions\": [...]} — live-verified and docs-confirmed. Items carry NO login and NO group field: when querying multiple logins you CANNOT attribute a row to an account from the response alone — query per login, or correlate via the CLOSED_POSITION ledger entry (uid = {id}_{ledgerEntryId}). Live-verified 2026-07.",
         "arrayItems": [
           {
-            "name": "positionId",
+            "name": "id",
             "type": "string",
-            "required": true,
             "example": "W0222619880145",
-            "desc": "Order ID of the closed position (same id space as open positions/orders)."
+            "desc": "Field name is `id` — NOT `positionId` (live-verified). Docs-confirmed (official API docs response schema)."
           },
           {
             "name": "uid",
             "type": "string",
-            "required": true,
-            "example": "W0222619880145_9f2c1a",
-            "desc": "Unique id of this closed-position *partial*. Format: `{positionId}_{ledgerEntryId}`, where `{ledgerEntryId}` is the `id` of the matching CLOSED_POSITION ledger entry — see the new 'Position ↔ ledger correlation' section in trading-data.md."
-          },
-          {
-            "name": "login",
-            "type": "string",
-            "required": true,
-            "example": "149937"
-          },
-          {
-            "name": "group",
-            "type": "string",
-            "required": false,
-            "example": "testUSD",
-            "desc": "TODO: field name/shape not confirmed by API docs — plausible per other trading-data filters, unconfirmed on this response."
+            "example": "W0222619880145_1778495797477737482",
+            "desc": "Format {id}_{ledgerEntryId}; the ledger half is the `id` of the matching CLOSED_POSITION ledger entry — see trading-data.md \"Position <-> ledger correlation\". A unique identifier of a closed position partial. Used for reopening closed trades. — Docs-confirmed (official API docs response schema)."
           },
           {
             "name": "symbol",
             "type": "string",
-            "required": true,
-            "example": "EURUSD"
+            "example": "BTCUSD",
+            "desc": "Docs-confirmed (official API docs response schema)."
           },
           {
-            "name": "orderSide",
+            "name": "alias",
             "type": "string",
-            "required": true,
-            "example": "BUY",
-            "desc": "TODO: field name/shape not confirmed by API docs — exact key name unconfirmed — open-position request uses `orderSide`, correction-order uses `side`; this response may use either."
+            "example": "BTCUSD",
+            "desc": "Display alias; may differ from `symbol`. Live-verified present. Docs-confirmed (official API docs response schema)."
           },
           {
             "name": "volume",
             "type": "number",
-            "required": true,
-            "example": 0.1
+            "example": 1,
+            "desc": "Docs-confirmed (official API docs response schema)."
+          },
+          {
+            "name": "side",
+            "type": "string",
+            "example": "BUY",
+            "desc": "Field name is `side` — NOT `orderSide` (live-verified). Docs-confirmed (official API docs response schema). One of: BUY, SELL."
           },
           {
             "name": "openTime",
             "type": "string",
-            "required": true,
-            "example": "2026-05-29T11:00:00.000Z",
-            "format": "date-time"
+            "example": "2026-05-29T10:43:07.561Z",
+            "desc": "Docs-confirmed (official API docs response schema)."
           },
           {
             "name": "openPrice",
             "type": "number",
-            "required": true,
-            "example": 1.0854
-          },
-          {
-            "name": "closeTime",
-            "type": "string",
-            "required": true,
-            "example": "2026-05-29T12:00:00.000Z",
-            "desc": "TODO: field name/shape not confirmed by API docs — key name unconfirmed (closeTime vs closingTime).",
-            "format": "date-time"
-          },
-          {
-            "name": "closePrice",
-            "type": "number",
-            "required": true,
-            "example": 1.0871
+            "example": 73661.37,
+            "desc": "Docs-confirmed (official API docs response schema)."
           },
           {
             "name": "stopLoss",
             "type": "number",
-            "required": false,
-            "example": null
+            "example": 0,
+            "desc": "Docs-confirmed (official API docs response schema)."
           },
           {
             "name": "takeProfit",
             "type": "number",
-            "required": false,
-            "example": null
+            "example": 0,
+            "desc": "Docs-confirmed (official API docs response schema)."
           },
           {
-            "name": "swap",
+            "name": "closeTime",
+            "type": "string",
+            "example": "2026-05-29T10:43:27.945Z",
+            "desc": "Docs-confirmed (official API docs response schema)."
+          },
+          {
+            "name": "closePrice",
             "type": "number",
-            "required": true,
-            "example": 0
+            "example": 72000,
+            "desc": "Docs-confirmed (official API docs response schema)."
           },
           {
             "name": "commission",
             "type": "number",
-            "required": true,
-            "example": -0.7,
-            "desc": "Sum of TWO separate ledger entries of type COMMISSIONS (one booked on open, one on close) — see trading-data.md."
+            "example": 1.47,
+            "desc": "Docs-confirmed (official API docs response schema)."
+          },
+          {
+            "name": "swap",
+            "type": "number",
+            "example": 0,
+            "desc": "Docs-confirmed (official API docs response schema)."
           },
           {
             "name": "profit",
             "type": "number",
-            "required": true,
-            "example": 17.0
+            "example": -1662.84,
+            "desc": "Docs-confirmed (official API docs response schema)."
           },
           {
             "name": "netProfit",
             "type": "number",
-            "required": true,
-            "example": 16.3,
-            "desc": "profit + swap + commission (signs as returned by the API)."
+            "example": -1661.37,
+            "desc": "Docs-confirmed (official API docs response schema)."
           },
           {
-            "name": "comment",
+            "name": "closingOrderId",
             "type": "string",
-            "required": false,
-            "example": "closed via broker-api-v2"
+            "example": "W0222619880146",
+            "desc": "Live-verified present. Docs-confirmed (official API docs response schema)."
           },
           {
             "name": "reason",
             "type": "string",
-            "required": false,
-            "example": "correction-order",
-            "desc": "TODO: field name/shape not confirmed by API docs — seen on Prediction-Market settlement closes, which reuse a generic correction-order reason code — see prediction-market.md."
+            "example": "CLOSE_REASON_USER",
+            "desc": "Docs-confirmed (official API docs response schema)."
+          },
+          {
+            "name": "comment",
+            "type": "string",
+            "example": "close correction;",
+            "desc": "Docs-confirmed (official API docs response schema)."
           }
         ]
       }
@@ -2066,7 +2188,8 @@
       401,
       403,
       500
-    ]
+    ],
+    "responseSource": "Official broker-api-v2 docs (Theneo) response schema; cross-checked against live-verified integrator findings 2026-07."
   },
   {
     "section": "trading-data",
@@ -2148,135 +2271,123 @@
     ],
     "response": [
       {
-        "name": "0",
-        "type": "object",
-        "required": false,
-        "example": "",
-        "desc": "One closed-position object per element. TODO: confirm whether this list is a flat array or wrapped (no wrapper seen in any reference doc; assumed flat, consistent with the 'standard list' envelope in trading-data.md).",
+        "name": "closedPositions",
+        "type": "array",
+        "desc": "Envelope is {\"closedPositions\": [...]} — live-verified and docs-confirmed. Items carry NO login and NO group field: when querying multiple logins you CANNOT attribute a row to an account from the response alone — query per login, or correlate via the CLOSED_POSITION ledger entry (uid = {id}_{ledgerEntryId}). Live-verified 2026-07.",
         "arrayItems": [
           {
-            "name": "positionId",
+            "name": "id",
             "type": "string",
-            "required": true,
             "example": "W0222619880145",
-            "desc": "Order ID of the closed position (same id space as open positions/orders)."
+            "desc": "Field name is `id` — NOT `positionId` (live-verified). Position identifier. Groups all partial closes belonging to the same position. — Docs-confirmed (official API docs response schema)."
           },
           {
             "name": "uid",
             "type": "string",
-            "required": true,
-            "example": "W0222619880145_9f2c1a",
-            "desc": "Unique id of this closed-position *partial*. Format: `{positionId}_{ledgerEntryId}`, where `{ledgerEntryId}` is the `id` of the matching CLOSED_POSITION ledger entry — see the new 'Position ↔ ledger correlation' section in trading-data.md."
-          },
-          {
-            "name": "login",
-            "type": "string",
-            "required": true,
-            "example": "149937"
-          },
-          {
-            "name": "group",
-            "type": "string",
-            "required": false,
-            "example": "testUSD",
-            "desc": "TODO: field name/shape not confirmed by API docs — plausible per other trading-data filters, unconfirmed on this response."
+            "example": "W0222619880145_1778495797477737482",
+            "desc": "Format {id}_{ledgerEntryId}; the ledger half is the `id` of the matching CLOSED_POSITION ledger entry — see trading-data.md \"Position <-> ledger correlation\". Unique identifier of this specific closing event, in format (id_suffix). Use as primary key. — Docs-confirmed (official API docs response schema)."
           },
           {
             "name": "symbol",
             "type": "string",
-            "required": true,
-            "example": "EURUSD"
+            "example": "BTCUSD",
+            "desc": "Instrument ticker symbol. — Docs-confirmed (official API docs response schema)."
           },
           {
-            "name": "orderSide",
+            "name": "alias",
             "type": "string",
-            "required": true,
-            "example": "BUY",
-            "desc": "TODO: field name/shape not confirmed by API docs — exact key name unconfirmed — open-position request uses `orderSide`, correction-order uses `side`; this response may use either."
+            "example": "BTCUSD",
+            "desc": "Display alias; may differ from `symbol`. Live-verified present. Display name of the instrument (may differ from symbol). — Docs-confirmed (official API docs response schema)."
           },
           {
             "name": "volume",
             "type": "number",
-            "required": true,
-            "example": 0.1
+            "example": 1,
+            "desc": "Trade size in lots. — Docs-confirmed (official API docs response schema)."
+          },
+          {
+            "name": "side",
+            "type": "string",
+            "example": "BUY",
+            "desc": "Field name is `side` — NOT `orderSide` (live-verified). Trade direction — BUY or SELL. — Docs-confirmed (official API docs response schema). One of: BUY, SELL."
           },
           {
             "name": "openTime",
             "type": "string",
-            "required": true,
-            "example": "2026-05-29T11:00:00.000Z",
-            "format": "date-time"
+            "example": "2026-05-29T10:43:07.561Z",
+            "desc": "Timestamp when the position was opened. — Docs-confirmed (official API docs response schema)."
           },
           {
             "name": "openPrice",
             "type": "number",
-            "required": true,
-            "example": 1.0854
-          },
-          {
-            "name": "closeTime",
-            "type": "string",
-            "required": true,
-            "example": "2026-05-29T12:00:00.000Z",
-            "desc": "TODO: field name/shape not confirmed by API docs — key name unconfirmed (closeTime vs closingTime).",
-            "format": "date-time"
-          },
-          {
-            "name": "closePrice",
-            "type": "number",
-            "required": true,
-            "example": 1.0871
+            "example": 73661.37,
+            "desc": "Price at which the position was opened. — Docs-confirmed (official API docs response schema)."
           },
           {
             "name": "stopLoss",
             "type": "number",
-            "required": false,
-            "example": null
+            "example": 0,
+            "desc": "Stop Loss price level set on the position. 0 means no SL — Docs-confirmed (official API docs response schema)."
           },
           {
             "name": "takeProfit",
             "type": "number",
-            "required": false,
-            "example": null
+            "example": 0,
+            "desc": "Take Profit price level set on the position. 0 means no TP — Docs-confirmed (official API docs response schema)."
           },
           {
-            "name": "swap",
+            "name": "closeTime",
+            "type": "string",
+            "example": "2026-05-29T10:43:27.945Z",
+            "desc": "Timestamp when the position was closed. — Docs-confirmed (official API docs response schema)."
+          },
+          {
+            "name": "closePrice",
             "type": "number",
-            "required": true,
-            "example": 0
+            "example": 72000,
+            "desc": "Price at which the position was closed. — Docs-confirmed (official API docs response schema)."
           },
           {
             "name": "commission",
             "type": "number",
-            "required": true,
-            "example": -0.7,
-            "desc": "Sum of TWO separate ledger entries of type COMMISSIONS (one booked on open, one on close) — see trading-data.md."
+            "example": 1.47,
+            "desc": "Broker commission charged for this trade. — Docs-confirmed (official API docs response schema)."
+          },
+          {
+            "name": "swap",
+            "type": "number",
+            "example": 0,
+            "desc": "Overnight swap/rollover fee accumulated on the position. — Docs-confirmed (official API docs response schema)."
           },
           {
             "name": "profit",
             "type": "number",
-            "required": true,
-            "example": 17.0
+            "example": -1662.84,
+            "desc": "Gross profit/loss (excluding commission and swap). — Docs-confirmed (official API docs response schema)."
           },
           {
             "name": "netProfit",
             "type": "number",
-            "required": true,
-            "example": 16.3,
-            "desc": "profit + swap + commission (signs as returned by the API)."
+            "example": -1661.37,
+            "desc": "Net profit/loss after deducting commission and swap. — Docs-confirmed (official API docs response schema)."
           },
           {
-            "name": "comment",
+            "name": "closingOrderId",
             "type": "string",
-            "required": false,
-            "example": "closed via broker-api-v2"
+            "example": "W0222619880146",
+            "desc": "Live-verified present. ID of the order that triggered the close. — Docs-confirmed (official API docs response schema)."
           },
           {
             "name": "reason",
             "type": "string",
-            "required": false,
-            "example": "correction-order",
-            "desc": "TODO: field name/shape not confirmed by API docs — seen on Prediction-Market settlement closes, which reuse a generic correction-order reason code — see prediction-market.md."
+            "example": "CLOSE_REASON_USER",
+            "desc": "Reason the position was closed — Docs-confirmed (official API docs response schema)."
+          },
+          {
+            "name": "comment",
+            "type": "string",
+            "example": "close correction;",
+            "desc": "Optional free-text comment attached to the closing order. — Docs-confirmed (official API docs response schema)."
           }
         ]
       }
@@ -2289,7 +2400,8 @@
       401,
       403,
       500
-    ]
+    ],
+    "responseSource": "Official broker-api-v2 docs (Theneo) response schema; cross-checked against live-verified integrator findings 2026-07."
   },
   {
     "section": "trading-data",
@@ -2303,9 +2415,8 @@
       {
         "name": "0",
         "type": "string",
-        "required": false,
         "example": "testUSD",
-        "desc": "Flat array of group-name strings (no object wrapper) — confirmed by the endpoint's stated purpose (\"lightweight discovery\")."
+        "desc": "Flat array response; one element schema shown. Docs-confirmed (official API docs response schema)."
       }
     ],
     "successCodes": [
@@ -2316,7 +2427,8 @@
       401,
       403,
       500
-    ]
+    ],
+    "responseSource": "Official broker-api-v2 docs (Theneo) response schema; cross-checked against live-verified integrator findings 2026-07."
   },
   {
     "section": "trading-data",
@@ -2345,189 +2457,132 @@
     "response": [
       {
         "name": "0",
-        "type": "object",
-        "required": false,
-        "example": "",
-        "desc": "One group config object per requested name.",
+        "type": "array",
+        "desc": "Docs-confirmed (official API docs response schema).",
         "arrayItems": [
           {
-            "name": "group",
+            "name": "name",
             "type": "string",
-            "required": true,
-            "example": "testUSD",
-            "desc": "Confirmed via proto message PBGroupUpdatedExternal."
+            "desc": "Docs-confirmed (official API docs response schema)."
           },
           {
             "name": "currency",
             "type": "string",
-            "required": true,
-            "example": "USD",
-            "desc": "Confirmed via proto message PBGroupUpdatedExternal."
+            "desc": "Docs-confirmed (official API docs response schema)."
           },
           {
             "name": "currencyPrecision",
             "type": "integer",
-            "required": true,
-            "example": 2,
-            "desc": "Confirmed via proto message PBGroupUpdatedExternal.",
-            "format": "int32"
+            "desc": "Docs-confirmed (official API docs response schema)."
+          },
+          {
+            "name": "groupOwner",
+            "type": "string",
+            "desc": "Docs-confirmed (official API docs response schema)."
+          },
+          {
+            "name": "symbols",
+            "type": "array",
+            "desc": "Docs-confirmed (official API docs response schema).",
+            "arrayItems": [
+              {
+                "name": "0",
+                "type": "array",
+                "desc": "Docs-confirmed (official API docs response schema).",
+                "arrayItems": [
+                  {
+                    "name": "symbol",
+                    "type": "string",
+                    "desc": "Docs-confirmed (official API docs response schema)."
+                  },
+                  {
+                    "name": "bidMarkup",
+                    "type": "number",
+                    "desc": "Docs-confirmed (official API docs response schema)."
+                  },
+                  {
+                    "name": "askMarkup",
+                    "type": "number",
+                    "desc": "Docs-confirmed (official API docs response schema)."
+                  },
+                  {
+                    "name": "leverage",
+                    "type": "number",
+                    "desc": "Docs-confirmed (official API docs response schema)."
+                  },
+                  {
+                    "name": "swapBuy",
+                    "type": "number",
+                    "desc": "Docs-confirmed (official API docs response schema)."
+                  },
+                  {
+                    "name": "swapSell",
+                    "type": "number",
+                    "desc": "Docs-confirmed (official API docs response schema)."
+                  },
+                  {
+                    "name": "freezeLevel",
+                    "type": "number",
+                    "desc": "Docs-confirmed (official API docs response schema)."
+                  },
+                  {
+                    "name": "stopsLevel",
+                    "type": "number",
+                    "desc": "Docs-confirmed (official API docs response schema)."
+                  },
+                  {
+                    "name": "swapType",
+                    "type": "string",
+                    "desc": "Docs-confirmed (official API docs response schema)."
+                  },
+                  {
+                    "name": "volumeMin",
+                    "type": "number",
+                    "desc": "Docs-confirmed (official API docs response schema)."
+                  },
+                  {
+                    "name": "volumeMax",
+                    "type": "number",
+                    "desc": "Docs-confirmed (official API docs response schema)."
+                  },
+                  {
+                    "name": "minCommission",
+                    "type": "number",
+                    "desc": "Docs-confirmed (official API docs response schema)."
+                  },
+                  {
+                    "name": "fixedLeverage",
+                    "type": "boolean",
+                    "desc": "Docs-confirmed (official API docs response schema)."
+                  },
+                  {
+                    "name": "rawLeverage",
+                    "type": "number",
+                    "desc": "Docs-confirmed (official API docs response schema)."
+                  },
+                  {
+                    "name": "commissionType",
+                    "type": "string",
+                    "desc": "Docs-confirmed (official API docs response schema)."
+                  },
+                  {
+                    "name": "commissionPerMillion",
+                    "type": "number",
+                    "desc": "Docs-confirmed (official API docs response schema)."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "commission",
+            "type": "number",
+            "desc": "Docs-confirmed (official API docs response schema)."
           },
           {
             "name": "marginCalculationType",
             "type": "string",
-            "required": false,
-            "example": "UNREALIZED_LOSS_ONLY",
-            "desc": "REST bare-string form of PBMarginCalculationTypeExternal — see enums.md."
-          },
-          {
-            "name": "stopoutAndMarginCallType",
-            "type": "string",
-            "required": false,
-            "example": "MARGIN_LEVEL_PERCENTAGE",
-            "desc": "REST bare-string form of PBStopoutAndMarginCallTypeExternal — see enums.md."
-          },
-          {
-            "name": "hedgeMarginCalculationType",
-            "type": "string",
-            "required": false,
-            "example": "NETTING",
-            "desc": "REST bare-string form of PBHedgeMarginCalculationTypeExternal — see enums.md."
-          },
-          {
-            "name": "stopoutLevel",
-            "type": "number",
-            "required": false,
-            "example": 20,
-            "desc": "Confirmed via proto message PBGroupUpdatedExternal."
-          },
-          {
-            "name": "hedgingEnabled",
-            "type": "boolean",
-            "required": false,
-            "example": true,
-            "desc": "Confirmed via proto message PBGroupUpdatedExternal."
-          },
-          {
-            "name": "demoGroup",
-            "type": "boolean",
-            "required": false,
-            "example": false,
-            "desc": "Confirmed via proto message PBGroupUpdatedExternal."
-          },
-          {
-            "name": "defaultLeverageRatioPercent",
-            "type": "integer",
-            "required": false,
-            "example": 100,
-            "desc": "Confirmed via proto message PBGroupUpdatedExternal.",
-            "format": "int64"
-          },
-          {
-            "name": "symbols",
-            "type": "object",
-            "required": true,
-            "example": "",
-            "desc": "Map of symbol -> per-symbol config. Confirmed via proto message PBGroupUpdatedExternal (`map<string, PBGroupSymbolExternal>`); REST likely serializes this as an object keyed by symbol or an array — key/array shape not independently confirmed for REST.",
-            "arrayItems": [
-              {
-                "name": "symbol",
-                "type": "string",
-                "required": true,
-                "example": "EURUSD",
-                "desc": "Confirmed via proto message PBGroupSymbolExternal."
-              },
-              {
-                "name": "bidMarkup",
-                "type": "string",
-                "required": false,
-                "example": "0",
-                "desc": "Confirmed via proto message PBGroupSymbolExternal."
-              },
-              {
-                "name": "askMarkup",
-                "type": "string",
-                "required": false,
-                "example": "0",
-                "desc": "Confirmed via proto message PBGroupSymbolExternal."
-              },
-              {
-                "name": "leverage",
-                "type": "number",
-                "required": true,
-                "example": 100,
-                "desc": "Confirmed via proto message PBGroupSymbolExternal."
-              },
-              {
-                "name": "swapBuy",
-                "type": "string",
-                "required": false,
-                "example": "0",
-                "desc": "Confirmed via proto message PBGroupSymbolExternal."
-              },
-              {
-                "name": "swapSell",
-                "type": "string",
-                "required": false,
-                "example": "0",
-                "desc": "Confirmed via proto message PBGroupSymbolExternal."
-              },
-              {
-                "name": "freezeLevel",
-                "type": "string",
-                "required": false,
-                "example": "0",
-                "desc": "Confirmed via proto message PBGroupSymbolExternal."
-              },
-              {
-                "name": "stopsLevel",
-                "type": "string",
-                "required": false,
-                "example": "0",
-                "desc": "Confirmed via proto message PBGroupSymbolExternal."
-              },
-              {
-                "name": "swapType",
-                "type": "string",
-                "required": false,
-                "example": "POINTS",
-                "desc": "REST bare-string form of PBSwapTypeExternal — see enums.md."
-              },
-              {
-                "name": "volumeMin",
-                "type": "string",
-                "required": true,
-                "example": "0.01",
-                "desc": "Confirmed via proto message PBGroupSymbolExternal."
-              },
-              {
-                "name": "volumeMax",
-                "type": "string",
-                "required": true,
-                "example": "100",
-                "desc": "Confirmed via proto message PBGroupSymbolExternal."
-              },
-              {
-                "name": "minCommission",
-                "type": "string",
-                "required": false,
-                "example": "0",
-                "desc": "Confirmed via proto message PBGroupSymbolExternal."
-              },
-              {
-                "name": "commissionType",
-                "type": "string",
-                "required": false,
-                "example": "USD_PER_LOT",
-                "desc": "REST bare-string form of PBCommissionTypeExternal — see enums.md."
-              },
-              {
-                "name": "commissionPerMillion",
-                "type": "string",
-                "required": false,
-                "example": "0",
-                "desc": "Confirmed via proto message PBGroupSymbolExternal."
-              }
-            ]
+            "desc": "Docs-confirmed (official API docs response schema)."
           }
         ]
       }
@@ -2540,7 +2595,8 @@
       401,
       403,
       500
-    ]
+    ],
+    "responseSource": "Official broker-api-v2 docs (Theneo) response schema; cross-checked against live-verified integrator findings 2026-07."
   },
   {
     "section": "trading-data",
@@ -2630,66 +2686,62 @@
       {
         "name": "0",
         "type": "object",
-        "required": false,
-        "example": "",
-        "desc": "One ledger entry per element. TODO: confirm whether the REST response wraps entries in a `ledgers` key (as the gRPC PBLedgers message does) or returns a flat array — not independently confirmed for REST.",
+        "desc": "Docs-confirmed (official API docs response schema).",
         "arrayItems": [
           {
-            "name": "id",
+            "name": "login",
             "type": "string",
-            "required": true,
-            "example": "9f2c1a",
-            "desc": "Confirmed via proto message PBLedger (getLedgersStream). For CLOSED_POSITION entries this id is the `{ledgerEntryId}` half of the matching position's `uid` — see trading-data.md."
-          },
-          {
-            "name": "type",
-            "type": "string",
-            "required": true,
-            "example": "CLOSED_POSITION",
-            "desc": "REST bare-string form of PBHistoryOperationTypeExternal (e.g. `CLOSED_POSITION`, `COMMISSIONS`, `DEPOSIT`) — see enums.md."
-          },
-          {
-            "name": "additionalType",
-            "type": "string",
-            "required": false,
-            "example": "SETTLEMENT",
-            "desc": "REST bare-string form of PBAdditionalTypeExternal, when applicable — see enums.md."
-          },
-          {
-            "name": "time",
-            "type": "string",
-            "required": true,
-            "example": "2026-05-29T12:00:00.000Z",
-            "desc": "Confirmed via proto message PBLedger.",
-            "format": "date-time"
-          },
-          {
-            "name": "profit",
-            "type": "number",
-            "required": true,
-            "example": 17.0,
-            "desc": "Confirmed via proto message PBLedger (the ledger amount/delta)."
-          },
-          {
-            "name": "comment",
-            "type": "string",
-            "required": false,
-            "example": "Prediction Market settled",
-            "desc": "Confirmed via proto message PBLedger. Free-text, display-only — format varies by account/execution type; do not parse for business logic (see trading-data.md)."
+            "example": "149937",
+            "desc": "Docs-confirmed (official API docs response schema)."
           },
           {
             "name": "group",
             "type": "string",
-            "required": false,
             "example": "testUSD",
-            "desc": "Confirmed via proto message PBLedger."
+            "desc": "Docs-confirmed (official API docs response schema)."
           },
           {
-            "name": "login",
-            "type": "string",
-            "required": true,
-            "example": "149937",
-            "desc": "Confirmed via proto message PBLedger."
+            "name": "operations",
+            "type": "array",
+            "desc": "Docs-confirmed (official API docs response schema).",
+            "arrayItems": [
+              {
+                "name": "id",
+                "type": "string",
+                "example": "1778495797466959169",
+                "desc": "Docs-confirmed (official API docs response schema)."
+              },
+              {
+                "name": "type",
+                "type": "string",
+                "example": "DEPOSIT",
+                "desc": "Docs-confirmed (official API docs response schema). One of: DEPOSIT, WITHDRAWAL, CREDIT_IN, CREDIT_OUT, AGENT_COMMISSION, COMMISSIONS, SWAPS, CLOSED_POSITION."
+              },
+              {
+                "name": "time",
+                "type": "string",
+                "example": "2026-05-29T10:08:14.669Z",
+                "desc": "Docs-confirmed (official API docs response schema)."
+              },
+              {
+                "name": "profit",
+                "type": "number",
+                "example": 100000,
+                "desc": "Docs-confirmed (official API docs response schema)."
+              },
+              {
+                "name": "comment",
+                "type": "string",
+                "example": "DEPOSIT AT 1780049294669 comment='test'",
+                "desc": "Docs-confirmed (official API docs response schema)."
+              },
+              {
+                "name": "additionalType",
+                "type": "string",
+                "example": "NONE",
+                "desc": "Docs-confirmed (official API docs response schema). One of: NONE, NEGATIVE_BALANCE_WITHDRAW, CORRECTION, REVENUE_SHARE, INVOICE_PAYMENT, MINIMUM_MONTHLY, AGENT_COMMISSION, NEGATIVE_BALANCE_CORRECTION, SETTLEMENT, INACTIVITY_FEE, BONUS_IN_OUT, STORAGE_FEE, M2P, BANK, CRYPTO, DEPOSIT_CORRECTION, WITHDRAW_CORRECTION, SWAP_CORRECTION, COMMISSION_CORRECTION, AGENT_FEE_CORRECTION, MINIMUM_MONTHLY_FEE_CORRECTION, REVENUE_SHARE_CORRECTION, CPA, DEPOSIT_BONUS, CASHBACK, IB_COMMISSION, INTERNAL_TRANSFER, NORIA_PAYMENT, UNKNOWN."
+              }
+            ]
           }
         ]
       }
@@ -2702,7 +2754,8 @@
       401,
       403,
       500
-    ]
+    ],
+    "responseSource": "Official broker-api-v2 docs (Theneo) response schema; cross-checked against live-verified integrator findings 2026-07."
   },
   {
     "section": "trading-data",
@@ -2737,107 +2790,178 @@
     ],
     "response": [
       {
-        "name": "0",
-        "type": "object",
-        "required": false,
-        "example": "",
-        "desc": "One open-position object per element.",
+        "name": "positions",
+        "type": "array",
+        "desc": "Docs-confirmed (official API docs response schema).",
         "arrayItems": [
           {
             "name": "id",
             "type": "string",
-            "required": true,
-            "example": "W0222619880127",
-            "desc": "TODO: field name/shape not confirmed by API docs — inferred from the analogous gRPC PBPositionWithGroup message (getOpenPositionsStream) — REST field name/shape not independently confirmed; proto messages describe gRPC payloads and may not match REST 1:1, see enums.md / broker_api_v2.proto header."
-          },
-          {
-            "name": "login",
-            "type": "string",
-            "required": true,
-            "example": "149937"
-          },
-          {
-            "name": "group",
-            "type": "string",
-            "required": false,
-            "example": "testUSD",
-            "desc": "TODO: field name/shape not confirmed by API docs — see note above."
+            "example": "W0222619880147",
+            "desc": "Docs-confirmed (official API docs response schema)."
           },
           {
             "name": "symbol",
             "type": "string",
-            "required": true,
-            "example": "EURUSD"
+            "example": "BTCUSD",
+            "desc": "Docs-confirmed (official API docs response schema)."
           },
           {
-            "name": "orderSide",
+            "name": "alias",
             "type": "string",
-            "required": true,
-            "example": "BUY",
-            "desc": "TODO: field name/shape not confirmed by API docs — see note above (gRPC equivalent field is `side`)."
+            "example": "BTCUSD",
+            "desc": "Docs-confirmed (official API docs response schema)."
           },
           {
             "name": "volume",
             "type": "number",
-            "required": true,
-            "example": 0.1
+            "example": 1,
+            "desc": "Docs-confirmed (official API docs response schema)."
+          },
+          {
+            "name": "side",
+            "type": "string",
+            "example": "BUY",
+            "desc": "Docs-confirmed (official API docs response schema). One of: BUY, SELL."
           },
           {
             "name": "openTime",
             "type": "string",
-            "required": true,
-            "example": "2026-05-29T11:00:00.000Z",
-            "format": "date-time"
+            "example": "2026-05-29T11:55:13Z",
+            "desc": "Docs-confirmed (official API docs response schema)."
           },
           {
             "name": "openPrice",
             "type": "number",
-            "required": true,
-            "example": 1.0854
+            "example": 73427.2,
+            "desc": "Docs-confirmed (official API docs response schema)."
           },
           {
             "name": "currentPrice",
             "type": "number",
-            "required": false,
-            "example": 1.086,
-            "desc": "TODO: field name/shape not confirmed by API docs — see note above."
+            "example": 73421.62,
+            "desc": "Docs-confirmed (official API docs response schema)."
           },
           {
             "name": "stopLoss",
             "type": "number",
-            "required": false,
-            "example": null
+            "example": 0,
+            "desc": "Docs-confirmed (official API docs response schema)."
           },
           {
             "name": "takeProfit",
             "type": "number",
-            "required": false,
-            "example": null
+            "example": 0,
+            "desc": "Docs-confirmed (official API docs response schema)."
           },
           {
             "name": "swap",
             "type": "number",
-            "required": true,
-            "example": 0
+            "example": 0,
+            "desc": "Docs-confirmed (official API docs response schema)."
           },
           {
             "name": "commission",
             "type": "number",
-            "required": true,
-            "example": -0.35,
-            "desc": "The open-leg COMMISSIONS ledger entry; a second entry is booked on close — see trading-data.md."
+            "example": 1.47,
+            "desc": "Docs-confirmed (official API docs response schema)."
           },
           {
             "name": "profit",
             "type": "number",
-            "required": true,
-            "example": 6.0
+            "example": 35.21,
+            "desc": "Docs-confirmed (official API docs response schema)."
           },
           {
             "name": "netProfit",
             "type": "number",
-            "required": true,
-            "example": 5.65
+            "example": 36.68,
+            "desc": "Docs-confirmed (official API docs response schema)."
+          },
+          {
+            "name": "margin",
+            "type": "number",
+            "example": 734.27,
+            "desc": "Docs-confirmed (official API docs response schema)."
+          },
+          {
+            "name": "partials",
+            "type": "array",
+            "desc": "Docs-confirmed (official API docs response schema).",
+            "arrayItems": [
+              {
+                "name": "id",
+                "type": "string",
+                "example": "W0222619880147",
+                "desc": "Docs-confirmed (official API docs response schema)."
+              },
+              {
+                "name": "symbol",
+                "type": "string",
+                "example": "BTCUSD",
+                "desc": "Docs-confirmed (official API docs response schema)."
+              },
+              {
+                "name": "alias",
+                "type": "string",
+                "example": "BTCUSD",
+                "desc": "Docs-confirmed (official API docs response schema)."
+              },
+              {
+                "name": "volume",
+                "type": "number",
+                "example": 1,
+                "desc": "Docs-confirmed (official API docs response schema)."
+              },
+              {
+                "name": "side",
+                "type": "string",
+                "example": "BUY",
+                "desc": "Docs-confirmed (official API docs response schema). One of: BUY, SELL."
+              },
+              {
+                "name": "openTime",
+                "type": "string",
+                "example": "2026-05-29T11:55:13",
+                "desc": "Docs-confirmed (official API docs response schema)."
+              },
+              {
+                "name": "openPrice",
+                "type": "number",
+                "example": 73427.2,
+                "desc": "Docs-confirmed (official API docs response schema)."
+              },
+              {
+                "name": "currentPrice",
+                "type": "number",
+                "example": 73421.62,
+                "desc": "Docs-confirmed (official API docs response schema)."
+              },
+              {
+                "name": "profit",
+                "type": "number",
+                "example": 36.68,
+                "desc": "Docs-confirmed (official API docs response schema)."
+              },
+              {
+                "name": "netProfit",
+                "type": "number",
+                "example": 35.21,
+                "desc": "Docs-confirmed (official API docs response schema)."
+              },
+              {
+                "name": "commission",
+                "type": "number",
+                "example": -1.47,
+                "desc": "Docs-confirmed (official API docs response schema)."
+              },
+              {
+                "name": "swap",
+                "type": "number",
+                "example": 0,
+                "desc": "Docs-confirmed (official API docs response schema)."
+              }
+            ]
           }
         ]
       }
@@ -2850,7 +2974,8 @@
       401,
       403,
       500
-    ]
+    ],
+    "responseSource": "Official broker-api-v2 docs (Theneo) response schema; cross-checked against live-verified integrator findings 2026-07."
   },
   {
     "section": "trading-data",
@@ -2918,105 +3043,195 @@
       {
         "name": "0",
         "type": "object",
-        "required": false,
-        "example": "",
-        "desc": "One open-position object per element.",
+        "desc": "Flat array, one element PER ACCOUNT: {login, group, positions:[...]} — positions are nested under `positions[]`, not top-level (docs-confirmed). Each position also has a nested `partials[]` array.",
         "arrayItems": [
-          {
-            "name": "id",
-            "type": "string",
-            "required": true,
-            "example": "W0222619880127",
-            "desc": "TODO: field name/shape not confirmed by API docs — inferred from the analogous gRPC PBPositionWithGroup message (getOpenPositionsStream) — REST field name/shape not independently confirmed; proto messages describe gRPC payloads and may not match REST 1:1, see enums.md / broker_api_v2.proto header."
-          },
           {
             "name": "login",
             "type": "string",
-            "required": true,
-            "example": "149937"
+            "example": "149937",
+            "desc": "Docs-confirmed (official API docs response schema)."
           },
           {
             "name": "group",
             "type": "string",
-            "required": false,
             "example": "testUSD",
-            "desc": "TODO: field name/shape not confirmed by API docs — see note above."
+            "desc": "Docs-confirmed (official API docs response schema)."
           },
           {
-            "name": "symbol",
-            "type": "string",
-            "required": true,
-            "example": "EURUSD"
-          },
-          {
-            "name": "orderSide",
-            "type": "string",
-            "required": true,
-            "example": "BUY",
-            "desc": "TODO: field name/shape not confirmed by API docs — see note above (gRPC equivalent field is `side`)."
-          },
-          {
-            "name": "volume",
-            "type": "number",
-            "required": true,
-            "example": 0.1
-          },
-          {
-            "name": "openTime",
-            "type": "string",
-            "required": true,
-            "example": "2026-05-29T11:00:00.000Z",
-            "format": "date-time"
-          },
-          {
-            "name": "openPrice",
-            "type": "number",
-            "required": true,
-            "example": 1.0854
-          },
-          {
-            "name": "currentPrice",
-            "type": "number",
-            "required": false,
-            "example": 1.086,
-            "desc": "TODO: field name/shape not confirmed by API docs — see note above."
-          },
-          {
-            "name": "stopLoss",
-            "type": "number",
-            "required": false,
-            "example": null
-          },
-          {
-            "name": "takeProfit",
-            "type": "number",
-            "required": false,
-            "example": null
-          },
-          {
-            "name": "swap",
-            "type": "number",
-            "required": true,
-            "example": 0
-          },
-          {
-            "name": "commission",
-            "type": "number",
-            "required": true,
-            "example": -0.35,
-            "desc": "The open-leg COMMISSIONS ledger entry; a second entry is booked on close — see trading-data.md."
-          },
-          {
-            "name": "profit",
-            "type": "number",
-            "required": true,
-            "example": 6.0
-          },
-          {
-            "name": "netProfit",
-            "type": "number",
-            "required": true,
-            "example": 5.65
+            "name": "positions",
+            "type": "array",
+            "desc": "Docs-confirmed (official API docs response schema).",
+            "arrayItems": [
+              {
+                "name": "id",
+                "type": "string",
+                "example": "W0222619880147",
+                "desc": "Docs-confirmed (official API docs response schema)."
+              },
+              {
+                "name": "symbol",
+                "type": "string",
+                "example": "BTCUSD",
+                "desc": "Docs-confirmed (official API docs response schema)."
+              },
+              {
+                "name": "alias",
+                "type": "string",
+                "example": "BTCUSD",
+                "desc": "Docs-confirmed (official API docs response schema)."
+              },
+              {
+                "name": "volume",
+                "type": "number",
+                "example": 1,
+                "desc": "Docs-confirmed (official API docs response schema)."
+              },
+              {
+                "name": "side",
+                "type": "string",
+                "example": "BUY",
+                "desc": "Docs-confirmed (official API docs response schema). One of: BUY, SELL."
+              },
+              {
+                "name": "openTime",
+                "type": "string",
+                "example": "2026-05-29T11:55:13Z",
+                "desc": "Docs-confirmed (official API docs response schema)."
+              },
+              {
+                "name": "openPrice",
+                "type": "number",
+                "example": 73427.2,
+                "desc": "Docs-confirmed (official API docs response schema)."
+              },
+              {
+                "name": "currentPrice",
+                "type": "number",
+                "example": 73421.62,
+                "desc": "Docs-confirmed (official API docs response schema)."
+              },
+              {
+                "name": "stopLoss",
+                "type": "number",
+                "example": 0,
+                "desc": "Docs-confirmed (official API docs response schema)."
+              },
+              {
+                "name": "takeProfit",
+                "type": "number",
+                "example": 0,
+                "desc": "Docs-confirmed (official API docs response schema)."
+              },
+              {
+                "name": "swap",
+                "type": "number",
+                "example": 0,
+                "desc": "Docs-confirmed (official API docs response schema)."
+              },
+              {
+                "name": "commission",
+                "type": "number",
+                "example": 1.47,
+                "desc": "Docs-confirmed (official API docs response schema)."
+              },
+              {
+                "name": "profit",
+                "type": "number",
+                "example": 4.12,
+                "desc": "Docs-confirmed (official API docs response schema)."
+              },
+              {
+                "name": "netProfit",
+                "type": "number",
+                "example": 5.59,
+                "desc": "Docs-confirmed (official API docs response schema)."
+              },
+              {
+                "name": "margin",
+                "type": "number",
+                "example": 734.27,
+                "desc": "Docs-confirmed (official API docs response schema)."
+              },
+              {
+                "name": "partials",
+                "type": "array",
+                "desc": "Docs-confirmed (official API docs response schema).",
+                "arrayItems": [
+                  {
+                    "name": "id",
+                    "type": "string",
+                    "example": "W0222619880147",
+                    "desc": "Docs-confirmed (official API docs response schema)."
+                  },
+                  {
+                    "name": "symbol",
+                    "type": "string",
+                    "example": "BTCUSD",
+                    "desc": "Docs-confirmed (official API docs response schema)."
+                  },
+                  {
+                    "name": "alias",
+                    "type": "string",
+                    "example": "BTCUSD",
+                    "desc": "Docs-confirmed (official API docs response schema)."
+                  },
+                  {
+                    "name": "volume",
+                    "type": "number",
+                    "example": 1,
+                    "desc": "Docs-confirmed (official API docs response schema)."
+                  },
+                  {
+                    "name": "side",
+                    "type": "string",
+                    "example": "BUY",
+                    "desc": "Docs-confirmed (official API docs response schema). One of: BUY, SELL."
+                  },
+                  {
+                    "name": "openTime",
+                    "type": "string",
+                    "example": "2026-05-29T11:55:13",
+                    "desc": "Docs-confirmed (official API docs response schema)."
+                  },
+                  {
+                    "name": "openPrice",
+                    "type": "number",
+                    "example": 73427.2,
+                    "desc": "Docs-confirmed (official API docs response schema)."
+                  },
+                  {
+                    "name": "currentPrice",
+                    "type": "number",
+                    "example": 73421.62,
+                    "desc": "Docs-confirmed (official API docs response schema)."
+                  },
+                  {
+                    "name": "profit",
+                    "type": "number",
+                    "example": 5.59,
+                    "desc": "Docs-confirmed (official API docs response schema)."
+                  },
+                  {
+                    "name": "netProfit",
+                    "type": "number",
+                    "example": 4.12,
+                    "desc": "Docs-confirmed (official API docs response schema)."
+                  },
+                  {
+                    "name": "commission",
+                    "type": "number",
+                    "example": -1.47,
+                    "desc": "Docs-confirmed (official API docs response schema)."
+                  },
+                  {
+                    "name": "swap",
+                    "type": "number",
+                    "example": 0,
+                    "desc": "Docs-confirmed (official API docs response schema)."
+                  }
+                ]
+              }
+            ]
           }
         ]
       }
@@ -3029,7 +3244,8 @@
       401,
       403,
       500
-    ]
+    ],
+    "responseSource": "Official broker-api-v2 docs (Theneo) response schema; cross-checked against live-verified integrator findings 2026-07."
   },
   {
     "section": "trading-data",
@@ -3082,92 +3298,85 @@
       {
         "name": "0",
         "type": "object",
-        "required": false,
-        "example": "",
-        "desc": "One historical-order object per element.",
+        "desc": "Flat array response; one element schema shown. Docs-confirmed (official API docs response schema).",
         "arrayItems": [
           {
             "name": "orderId",
             "type": "string",
-            "required": true,
-            "example": "W0222619880136",
-            "desc": "Field name confirmed via the analogous gRPC PBOrderExternal message (getOrdersUpdateStream)."
+            "example": "W0222619880146",
+            "desc": "Docs-confirmed (official API docs response schema)."
+          },
+          {
+            "name": "created",
+            "type": "string",
+            "example": "2026-05-29T10:43:27.935Z",
+            "desc": "Docs-confirmed (official API docs response schema)."
           },
           {
             "name": "symbol",
             "type": "string",
-            "required": true,
-            "example": "BTCUSD"
+            "example": "BTCUSD",
+            "desc": "Docs-confirmed (official API docs response schema)."
           },
           {
             "name": "volume",
             "type": "number",
-            "required": true,
-            "example": 1
+            "example": 1,
+            "desc": "Docs-confirmed (official API docs response schema)."
           },
           {
-            "name": "type",
+            "name": "closingOrderId",
             "type": "string",
-            "required": false,
-            "example": "STOP",
-            "desc": "TODO: field name/shape not confirmed by API docs — pending-order type, present only for pending/activated orders."
-          },
-          {
-            "name": "orderSide",
-            "type": "string",
-            "required": true,
-            "example": "BUY",
-            "desc": "TODO: field name/shape not confirmed by API docs — gRPC equivalent field is `side`."
-          },
-          {
-            "name": "status",
-            "type": "string",
-            "required": true,
-            "example": "FILLED",
-            "desc": "One of the `statuses` values used as a request filter — see enums.md."
-          },
-          {
-            "name": "creationTime",
-            "type": "string",
-            "required": true,
-            "example": "2026-01-13T09:20:04.651Z",
-            "format": "date-time"
-          },
-          {
-            "name": "activationPrice",
-            "type": "number",
-            "required": false,
-            "example": 76000
-          },
-          {
-            "name": "stopLoss",
-            "type": "number",
-            "required": false,
-            "example": null
+            "example": "W0222619880145",
+            "desc": "Docs-confirmed (official API docs response schema)."
           },
           {
             "name": "takeProfit",
             "type": "number",
-            "required": false,
-            "example": null
+            "example": 0,
+            "desc": "Docs-confirmed (official API docs response schema)."
           },
           {
-            "name": "comment",
-            "type": "string",
-            "required": false,
-            "example": ""
+            "name": "stopLoss",
+            "type": "number",
+            "example": 0,
+            "desc": "Docs-confirmed (official API docs response schema)."
           },
           {
-            "name": "groupName",
-            "type": "string",
-            "required": false,
-            "example": "testUSD"
+            "name": "limit",
+            "type": "number",
+            "example": 72000,
+            "desc": "Docs-confirmed (official API docs response schema)."
           },
           {
-            "name": "login",
+            "name": "stop",
+            "type": "number",
+            "example": 0,
+            "desc": "Docs-confirmed (official API docs response schema)."
+          },
+          {
+            "name": "type",
             "type": "string",
-            "required": true,
-            "example": "149937"
+            "example": "LIMIT",
+            "desc": "Docs-confirmed (official API docs response schema)."
+          },
+          {
+            "name": "status",
+            "type": "string",
+            "example": "FILLED",
+            "desc": "Docs-confirmed (official API docs response schema)."
+          },
+          {
+            "name": "side",
+            "type": "string",
+            "example": "SELL",
+            "desc": "Docs-confirmed (official API docs response schema)."
+          },
+          {
+            "name": "updated",
+            "type": "string",
+            "example": "2026-05-29T10:43:27.935Z",
+            "desc": "Docs-confirmed (official API docs response schema)."
           }
         ]
       }
@@ -3180,7 +3389,8 @@
       401,
       403,
       500
-    ]
+    ],
+    "responseSource": "Official broker-api-v2 docs (Theneo) response schema; cross-checked against live-verified integrator findings 2026-07."
   },
   {
     "section": "trading-data",
@@ -3270,92 +3480,104 @@
       {
         "name": "0",
         "type": "object",
-        "required": false,
-        "example": "",
-        "desc": "One historical-order object per element.",
+        "desc": "Docs-confirmed (official API docs response schema).",
         "arrayItems": [
-          {
-            "name": "orderId",
-            "type": "string",
-            "required": true,
-            "example": "W0222619880136",
-            "desc": "Field name confirmed via the analogous gRPC PBOrderExternal message (getOrdersUpdateStream)."
-          },
-          {
-            "name": "symbol",
-            "type": "string",
-            "required": true,
-            "example": "BTCUSD"
-          },
-          {
-            "name": "volume",
-            "type": "number",
-            "required": true,
-            "example": 1
-          },
-          {
-            "name": "type",
-            "type": "string",
-            "required": false,
-            "example": "STOP",
-            "desc": "TODO: field name/shape not confirmed by API docs — pending-order type, present only for pending/activated orders."
-          },
-          {
-            "name": "orderSide",
-            "type": "string",
-            "required": true,
-            "example": "BUY",
-            "desc": "TODO: field name/shape not confirmed by API docs — gRPC equivalent field is `side`."
-          },
-          {
-            "name": "status",
-            "type": "string",
-            "required": true,
-            "example": "FILLED",
-            "desc": "One of the `statuses` values used as a request filter — see enums.md."
-          },
-          {
-            "name": "creationTime",
-            "type": "string",
-            "required": true,
-            "example": "2026-01-13T09:20:04.651Z",
-            "format": "date-time"
-          },
-          {
-            "name": "activationPrice",
-            "type": "number",
-            "required": false,
-            "example": 76000
-          },
-          {
-            "name": "stopLoss",
-            "type": "number",
-            "required": false,
-            "example": null
-          },
-          {
-            "name": "takeProfit",
-            "type": "number",
-            "required": false,
-            "example": null
-          },
-          {
-            "name": "comment",
-            "type": "string",
-            "required": false,
-            "example": ""
-          },
-          {
-            "name": "groupName",
-            "type": "string",
-            "required": false,
-            "example": "testUSD"
-          },
           {
             "name": "login",
             "type": "string",
-            "required": true,
-            "example": "149937"
+            "example": "149937",
+            "desc": "Docs-confirmed (official API docs response schema)."
+          },
+          {
+            "name": "group",
+            "type": "string",
+            "example": "testUSD",
+            "desc": "Docs-confirmed (official API docs response schema)."
+          },
+          {
+            "name": "historicalOrders",
+            "type": "array",
+            "desc": "Docs-confirmed (official API docs response schema).",
+            "arrayItems": [
+              {
+                "name": "orderId",
+                "type": "string",
+                "example": "W0222619880146",
+                "desc": "Docs-confirmed (official API docs response schema)."
+              },
+              {
+                "name": "created",
+                "type": "string",
+                "example": "2026-05-29T10:43:27.935Z",
+                "desc": "Docs-confirmed (official API docs response schema)."
+              },
+              {
+                "name": "symbol",
+                "type": "string",
+                "example": "BTCUSD",
+                "desc": "Docs-confirmed (official API docs response schema)."
+              },
+              {
+                "name": "volume",
+                "type": "number",
+                "example": 1,
+                "desc": "Docs-confirmed (official API docs response schema)."
+              },
+              {
+                "name": "closingOrderId",
+                "type": "string",
+                "example": "W0222619880145",
+                "desc": "Docs-confirmed (official API docs response schema)."
+              },
+              {
+                "name": "takeProfit",
+                "type": "number",
+                "example": 0,
+                "desc": "Docs-confirmed (official API docs response schema)."
+              },
+              {
+                "name": "stopLoss",
+                "type": "number",
+                "example": 0,
+                "desc": "Docs-confirmed (official API docs response schema)."
+              },
+              {
+                "name": "limit",
+                "type": "number",
+                "example": 72000,
+                "desc": "Docs-confirmed (official API docs response schema)."
+              },
+              {
+                "name": "stop",
+                "type": "number",
+                "example": 0,
+                "desc": "Docs-confirmed (official API docs response schema)."
+              },
+              {
+                "name": "type",
+                "type": "string",
+                "example": "LIMIT",
+                "desc": "Docs-confirmed (official API docs response schema)."
+              },
+              {
+                "name": "status",
+                "type": "string",
+                "example": "FILLED",
+                "desc": "Docs-confirmed (official API docs response schema)."
+              },
+              {
+                "name": "side",
+                "type": "string",
+                "example": "SELL",
+                "desc": "Docs-confirmed (official API docs response schema)."
+              },
+              {
+                "name": "updated",
+                "type": "string",
+                "example": "2026-05-29T10:43:27.935Z",
+                "desc": "Docs-confirmed (official API docs response schema)."
+              }
+            ]
           }
         ]
       }
@@ -3368,7 +3590,8 @@
       401,
       403,
       500
-    ]
+    ],
+    "responseSource": "Official broker-api-v2 docs (Theneo) response schema; cross-checked against live-verified integrator findings 2026-07."
   },
   {
     "section": "trading-data",
@@ -3395,81 +3618,74 @@
     ],
     "response": [
       {
-        "name": "0",
-        "type": "object",
-        "required": false,
-        "example": "",
-        "desc": "One pending-order object per element.",
+        "name": "orders",
+        "type": "array",
+        "desc": "Docs-confirmed (official API docs response schema).",
         "arrayItems": [
           {
-            "name": "orderId",
+            "name": "id",
             "type": "string",
-            "required": true,
-            "example": "W0222619880136"
-          },
-          {
-            "name": "login",
-            "type": "string",
-            "required": true,
-            "example": "149937"
+            "example": "W0222619880148",
+            "desc": "Docs-confirmed (official API docs response schema)."
           },
           {
             "name": "symbol",
             "type": "string",
-            "required": true,
-            "example": "BTCUSD"
+            "example": "WTI",
+            "desc": "Docs-confirmed (official API docs response schema)."
           },
           {
-            "name": "orderSide",
+            "name": "alias",
             "type": "string",
-            "required": true,
-            "example": "BUY"
+            "example": "WTI",
+            "desc": "Docs-confirmed (official API docs response schema)."
           },
           {
             "name": "volume",
             "type": "number",
-            "required": true,
-            "example": 1
+            "example": 1,
+            "desc": "Docs-confirmed (official API docs response schema)."
           },
           {
             "name": "type",
             "type": "string",
-            "required": true,
-            "example": "STOP",
-            "desc": "LIMIT or STOP — see enums.md."
-          },
-          {
-            "name": "activationPrice",
-            "type": "number",
-            "required": true,
-            "example": 76000
-          },
-          {
-            "name": "slPrice",
-            "type": "number",
-            "required": false,
-            "example": null
-          },
-          {
-            "name": "tpPrice",
-            "type": "number",
-            "required": false,
-            "example": null
-          },
-          {
-            "name": "goodTillDate",
-            "type": "string",
-            "required": false,
-            "example": null,
-            "format": "date-time"
+            "example": "LIMIT",
+            "desc": "Docs-confirmed (official API docs response schema). One of: STOP, LIMIT."
           },
           {
             "name": "creationTime",
             "type": "string",
-            "required": false,
-            "example": "2026-01-13T09:20:04.651Z",
-            "desc": "TODO: field name/shape not confirmed by API docs — field name unconfirmed.",
-            "format": "date-time"
+            "example": "2026-05-29T11:57:35.376Z",
+            "desc": "Docs-confirmed (official API docs response schema)."
+          },
+          {
+            "name": "activationPrice",
+            "type": "number",
+            "example": 91.65,
+            "desc": "Docs-confirmed (official API docs response schema)."
+          },
+          {
+            "name": "side",
+            "type": "string",
+            "example": "SELL",
+            "desc": "Docs-confirmed (official API docs response schema). One of: BUY, SELL."
+          },
+          {
+            "name": "stopLoss",
+            "type": "number",
+            "example": 0,
+            "desc": "Docs-confirmed (official API docs response schema)."
+          },
+          {
+            "name": "takeProfit",
+            "type": "number",
+            "example": 0,
+            "desc": "Docs-confirmed (official API docs response schema)."
+          },
+          {
+            "name": "comment",
+            "type": "string",
+            "desc": "Docs-confirmed (official API docs response schema)."
           }
         ]
       }
@@ -3482,7 +3698,8 @@
       401,
       403,
       500
-    ]
+    ],
+    "responseSource": "Official broker-api-v2 docs (Theneo) response schema; cross-checked against live-verified integrator findings 2026-07."
   },
   {
     "section": "trading-data",
@@ -3608,126 +3825,250 @@
     ],
     "response": [
       {
-        "name": "0",
-        "type": "object",
-        "required": false,
-        "example": "",
-        "desc": "One audit-log entry per element.",
+        "name": "content",
+        "type": "array",
+        "desc": "Docs-confirmed (official API docs response schema).",
         "arrayItems": [
           {
-            "name": "time",
+            "name": "timestamp",
             "type": "string",
-            "required": false,
-            "example": "2026-05-29T11:00:00.000Z",
-            "desc": "TODO: field name/shape not confirmed by API docs — timestamp field name unconfirmed; mirrors the `from`/`to` query semantics.",
-            "format": "date-time"
+            "example": "2026-05-29T11:57:35.547706683Z",
+            "desc": "Docs-confirmed (official API docs response schema)."
+          },
+          {
+            "name": "partnerId",
+            "type": "integer",
+            "example": 381,
+            "desc": "Docs-confirmed (official API docs response schema)."
           },
           {
             "name": "accountUuid",
             "type": "string",
-            "required": false,
-            "example": "",
-            "desc": "Mirrors the request filter field of the same name."
+            "example": "62a38cdd-a906-4aa2-8f94-cc406031067d",
+            "desc": "Docs-confirmed (official API docs response schema)."
           },
           {
             "name": "accountEmail",
             "type": "string",
-            "required": false,
             "example": "hubert@match-trade.com",
-            "desc": "Mirrors the request filter field of the same name."
+            "desc": "Docs-confirmed (official API docs response schema)."
           },
           {
             "name": "tradingAccountUuid",
             "type": "string",
-            "required": false,
-            "example": "",
-            "desc": "Mirrors the request filter field of the same name."
+            "example": "c029fc52-5bfb-4aa2-9229-109e7a5c61fa",
+            "desc": "Docs-confirmed (official API docs response schema)."
           },
           {
             "name": "tradingAccountLogin",
             "type": "string",
-            "required": false,
-            "example": "",
-            "desc": "Mirrors the request filter field of the same name."
+            "example": "149937",
+            "desc": "Docs-confirmed (official API docs response schema)."
           },
           {
             "name": "clientIp",
             "type": "string",
-            "required": false,
-            "example": "",
-            "desc": "Mirrors the request filter field of the same name."
+            "example": "70.00.00.000",
+            "desc": "Docs-confirmed (official API docs response schema)."
           },
           {
             "name": "browserId",
             "type": "string",
-            "required": false,
-            "example": "",
-            "desc": "Mirrors the request filter field of the same name."
-          },
-          {
-            "name": "level",
-            "type": "string",
-            "required": false,
-            "example": "",
-            "desc": "Mirrors the request filter field of the same name."
-          },
-          {
-            "name": "event",
-            "type": "string",
-            "required": false,
-            "example": "",
-            "desc": "Mirrors the request filter field of the same name."
-          },
-          {
-            "name": "country",
-            "type": "string",
-            "required": false,
-            "example": "",
-            "desc": "Mirrors the request filter field of the same name."
-          },
-          {
-            "name": "appVersion",
-            "type": "string",
-            "required": false,
-            "example": "",
-            "desc": "Mirrors the request filter field of the same name."
-          },
-          {
-            "name": "appType",
-            "type": "string",
-            "required": false,
-            "example": "",
-            "desc": "Mirrors the request filter field of the same name."
-          },
-          {
-            "name": "deviceType",
-            "type": "string",
-            "required": false,
-            "example": "",
-            "desc": "Mirrors the request filter field of the same name."
-          },
-          {
-            "name": "view",
-            "type": "string",
-            "required": false,
-            "example": "",
-            "desc": "Mirrors the request filter field of the same name."
+            "example": "7f2d0263-cc51-4d78-991d-f527e61bfef7",
+            "desc": "Docs-confirmed (official API docs response schema)."
           },
           {
             "name": "userAgent",
             "type": "string",
-            "required": false,
-            "example": "",
-            "desc": "Mirrors the request filter field of the same name."
+            "example": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)",
+            "desc": "Docs-confirmed (official API docs response schema)."
+          },
+          {
+            "name": "event",
+            "type": "string",
+            "example": "Create Pending Order",
+            "desc": "Docs-confirmed (official API docs response schema)."
+          },
+          {
+            "name": "info",
+            "type": "string",
+            "desc": "Docs-confirmed (official API docs response schema)."
+          },
+          {
+            "name": "status",
+            "type": "string",
+            "example": "SUCCESS",
+            "desc": "Docs-confirmed (official API docs response schema)."
+          },
+          {
+            "name": "view",
+            "type": "string",
+            "desc": "Docs-confirmed (official API docs response schema)."
+          },
+          {
+            "name": "country",
+            "type": "string",
+            "example": "Poland",
+            "desc": "Docs-confirmed (official API docs response schema)."
+          },
+          {
+            "name": "recentPing",
+            "type": "integer",
+            "example": 71,
+            "desc": "Docs-confirmed (official API docs response schema)."
+          },
+          {
+            "name": "appVersion",
+            "type": "string",
+            "example": "v.1.29.3-2290",
+            "desc": "Docs-confirmed (official API docs response schema)."
+          },
+          {
+            "name": "appType",
+            "type": "string",
+            "example": "Browser",
+            "desc": "Docs-confirmed (official API docs response schema)."
+          },
+          {
+            "name": "deviceType",
+            "type": "string",
+            "example": "DESKTOP",
+            "desc": "Docs-confirmed (official API docs response schema)."
+          },
+          {
+            "name": "mtrPro",
+            "type": "boolean",
+            "example": false,
+            "desc": "Docs-confirmed (official API docs response schema)."
           },
           {
             "name": "appResolution",
             "type": "string",
-            "required": false,
-            "example": "",
-            "desc": "Mirrors the request filter field of the same name."
+            "example": "1920",
+            "desc": "Docs-confirmed (official API docs response schema)."
+          },
+          {
+            "name": "id",
+            "type": "string",
+            "example": "W0222619880148",
+            "desc": "Docs-confirmed (official API docs response schema)."
+          },
+          {
+            "name": "symbol",
+            "type": "string",
+            "desc": "Docs-confirmed (official API docs response schema)."
+          },
+          {
+            "name": "volume",
+            "type": "number",
+            "example": 1,
+            "desc": "Docs-confirmed (official API docs response schema)."
+          },
+          {
+            "name": "openPrice",
+            "type": "number",
+            "desc": "Docs-confirmed (official API docs response schema)."
+          },
+          {
+            "name": "closePrice",
+            "type": "number",
+            "desc": "Docs-confirmed (official API docs response schema)."
+          },
+          {
+            "name": "activationPrice",
+            "type": "number",
+            "example": 91.65,
+            "desc": "Docs-confirmed (official API docs response schema)."
+          },
+          {
+            "name": "slPrice",
+            "type": "number",
+            "desc": "Docs-confirmed (official API docs response schema)."
+          },
+          {
+            "name": "tpPrice",
+            "type": "number",
+            "desc": "Docs-confirmed (official API docs response schema)."
+          },
+          {
+            "name": "side",
+            "type": "string",
+            "example": "SELL LIMIT",
+            "desc": "Docs-confirmed (official API docs response schema)."
+          },
+          {
+            "name": "logType",
+            "type": "string",
+            "example": "APPLICATION",
+            "desc": "Docs-confirmed (official API docs response schema)."
+          },
+          {
+            "name": "level",
+            "type": "string",
+            "example": "Info",
+            "desc": "Docs-confirmed (official API docs response schema)."
+          },
+          {
+            "name": "amount",
+            "type": "number",
+            "desc": "Docs-confirmed (official API docs response schema)."
+          },
+          {
+            "name": "paymentGateway",
+            "type": "string",
+            "desc": "Docs-confirmed (official API docs response schema)."
+          },
+          {
+            "name": "reason",
+            "type": "string",
+            "desc": "Docs-confirmed (official API docs response schema)."
+          },
+          {
+            "name": "oldActivationPrice",
+            "type": "number",
+            "desc": "Docs-confirmed (official API docs response schema)."
+          },
+          {
+            "name": "oldTpPrice",
+            "type": "number",
+            "desc": "Docs-confirmed (official API docs response schema)."
+          },
+          {
+            "name": "oldSlPrice",
+            "type": "number",
+            "desc": "Docs-confirmed (official API docs response schema)."
+          },
+          {
+            "name": "group",
+            "type": "string",
+            "example": "testUSD",
+            "desc": "Docs-confirmed (official API docs response schema)."
           }
         ]
+      },
+      {
+        "name": "totalPages",
+        "type": "integer",
+        "example": 10,
+        "desc": "Docs-confirmed (official API docs response schema)."
+      },
+      {
+        "name": "totalElements",
+        "type": "integer",
+        "example": 10,
+        "desc": "Docs-confirmed (official API docs response schema)."
+      },
+      {
+        "name": "number",
+        "type": "integer",
+        "example": 0,
+        "desc": "Docs-confirmed (official API docs response schema)."
+      },
+      {
+        "name": "size",
+        "type": "integer",
+        "example": 0,
+        "desc": "Docs-confirmed (official API docs response schema)."
       }
     ],
     "successCodes": [
@@ -3738,7 +4079,8 @@
       401,
       403,
       500
-    ]
+    ],
+    "responseSource": "Official broker-api-v2 docs (Theneo) response schema; cross-checked against live-verified integrator findings 2026-07."
   },
   {
     "section": "trading",
@@ -4153,158 +4495,225 @@
       {
         "name": "0",
         "type": "object",
-        "required": false,
-        "example": "",
-        "desc": "One instrument config object per symbol in the group (optionally filtered by `symbols`).",
+        "desc": "Docs-confirmed (official API docs response schema).",
         "arrayItems": [
           {
             "name": "symbol",
             "type": "string",
-            "required": true,
             "example": "EURUSD",
-            "desc": "Confirmed via proto message PBSymbolUpdatedOrCreatedExternal — note proto describes gRPC symbol-stream payloads; REST /v1/symbols is a distinct endpoint and may not match field-for-field, see broker_api_v2.proto header note."
+            "desc": "Docs-confirmed (official API docs response schema)."
           },
           {
-            "name": "description",
+            "name": "alias",
             "type": "string",
-            "required": false,
-            "example": "Euro vs US Dollar",
-            "desc": "TODO: field name/shape not confirmed by API docs — see note above."
+            "example": "EURUSD",
+            "desc": "Docs-confirmed (official API docs response schema)."
           },
           {
             "name": "baseCurrency",
             "type": "string",
-            "required": false,
             "example": "EUR",
-            "desc": "TODO: field name/shape not confirmed by API docs — see note above."
+            "desc": "Docs-confirmed (official API docs response schema)."
           },
           {
             "name": "quoteCurrency",
             "type": "string",
-            "required": false,
             "example": "USD",
-            "desc": "TODO: field name/shape not confirmed by API docs — see note above."
+            "desc": "Docs-confirmed (official API docs response schema)."
           },
           {
             "name": "type",
             "type": "string",
-            "required": false,
             "example": "FOREX",
-            "desc": "REST bare-string form of PBInstrumentTypeExternal (FOREX, CFD, FOREXCFD, PRED) — see enums.md."
+            "desc": "Docs-confirmed (official API docs response schema)."
+          },
+          {
+            "name": "description",
+            "type": "string",
+            "example": "Euro vs American Dollar",
+            "desc": "Docs-confirmed (official API docs response schema)."
           },
           {
             "name": "pricePrecision",
             "type": "integer",
-            "required": false,
             "example": 5,
-            "desc": "TODO: field name/shape not confirmed by API docs — see note above.",
-            "format": "int32"
+            "desc": "Docs-confirmed (official API docs response schema)."
           },
           {
             "name": "volumePrecision",
             "type": "integer",
-            "required": false,
             "example": 2,
-            "desc": "TODO: field name/shape not confirmed by API docs — see note above.",
-            "format": "int32"
+            "desc": "Docs-confirmed (official API docs response schema)."
+          },
+          {
+            "name": "swapType",
+            "type": "string",
+            "example": "PIPS",
+            "desc": "Docs-confirmed (official API docs response schema)."
+          },
+          {
+            "name": "swapBuy",
+            "type": "number",
+            "example": -1.125,
+            "desc": "Docs-confirmed (official API docs response schema)."
+          },
+          {
+            "name": "swapSell",
+            "type": "number",
+            "example": -0.301,
+            "desc": "Docs-confirmed (official API docs response schema)."
           },
           {
             "name": "volumeMin",
-            "type": "string",
-            "required": false,
-            "example": "0.01",
-            "desc": "TODO: field name/shape not confirmed by API docs — see note above."
+            "type": "number",
+            "example": 0.01,
+            "desc": "JSON number, NOT a string (live-verified + docs). Docs-confirmed (official API docs response schema)."
           },
           {
             "name": "volumeMax",
-            "type": "string",
-            "required": false,
-            "example": "100",
-            "desc": "TODO: field name/shape not confirmed by API docs — see note above."
+            "type": "number",
+            "example": 1000000,
+            "desc": "JSON number, NOT a string (live-verified + docs). Docs-confirmed (official API docs response schema)."
           },
           {
             "name": "volumeStep",
-            "type": "string",
-            "required": false,
-            "example": "0.01",
-            "desc": "TODO: field name/shape not confirmed by API docs — see note above."
+            "type": "number",
+            "example": 0.01,
+            "desc": "JSON number, NOT a string (live-verified + docs). Docs-confirmed (official API docs response schema)."
+          },
+          {
+            "name": "commissionMin",
+            "type": "number",
+            "desc": "Docs-confirmed (official API docs response schema)."
           },
           {
             "name": "contractSize",
-            "type": "string",
-            "required": false,
-            "example": "100000",
-            "desc": "TODO: field name/shape not confirmed by API docs — see note above."
+            "type": "number",
+            "example": 100000,
+            "desc": "Docs-confirmed (official API docs response schema)."
+          },
+          {
+            "name": "sizeOfOnePoint",
+            "type": "number",
+            "example": 1e-05,
+            "desc": "Docs-confirmed (official API docs response schema)."
+          },
+          {
+            "name": "multiplier",
+            "type": "integer",
+            "example": 0,
+            "desc": "Docs-confirmed (official API docs response schema)."
+          },
+          {
+            "name": "divider",
+            "type": "integer",
+            "example": 1,
+            "desc": "Docs-confirmed (official API docs response schema)."
+          },
+          {
+            "name": "bidMarkup",
+            "type": "number",
+            "example": 0,
+            "desc": "Docs-confirmed (official API docs response schema)."
+          },
+          {
+            "name": "askMarkup",
+            "type": "number",
+            "example": 0,
+            "desc": "Docs-confirmed (official API docs response schema)."
+          },
+          {
+            "name": "freezeLevel",
+            "type": "integer",
+            "example": 0,
+            "desc": "Docs-confirmed (official API docs response schema)."
+          },
+          {
+            "name": "stopsLevel",
+            "type": "integer",
+            "example": 0,
+            "desc": "Docs-confirmed (official API docs response schema)."
           },
           {
             "name": "leverage",
             "type": "number",
-            "required": false,
-            "example": 100,
-            "desc": "TODO: field name/shape not confirmed by API docs — see note above; may instead come from the group's per-symbol config (PBGroupSymbolExternal)."
+            "example": 1,
+            "desc": "Docs-confirmed (official API docs response schema)."
           },
           {
-            "name": "swapBuy",
+            "name": "isFixedLeverage",
+            "type": "boolean",
+            "example": false,
+            "desc": "Docs-confirmed (official API docs response schema)."
+          },
+          {
+            "name": "terminationType",
             "type": "string",
-            "required": false,
-            "example": "-2.5",
-            "desc": "TODO: field name/shape not confirmed by API docs — see note above."
+            "example": "UNDEFINED",
+            "desc": "Docs-confirmed (official API docs response schema)."
           },
           {
-            "name": "swapSell",
+            "name": "terminationDate",
             "type": "string",
-            "required": false,
-            "example": "0.8",
-            "desc": "TODO: field name/shape not confirmed by API docs — see note above."
+            "desc": "Docs-confirmed (official API docs response schema)."
           },
           {
-            "name": "commission",
-            "type": "number",
-            "required": false,
-            "example": 0,
-            "desc": "TODO: field name/shape not confirmed by API docs — group-level commission config (PBGroupSymbolExternal) may be nested/merged here instead — shape unconfirmed for REST."
+            "name": "tags",
+            "type": "array",
+            "desc": "Docs-confirmed (official API docs response schema)."
+          },
+          {
+            "name": "sessionOpen",
+            "type": "boolean",
+            "example": true,
+            "desc": "Docs-confirmed (official API docs response schema)."
           },
           {
             "name": "tradingHours",
             "type": "array",
-            "required": false,
-            "example": "",
-            "desc": "TODO: field name/shape not confirmed by API docs — see note above.",
+            "desc": "Docs-confirmed (official API docs response schema).",
             "arrayItems": [
               {
                 "name": "dayNumber",
                 "type": "integer",
-                "required": false,
                 "example": 1,
-                "format": "int32"
+                "desc": "Docs-confirmed (official API docs response schema)."
               },
               {
                 "name": "openHours",
                 "type": "integer",
-                "required": false,
                 "example": 0,
-                "format": "int32"
+                "desc": "Docs-confirmed (official API docs response schema)."
               },
               {
                 "name": "openMinutes",
                 "type": "integer",
-                "required": false,
                 "example": 0,
-                "format": "int32"
+                "desc": "Docs-confirmed (official API docs response schema)."
+              },
+              {
+                "name": "openSeconds",
+                "type": "integer",
+                "example": 0,
+                "desc": "Docs-confirmed (official API docs response schema)."
               },
               {
                 "name": "closeHours",
                 "type": "integer",
-                "required": false,
                 "example": 23,
-                "format": "int32"
+                "desc": "Docs-confirmed (official API docs response schema)."
               },
               {
                 "name": "closeMinutes",
                 "type": "integer",
-                "required": false,
                 "example": 59,
-                "format": "int32"
+                "desc": "Docs-confirmed (official API docs response schema)."
+              },
+              {
+                "name": "closeSeconds",
+                "type": "integer",
+                "example": 59,
+                "desc": "Docs-confirmed (official API docs response schema)."
               }
             ]
           }
@@ -4319,7 +4728,8 @@
       401,
       403,
       500
-    ]
+    ],
+    "responseSource": "Official broker-api-v2 docs (Theneo) response schema; cross-checked against live-verified integrator findings 2026-07."
   },
   {
     "section": "trading",
@@ -4577,40 +4987,32 @@
       {
         "name": "uuid",
         "type": "string",
-        "required": true,
-        "example": "23314e1b-d7b4-45c9-9ba2-cb0c9711c02c",
-        "desc": "Confirmed — see user-accounts.md.",
-        "format": "uuid"
-      },
-      {
-        "name": "email",
-        "type": "string",
-        "required": true,
-        "example": "test@match-trade.com",
-        "desc": "Confirmed — see user-accounts.md."
+        "example": "f7290e29-0d78-4c2a-9d6a-33df21d386c0",
+        "desc": "Docs-confirmed (official API docs response schema)."
       },
       {
         "name": "created",
         "type": "string",
-        "required": false,
-        "example": "2026-01-13T09:20:04.651Z",
-        "desc": "Confirmed — see user-accounts.md.",
-        "format": "date-time"
+        "example": "2026-05-28T08:00:30.760079Z",
+        "desc": "Docs-confirmed (official API docs response schema)."
       },
       {
         "name": "updated",
         "type": "string",
-        "required": false,
-        "example": null,
-        "desc": "Confirmed but only appears once the account has been modified after creation — see user-accounts.md gotchas.",
-        "format": "date-time"
+        "example": "2026-05-28T08:00:30.760079Z",
+        "desc": "Docs-confirmed (official API docs response schema)."
       },
       {
         "name": "brokerId",
+        "type": "number",
+        "example": 0,
+        "desc": "Docs-confirmed (official API docs response schema)."
+      },
+      {
+        "name": "email",
         "type": "string",
-        "required": false,
-        "example": "0",
-        "desc": "TODO: field name/shape not confirmed by API docs — documented on the create-user-account response; presence on GET is unconfirmed."
+        "example": "test@match-trade.com",
+        "desc": "Docs-confirmed (official API docs response schema)."
       }
     ],
     "successCodes": [
@@ -4621,7 +5023,8 @@
       401,
       403,
       500
-    ]
+    ],
+    "responseSource": "Official broker-api-v2 docs (Theneo) response schema; cross-checked against live-verified integrator findings 2026-07."
   },
   {
     "section": "user-accounts",
@@ -4635,40 +5038,32 @@
       {
         "name": "uuid",
         "type": "string",
-        "required": true,
-        "example": "23314e1b-d7b4-45c9-9ba2-cb0c9711c02c",
-        "desc": "Confirmed — see user-accounts.md.",
-        "format": "uuid"
-      },
-      {
-        "name": "email",
-        "type": "string",
-        "required": true,
-        "example": "test@match-trade.com",
-        "desc": "Confirmed — see user-accounts.md."
+        "example": "f7290e29-0d78-4c2a-9d6a-33df21d386c0",
+        "desc": "Docs-confirmed (official API docs response schema)."
       },
       {
         "name": "created",
         "type": "string",
-        "required": false,
-        "example": "2026-01-13T09:20:04.651Z",
-        "desc": "Confirmed — see user-accounts.md.",
-        "format": "date-time"
+        "example": "2026-05-28T08:00:30.760079Z",
+        "desc": "Docs-confirmed (official API docs response schema)."
       },
       {
         "name": "updated",
         "type": "string",
-        "required": false,
-        "example": null,
-        "desc": "Confirmed but only appears once the account has been modified after creation — see user-accounts.md gotchas.",
-        "format": "date-time"
+        "example": "2026-05-28T08:00:30.760079Z",
+        "desc": "Docs-confirmed (official API docs response schema)."
       },
       {
         "name": "brokerId",
+        "type": "number",
+        "example": 0,
+        "desc": "Docs-confirmed (official API docs response schema)."
+      },
+      {
+        "name": "email",
         "type": "string",
-        "required": false,
-        "example": "0",
-        "desc": "TODO: field name/shape not confirmed by API docs — documented on the create-user-account response; presence on GET is unconfirmed."
+        "example": "test@match-trade.com",
+        "desc": "Docs-confirmed (official API docs response schema)."
       }
     ],
     "successCodes": [
@@ -4679,7 +5074,8 @@
       401,
       403,
       500
-    ]
+    ],
+    "responseSource": "Official broker-api-v2 docs (Theneo) response schema; cross-checked against live-verified integrator findings 2026-07."
   },
   {
     "section": "user-accounts",
@@ -4708,81 +5104,63 @@
       {
         "name": "content",
         "type": "array",
-        "required": true,
-        "example": "",
-        "desc": "Confirmed Spring page shape — see user-accounts.md.",
+        "desc": "Docs-confirmed (official API docs response schema).",
         "arrayItems": [
           {
             "name": "uuid",
             "type": "string",
-            "required": true,
-            "example": "23314e1b-d7b4-45c9-9ba2-cb0c9711c02c",
-            "desc": "Confirmed — see user-accounts.md.",
-            "format": "uuid"
-          },
-          {
-            "name": "email",
-            "type": "string",
-            "required": true,
-            "example": "test@match-trade.com",
-            "desc": "Confirmed — see user-accounts.md."
+            "example": "3cb4cecb-91d5-4ef3-80f6-136cb202fcbe",
+            "desc": "Docs-confirmed (official API docs response schema)."
           },
           {
             "name": "created",
             "type": "string",
-            "required": false,
-            "example": "2026-01-13T09:20:04.651Z",
-            "desc": "Confirmed — see user-accounts.md.",
-            "format": "date-time"
+            "example": "2026-05-28T07:26:29.106525Z",
+            "desc": "Docs-confirmed (official API docs response schema)."
           },
           {
             "name": "updated",
             "type": "string",
-            "required": false,
-            "example": null,
-            "desc": "Confirmed but only appears once the account has been modified after creation — see user-accounts.md gotchas.",
-            "format": "date-time"
+            "example": "2026-05-28T07:26:29.106525Z",
+            "desc": "Docs-confirmed (official API docs response schema)."
           },
           {
             "name": "brokerId",
+            "type": "number",
+            "example": 0,
+            "desc": "Docs-confirmed (official API docs response schema)."
+          },
+          {
+            "name": "email",
             "type": "string",
-            "required": false,
-            "example": "0",
-            "desc": "TODO: field name/shape not confirmed by API docs — documented on the create-user-account response; presence on GET is unconfirmed."
+            "example": "test@match-trade.com",
+            "desc": "Docs-confirmed (official API docs response schema)."
           }
         ]
       },
       {
-        "name": "totalElements",
-        "type": "integer",
-        "required": true,
-        "example": 0,
-        "desc": "Confirmed Spring page shape — see user-accounts.md.",
-        "format": "int64"
-      },
-      {
         "name": "totalPages",
         "type": "integer",
-        "required": true,
-        "example": 0,
-        "desc": "Confirmed Spring page shape — see user-accounts.md.",
-        "format": "int32"
+        "example": 1,
+        "desc": "Docs-confirmed (official API docs response schema)."
+      },
+      {
+        "name": "totalElements",
+        "type": "integer",
+        "example": 1,
+        "desc": "Docs-confirmed (official API docs response schema)."
       },
       {
         "name": "number",
         "type": "integer",
-        "required": true,
         "example": 0,
-        "desc": "Confirmed Spring page shape — see user-accounts.md (current page index).",
-        "format": "int32"
+        "desc": "Docs-confirmed (official API docs response schema)."
       },
       {
         "name": "size",
         "type": "integer",
-        "required": true,
-        "example": 20,
-        "desc": "Confirmed Spring page shape — see user-accounts.md.",
-        "format": "int32"
+        "example": 1,
+        "desc": "Docs-confirmed (official API docs response schema)."
       }
     ],
     "successCodes": [
@@ -4793,7 +5171,8 @@
       401,
       403,
       500
-    ]
+    ],
+    "responseSource": "Official broker-api-v2 docs (Theneo) response schema; cross-checked against live-verified integrator findings 2026-07."
   },
   {
     "section": "user-accounts",

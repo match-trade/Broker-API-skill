@@ -1,15 +1,26 @@
 {
+  "_comment": "GET /v1/bets -- 200 response. Shape and example values from the official broker-api-v2 docs, matching live-verified integrator captures (2026-07). List items have NO `description` field (an earlier version of this file invented one). `imageUrl` and `created` are real. GET /v1/bets/{uuid} additionally returns `subtitle`, `closeDate`, `resolvedDate`.",
   "items": [
     {
-      "uuid": "3c2f9b3e-4a11-4c4a-9d2a-6a2f0d9b1234",
-      "title": "Will Team A win the match?",
-      "description": "Full-time result, regular time only.",
-      "category": "Sport",
-      "type": "BINARY",
-      "status": "ACTIVE"
+      "uuid": "019e3faa-7489-7c05-b304-33eb4fd3addb",
+      "title": "Freiburg vs Aston Villa",
+      "imageUrl": "",
+      "category": "Sports",
+      "type": "MULTI_CHOICE",
+      "status": "RESOLVED",
+      "created": "2026-05-19T09:56:36.107977Z"
+    },
+    {
+      "uuid": "019e3f90-cf31-73b2-b851-e9b8aa99d620",
+      "title": "When will Dogecoin hit $1?",
+      "imageUrl": "",
+      "category": "Crypto",
+      "type": "MULTI_CHOICE",
+      "status": "ACTIVE",
+      "created": "2026-05-19T09:28:35.378287Z"
     }
   ],
-  "total": 1,
+  "total": 64,
   "page": 0,
-  "size": 20
+  "size": 2
 }

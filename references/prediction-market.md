@@ -17,15 +17,25 @@ economics) by trading **YES**/**NO** instruments instead of traditional symbols.
 | GET | `/v1/bets/{uuid}` | A single Bet. |
 | GET | `/v1/bets/{uuid}/outcomes` | The Bet's outcomes (array). |
 
+## Bet fields (list items)
+
+`GET /v1/bets` items: `uuid`, `title`, `imageUrl`, `category`, `type`, `status`,
+`created` (live-verified + docs). There is **no `description` field** on list items.
+`GET /v1/bets/{uuid}` additionally returns `subtitle`, `closeDate`, `resolvedDate`.
+
 ## Outcome fields (contract note)
 
 Recent releases renamed outcome fields — use the **current** names:
 
+- `title` — the outcome's display name (e.g. `"Spain advances"`); this is the field
+  event/outcome UIs are built on (live-verified + docs).
 - `externalId` (was `ticker`)
 - `expectedCloseTime` (was `closeTime`)
 - `instrumentYesName` — symbol of the YES-side `PRED` instrument.
 - `instrumentNoName` — symbol of the NO-side `PRED` instrument.
 - `status` — current lifecycle status of the outcome.
+- `result` (boolean) and `resolvedDate` — populated once the outcome resolves;
+  null/empty while `ACTIVE`.
 
 ## How to actually trade an outcome
 

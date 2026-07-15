@@ -1,27 +1,80 @@
 [
   {
+    "_comment": "GET /v1/symbols -- one element of the 200 response array (flat array). Shape and example values from the official broker-api-v2 docs, matching live-verified integrator captures (2026-07). volumeMin/volumeMax/volumeStep are JSON NUMBERS, not strings. `alias`, `swapType`, `bidMarkup`/`askMarkup`, `isFixedLeverage` and `tags` are real fields used by live integrations.",
     "symbol": "EURUSD",
-    "description": "Euro vs US Dollar",
+    "alias": "EURUSD",
     "baseCurrency": "EUR",
     "quoteCurrency": "USD",
     "type": "FOREX",
+    "description": "Euro vs American Dollar",
     "pricePrecision": 5,
     "volumePrecision": 2,
-    "volumeMin": "0.01",
-    "volumeMax": "100",
-    "volumeStep": "0.01",
-    "contractSize": "100000",
-    "leverage": 100,
-    "swapBuy": "-2.5",
-    "swapSell": "0.8",
-    "commission": 0,
+    "swapType": "PIPS",
+    "swapBuy": -1.125,
+    "swapSell": -0.301,
+    "volumeMin": 0.01,
+    "volumeMax": 1000000,
+    "volumeStep": 0.01,
+    "commissionMin": 0,
+    "contractSize": 100000,
+    "sizeOfOnePoint": 1e-05,
+    "multiplier": 0,
+    "divider": 1,
+    "bidMarkup": 0,
+    "askMarkup": 0,
+    "freezeLevel": 0,
+    "stopsLevel": 0,
+    "leverage": 1,
+    "isFixedLeverage": false,
+    "terminationType": "UNDEFINED",
+    "terminationDate": "",
+    "tags": [],
+    "sessionOpen": true,
     "tradingHours": [
       {
         "dayNumber": 1,
         "openHours": 0,
         "openMinutes": 0,
+        "openSeconds": 0,
         "closeHours": 23,
-        "closeMinutes": 59
+        "closeMinutes": 59,
+        "closeSeconds": 59
+      },
+      {
+        "dayNumber": 2,
+        "openHours": 0,
+        "openMinutes": 0,
+        "openSeconds": 0,
+        "closeHours": 23,
+        "closeMinutes": 59,
+        "closeSeconds": 59
+      },
+      {
+        "dayNumber": 3,
+        "openHours": 0,
+        "openMinutes": 0,
+        "openSeconds": 0,
+        "closeHours": 23,
+        "closeMinutes": 59,
+        "closeSeconds": 59
+      },
+      {
+        "dayNumber": 4,
+        "openHours": 0,
+        "openMinutes": 0,
+        "openSeconds": 0,
+        "closeHours": 23,
+        "closeMinutes": 59,
+        "closeSeconds": 59
+      },
+      {
+        "dayNumber": 5,
+        "openHours": 0,
+        "openMinutes": 0,
+        "openSeconds": 0,
+        "closeHours": 22,
+        "closeMinutes": 0,
+        "closeSeconds": 0
       }
     ]
   }

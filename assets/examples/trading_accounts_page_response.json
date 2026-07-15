@@ -1,34 +1,49 @@
-[
-  {
-    "login": "149937",
-    "uuid": "23314e1b-d7b4-45c9-9ba2-cb0c9711c02c",
-    "version": "-634912661",
-    "group": "testUSD",
-    "accountType": "DEMO",
-    "accessRight": "FULL",
-    "isProView": false,
-    "financeInfo": {
-      "balance": 1000.0,
-      "equity": 1006.3,
-      "margin": 0.0,
-      "currency": "USD",
-      "currencyPrecision": 2
+{
+  "_comment": "GET /v1/trading-accounts -- 200 response. Spring page envelope {content, totalPages, totalElements, number, size} -- live-verified and docs-confirmed (an earlier version of this file wrongly showed a bare array). `version` is a JSON NUMBER (live capture: -634912661) and an opaque signed integer -- treat it as a token, not a counter. `login` is a string.",
+  "content": [
+    {
+      "uuid": "1511e388-8df8-43d1-a593-61fc8547c178",
+      "created": "2026-05-28T08:49:44.008430Z",
+      "brokerId": 1,
+      "login": "229",
+      "group": "testUSD",
+      "leverageRatioPercent": 100,
+      "accessRight": "FULL",
+      "isProView": false,
+      "accountType": "DEMO",
+      "accountDetails": {
+        "firstName": "Name",
+        "lastName": "Surname",
+        "phoneNumber": "",
+        "dateOfBirth": "",
+        "bankAccount": "",
+        "addressDetails": {
+          "address": "",
+          "country": "",
+          "state": "",
+          "city": "",
+          "zipCode": ""
+        }
+      },
+      "remarks": "",
+      "financeInfo": {
+        "balance": 1000.0,
+        "equity": 1006.3,
+        "profit": 6.3,
+        "netProfit": 6.3,
+        "margin": 0.0,
+        "freeMargin": 1006.3,
+        "marginLevel": 0.0,
+        "credit": 0.0,
+        "currency": "USD",
+        "currencyPrecision": 2
+      },
+      "missingInTradingSystem": false,
+      "version": 1409242137
     }
-  },
-  {
-    "login": "149938",
-    "uuid": "20b53096-1a4a-4fca-83fc-30099911784e",
-    "version": "12",
-    "group": "testUSD",
-    "accountType": "REAL",
-    "accessRight": "FULL",
-    "isProView": false,
-    "financeInfo": {
-      "balance": 500.0,
-      "equity": 500.0,
-      "margin": 0.0,
-      "currency": "USD",
-      "currencyPrecision": 2
-    }
-  }
-]
+  ],
+  "totalPages": 7,
+  "totalElements": 7,
+  "number": 0,
+  "size": 1
+}

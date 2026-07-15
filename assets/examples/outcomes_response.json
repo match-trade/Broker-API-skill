@@ -1,9 +1,13 @@
 [
   {
-    "externalId": "OUTC-123",
-    "expectedCloseTime": "2026-08-01T18:00:00.000Z",
-    "instrumentYesName": "OUTC-123-YES",
-    "instrumentNoName": "OUTC-123-NO",
-    "status": "ACTIVE"
+    "_comment": "GET /v1/bets/{uuid}/outcomes -- 200 response is a flat array of outcome objects. Shape from the official broker-api-v2 docs, matching live-verified integrator captures (2026-07). `title` is the display name outcome UIs are built on (e.g. 'Spain advances'); `result` (boolean) and `resolvedDate` populate once resolved -- null while ACTIVE.",
+    "title": "Yes",
+    "externalId": "XYZ-27JAN01",
+    "instrumentYesName": "XYZ-27JAN01-YES",
+    "instrumentNoName": "XYZ-27JAN01-NO",
+    "status": "ACTIVE",
+    "result": null,
+    "resolvedDate": null,
+    "expectedCloseTime": "2027-01-01T04:59:00Z"
   }
 ]

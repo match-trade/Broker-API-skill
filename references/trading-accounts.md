@@ -12,7 +12,7 @@ to exactly one user account. It is identified by both a numeric **login** and a
 | Method | Path | Purpose |
 |---|---|---|
 | POST | `/v1/user-accounts/{userAccountUuid}/trading-accounts` | Create under a user. Returns the new account (incl. `login`, `uuid`, `version`, `financeInfo`). |
-| GET | `/v1/trading-accounts` | List (query: `group`, `accessRightsFilter`, `page`, `size`). |
+| GET | `/v1/trading-accounts` | List (query: `group`, `accessRightsFilter`, `page`, `size`). Spring page `{content, totalPages, totalElements, number, size}` — see `assets/examples/trading_accounts_page_response.json`. |
 | GET | `/v1/trading-accounts/{tradingAccountLogin}` | Get by login. |
 | GET | `/v1/trading-accounts/uuid/{tradingAccountUuid}` | Get by UUID. |
 | GET | `/v1/user-accounts/{userAccountUuid}/trading-accounts` | List a user's accounts (query: `accessRightsFilter`). |

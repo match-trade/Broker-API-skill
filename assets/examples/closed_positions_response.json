@@ -1,22 +1,26 @@
-[
-  {
-    "positionId": "W0222619880145",
-    "uid": "W0222619880145_9f2c1a",
-    "login": "149937",
-    "group": "testUSD",
-    "symbol": "EURUSD",
-    "orderSide": "BUY",
-    "volume": 0.1,
-    "openTime": "2026-05-29T11:00:00.000Z",
-    "openPrice": 1.0854,
-    "closeTime": "2026-05-29T12:00:00.000Z",
-    "closePrice": 1.0871,
-    "stopLoss": null,
-    "takeProfit": null,
-    "swap": 0.0,
-    "commission": -0.7,
-    "profit": 17.0,
-    "netProfit": 16.3,
-    "comment": "closed via broker-api-v2"
-  }
-]
+{
+  "_comment": "POST /v1/trading-accounts/trading-data/closed-positions -- 200 response. Shape from the official broker-api-v2 docs, matching live-verified integrator captures (2026-07). Envelope is {\"closedPositions\": [...]} -- NOT a bare array. Items carry NO `login` and NO `group` field: when querying multiple logins you cannot attribute a row to an account from this response alone -- query per login, or correlate through the CLOSED_POSITION ledger entry (`uid` = `{id}_{ledgerEntryId}`, see trading-data.md 'Position <-> ledger correlation'). The id field is `id` (not `positionId`); the side field is `side` (not `orderSide`).",
+  "closedPositions": [
+    {
+      "id": "W0222619880145",
+      "uid": "W0222619880145_1778495797477737482",
+      "symbol": "BTCUSD",
+      "alias": "BTCUSD",
+      "volume": 1,
+      "side": "BUY",
+      "openTime": "2026-05-29T10:43:07.561Z",
+      "openPrice": 73661.37,
+      "stopLoss": 0,
+      "takeProfit": 0,
+      "closeTime": "2026-05-29T10:43:27.945Z",
+      "closePrice": 72000,
+      "commission": 1.47,
+      "swap": 0,
+      "profit": -1662.84,
+      "netProfit": -1661.37,
+      "closingOrderId": "W0222619880146",
+      "reason": "CLOSE_REASON_USER",
+      "comment": "close correction;"
+    }
+  ]
+}

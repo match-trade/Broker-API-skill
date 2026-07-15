@@ -1,32 +1,33 @@
 [
   {
-    "id": "8a1c3f",
-    "type": "COMMISSIONS",
-    "additionalType": null,
-    "time": "2026-05-29T11:00:00.000Z",
-    "profit": -0.35,
-    "comment": "Open commission EURUSD 0.10 lot",
+    "_comment": "POST /v1/trading-accounts/trading-data/ledgers -- 200 response is a flat array with one element PER ACCOUNT: {login, group, operations:[...]} (docs-confirmed; an earlier version of this file wrongly flattened operations to the top level). For CLOSED_POSITION entries, `id` is the `{ledgerEntryId}` half of the matching closed position's `uid`. `additionalType` is a string enum (NONE when not applicable), see enums.md.",
+    "login": "149937",
     "group": "testUSD",
-    "login": "149937"
-  },
-  {
-    "id": "9f2c1a",
-    "type": "CLOSED_POSITION",
-    "additionalType": null,
-    "time": "2026-05-29T12:00:00.000Z",
-    "profit": 17.0,
-    "comment": "Closed position W0222619880145 EURUSD 0.10 lot",
-    "group": "testUSD",
-    "login": "149937"
-  },
-  {
-    "id": "b7d40e",
-    "type": "COMMISSIONS",
-    "additionalType": null,
-    "time": "2026-05-29T12:00:00.000Z",
-    "profit": -0.35,
-    "comment": "Close commission EURUSD 0.10 lot",
-    "group": "testUSD",
-    "login": "149937"
+    "operations": [
+      {
+        "id": "1778495797466959169",
+        "type": "DEPOSIT",
+        "time": "2026-05-29T10:08:14.669Z",
+        "profit": 100000,
+        "comment": "DEPOSIT AT 1780049294669 comment='test'",
+        "additionalType": "NONE"
+      },
+      {
+        "id": "1778495797477737480",
+        "type": "COMMISSIONS",
+        "time": "2026-05-29T10:43:07.561Z",
+        "profit": -1.47,
+        "comment": "Open commission BTCUSD 1.00 lot",
+        "additionalType": "NONE"
+      },
+      {
+        "id": "1778495797477737482",
+        "type": "CLOSED_POSITION",
+        "time": "2026-05-29T10:43:27.945Z",
+        "profit": -1662.84,
+        "comment": "Closed position W0222619880145 BTCUSD 1.00 lot",
+        "additionalType": "NONE"
+      }
+    ]
   }
 ]

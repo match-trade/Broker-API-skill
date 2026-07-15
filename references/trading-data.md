@@ -39,14 +39,23 @@ Query endpoints for reporting, risk monitoring, and reconciliation. Most are
 
 | Envelope | Applies to | Request pagination | Response shape |
 |---|---|---|---|
-| Standard list | `GET /v1/trading-accounts` | `page`, `size` query params | **No wrapper** — a flat array of objects. There is no `items`/`total`/`content` envelope on this shape. |
+| Spring page | `GET /v1/trading-accounts`, `GET /v1/user-accounts`, `POST /v1/platform-logs` | `page`, `size` query params | **Wrapped**: `{ content: [...], totalPages, totalElements, number, size }` — live-verified + docs-confirmed for trading-accounts (an earlier version of this file wrongly claimed a flat array there; see `assets/examples/trading_accounts_page_response.json`). |
 | `/v1/bets` envelope | `GET /v1/bets` | `page`, `size` query params | **Wrapped**: `{ items: [...], total, page, size }` — see `prediction-market.md`. |
+| Named-key / flat | trading-data POSTs, `GET /v1/symbols` | not paginated | Varies per endpoint: `{closedPositions: [...]}` for closed-positions; a flat per-account array `[{login, group, positions: [...]}]` for open-positions; `{orders: [...]}` for pending-orders; `{snapshots, status}` for balance-snapshots; flat arrays for symbols/ledgers/orders-history. See `scripts/endpoints.json` response schemas. |
 
-Don't assume the two are interchangeable: code written against the bets shape
-(reading `.items`) will silently get `undefined`/`None` against the standard-list
-shape, and vice versa. `GET /v1/user-accounts` uses a third, unrelated shape
-(Spring `{content, totalElements, totalPages, number, size}` — see
-`user-accounts.md`); don't conflate it with either of the two above.
+Don't assume these are interchangeable: code written against the bets shape
+(reading `.items`) will silently get `undefined`/`None` against a Spring page
+(`.content`), and vice versa. Check the response schema in `scripts/endpoints.json`
+(docs-confirmed) before parsing.
+
+## Closed positions carry no `login`
+
+`POST .../closed-positions` responds with `{closedPositions: [...]}` whose items have
+**no `login` and no `group` field** (live-verified + docs-confirmed). When you query
+multiple logins in one call you cannot attribute a row to an account from the response
+alone — query per login, or correlate through the `CLOSED_POSITION` ledger entry via
+`uid` (below). Open-positions does NOT have this problem (its response is grouped
+per account: `[{login, group, positions: [...]}]`).
 
 ## Position ↔ ledger correlation (closed positions & commissions)
 

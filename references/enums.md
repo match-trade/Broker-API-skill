@@ -11,8 +11,8 @@ truth is `assets/broker_api_v2.proto`.
 |---|---|---|
 | `accountType` | create trading account | `DEMO`, `REAL` |
 | `accessRight` / `accessRightsFilter` | create / list filters | `FULL`, `CLOSE_ONLY`, `TRADING_DISABLED`, `TRADING_AND_LOGIN_DISABLED`, `LOCKED_CLOSE_ONLY` |
-| `orderSide` | open position / pending order | `BUY`, `SELL` |
-| `side` | correction order | `BUY`, `SELL` (combined forms like `SELL LIMIT` appear in examples) |
+| `orderSide` | open position / pending order **requests** | `BUY`, `SELL` |
+| `side` | correction order request; **all position objects in responses** (open/closed positions use `side`, never `orderSide` — live-verified + docs) | `BUY`, `SELL` (combined forms like `SELL LIMIT` appear in examples) |
 | pending `type` | create pending order | `LIMIT`, `STOP` |
 | candle `interval` | `/v1/candles` | `M1`, `M5`, `M15`, `M30`, `H1`, `H4`, `D1` |
 | order `statuses` | orders-history filter | `ADDED`, `CANCELLED`, `PARTIALLY_FILLED`, `FILLED`, `REJECTED`, `ACTIVATED`, `PROCESSED`, `ACTIVE_ORDER_PRICE_EDITED` |
