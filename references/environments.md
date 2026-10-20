@@ -29,8 +29,8 @@ All REST paths are prefixed with `/v1` (e.g. `POST https://broker-api-v2-demo.ma
 
 - **Time**: server time is **GMT (UTC+0)**. All date-time fields are **RFC 3339**,
   e.g. `2024-01-13T09:20:04.651Z`. Send UTC; don't send local offsets and assume
-  conversion.
-- **Rate limit**: default **500 requests/minute**. Above that expect throttling —
+  conversion.w
+- **Rate limit**: default **120 requests/minute**. Above that expect throttling —
   batch with the `*-by-ids` / bulk endpoints and the gRPC streams instead of
   polling tight loops.
   - Treat this number as a **ceiling to stay under**, not a budget to plan up

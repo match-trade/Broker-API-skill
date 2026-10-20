@@ -38,7 +38,7 @@ unique `brokerID` encoded in the token — you never pass it in requests.
 | gRPC host (demo) | `grpc-broker-api-v2-demo.match-trader.com` (TLS on public hosts; default port 8083) |
 | REST prefix | `/v1/...` |
 | Time | Server time is **GMT (UTC+0)**; datetimes are **RFC 3339** (e.g. `2024-01-13T09:20:04.651Z`) |
-| Rate limit | **500 requests/minute** (default) |
+| Rate limit | **120 requests/minute** (default) |
 | Content-Type | `application/json` |
 
 ## The gotchas that bite (read before coding)

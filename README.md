@@ -80,7 +80,7 @@ assets/
 ## Conventions
 
 - Server time is **GMT (UTC+0)**; timestamps are **RFC 3339**.
-- Default rate limit is **500 requests/minute**.
+- Default rate limit is **120 requests/minute**.
 - All traffic must use **TLS/HTTPS**.
 
 ## Support & documentation
