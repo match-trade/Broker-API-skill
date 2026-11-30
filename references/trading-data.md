@@ -14,7 +14,7 @@ Query endpoints for reporting, risk monitoring, and reconciliation. Most are
 | POST | `/v1/trading-accounts/trading-data/pending-orders` | `login`. |
 | POST | `/v1/trading-accounts/trading-data/ledgers` | `types[]` — financial history (deposits, swaps, commissions…). |
 | POST | `/v1/trading-accounts/trading-data/balance-snapshots` | `logins[]`, `from`, `to`. |
-| GET | `/v1/candles` | `symbol`, `interval`, `from`, `to`, **`size`** (0–1000). |
+| GET | `/v1/candles` | `symbol`, `interval`, `from`, `to` (+ `size` 0–1000 per release notes). Candles include `tickCount`. |
 | GET | `/v1/group-names` | Group names only. |
 | POST | `/v1/groups` | Full group configs by `names[]`. |
 | GET | `/v1/symbols` | Instrument config (`group`, `symbols`). |
@@ -30,8 +30,9 @@ Query endpoints for reporting, risk monitoring, and reconciliation. Most are
   primary types + `PBAdditionalTypeExternal` sub-types).
 - **`accessRightsFilter`** is the access-rights filter name here too (not
   `accessRights` / `accessTypeFilter`).
-- **Candles**: the count parameter is **`size`** (max **1000**) — *not* `amount`
-  (renamed for parity with Trading API). `interval` ∈ `M1, M5, M15, M30, H1, H4, D1`.
+- **Candles**: per release notes the count parameter is **`size`** (max **1000**) —
+  *not* `amount` (renamed for parity with Trading API). The current docs list only
+  `symbol`, `interval`, `from`, `to`, so bound the range with `from`/`to` too. `interval` ∈ `M1, M5, M15, M30, H1, H4, D1`.
 - **Pagination**: two different envelopes are in use — see the table below. Page
   through rather than requesting huge sizes.
 
@@ -90,5 +91,5 @@ correlation.
 
 For continuously-updating data (open positions, equity, orders, quotations) the
 gRPC streams are cheaper and lower-latency than polling these endpoints in a loop —
-and they don't burn your 500 req/min budget. Use these REST queries for
+and they don't burn your 120 req/min per-endpoint budget. Use these REST queries for
 point-in-time snapshots, history, and reconciliation. See `grpc-streaming.md`.

@@ -38,7 +38,7 @@ import grpc
 
 # Secure channel (public hostnames — recommended)
 channel = grpc.secure_channel(
-    "grpc-broker-api-v2-demo.match-trader.com:8083",
+    "grpc-broker-api-v2-mtruat.match-trade.com:8083",
     grpc.ssl_channel_credentials(),
 )
 metadata = [("authorization", "Bearer <YOUR_TOKEN>")]

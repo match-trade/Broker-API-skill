@@ -6,8 +6,8 @@ the stream open and pushes messages as events occur.
 
 - **Protocol**: gRPC over HTTP/2. **Auth**: `authorization: Bearer <token>` in
   **metadata** (see `authentication.md`).
-- **Host**: `grpc-broker-api-v2-<env>.match-trader.com`, default **port 8083**,
-  TLS on public hosts.
+- **Host**: sandbox `grpc-broker-api-v2-mtruat.match-trade.com`; production is
+  per-broker (ask IT-Support). Default **port 8083**, TLS on public hosts.
 - **Proto**: `assets/broker_api_v2.proto` (package
   `com.matchtrade.mtr.broker_api.grpc`; `java_multiple_files = true`).
 - **Heartbeat**: each stream emits `bool heartbeat = true` roughly every **30s**

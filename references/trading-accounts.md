@@ -30,13 +30,15 @@ Optional top-level: `login` (custom; auto-assigned if omitted), `accessRight`,
 
 The `200` response echoes the full account incl. `login`, `uuid`, `version`,
 `accessRight`, `accountType`, and a `financeInfo` block (`balance`, `equity`,
-`margin`, `currency`, `currencyPrecision`, …).
+`margin`, `currency`, `currencyPrecision`, `netBalance`, …).
 
 - `group` **must already exist** for your broker — an unknown group → `400`/`404`.
   Validate against `GET /v1/group-names` first.
 - `country` must be ISO 3166-1 alpha-2 (`PL`, `GB`, `US`).
 - Creating under an unknown / not-your `userAccountUuid` → **`404`** (an admin that
   lacks access to that user is the common cause).
+- A custom `login` that already exists → **`409`**
+  (`error://broker-api/trading-account/already-exists`).
 
 ## Optimistic locking (the #1 trading-account gotcha)
 

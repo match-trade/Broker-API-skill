@@ -64,7 +64,7 @@ message PBGroupUpdatedExternal {
   string currency = 2;
   int32 currencyPrecision = 3;
   string groupOwner = 4;
-  map&lt;string, PBGroupSymbolExternal&gt; symbols = 5;
+  map<string, PBGroupSymbolExternal> symbols = 5;
   PBMarginCalculationTypeExternal marginCalculationType = 6;
   bool isManager = 7;
   bool isAdmin = 8;

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Broker API v2 — cURL quick reference.
 # Token + base URL are read from the environment; never hard-code real creds.
-#   export MTR_BASE="https://broker-api-v2-demo.match-trader.com"
+#   export MTR_BASE="https://broker-api-v2-mtruat.match-trade.com"
 #   export MTR_TOKEN="<your-token>"
 set -euo pipefail
 : "${MTR_BASE:?set MTR_BASE}"; : "${MTR_TOKEN:?set MTR_TOKEN}"
@@ -9,9 +9,9 @@ AUTH=(-H "Authorization: Bearer ${MTR_TOKEN}" -H "Content-Type: application/json
 
 # --- Read: list groups (safe smoke test) ---
 curl -sS "${AUTH[@]}" "$MTR_BASE/v1/group-names"
-e
+
 # --- Create a user account (201/200 -> uuid; 409 if it already exists on newer builds) ---
-curl -sS -X POST "${AUTH[@]}" "$MTR_BASE/v1/usr-accounts" \
+curl -sS -X POST "${AUTH[@]}" "$MTR_BASE/v1/user-accounts" \
   -d '{"email":"test@match-trade.com","password":"Abcd123$xyz"}'
 
 # --- Create a trading account under a user ---
@@ -24,7 +24,7 @@ curl -sS -X POST "${AUTH[@]}" "$MTR_BASE/v1/user-accounts/${USER_UUID}/trading-a
 # --- Balance: deposit (NON-idempotent -> call once, reconcile via ledgers) ---
 LOGIN="149937"
 curl -sS -X POST "${AUTH[@]}" "$MTR_BASE/v1/trading-accounts/${LOGIN}/deposit" \
-  -d '{"amount":500}'   # returns 204 No Content on success
+  -d '{"amount":500}'   # returns 200 {"ledgerUid": "..."}; store it for reconciliation
 
 # --- Update trading account with optimistic locking ---
 VER=$(curl -sS "${AUTH[@]}" "$MTR_BASE/v1/trading-accounts/${LOGIN}" | python3 -c 'import sys,json;print(json.load(sys.stdin)["version"])')

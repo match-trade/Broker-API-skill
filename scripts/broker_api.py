@@ -10,7 +10,7 @@ Credentials are resolved in this order:
   1. env vars  MTR_BASE / MTR_TOKEN
   2. a `.local.md` file (next to this script, or in the skill root, or CWD)
      containing simple `key: value` lines:
-         base_url: https://broker-api-v2-demo.match-trader.com
+         base_url: https://broker-api-v2-mtruat.match-trade.com
          token: <your-token>
   (copy `.local.md.example` to `.local.md` — it is git-ignored)
 
@@ -25,8 +25,9 @@ CLI examples:
 from __future__ import annotations
 import json, os, re, sys, time, urllib.request, urllib.error, urllib.parse
 
-DEMO_BASE = "https://broker-api-v2-demo.match-trader.com"
-RATE_LIMIT_PER_MIN = 500
+DEMO_BASE = "https://broker-api-v2-mtruat.match-trade.com"
+SANDBOX_HOST_MARKERS = ("mtruat", "demo")
+RATE_LIMIT_PER_MIN = 120          # per endpoint; bulk endpoints: 60/min
 
 
 class BrokerApiError(Exception):
@@ -89,10 +90,11 @@ class BrokerApi:
         self.timeout = timeout
         if not self.token:
             raise SystemExit("No token. Set MTR_TOKEN or create .local.md (see .local.md.example).")
-        if "demo" not in self.base and not allow_prod:
+        host_labels = re.split(r"[-.]", urllib.parse.urlparse(self.base).hostname or "")
+        if not any(m in host_labels for m in SANDBOX_HOST_MARKERS) and not allow_prod:
             raise SystemExit(
-                f"Refusing to call non-demo host {self.base!r} without --prod / allow_prod=True.\n"
-                f"Use the demo env ({DEMO_BASE}) for testing.")
+                f"Refusing to call non-sandbox host {self.base!r} without --prod / allow_prod=True.\n"
+                f"Use the sandbox env ({DEMO_BASE}) for testing.")
 
     # ---- core ----
     def request(self, method, path, body=None, query=None):

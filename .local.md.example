@@ -3,9 +3,9 @@
 # Ask Match-Trade IT-Support (itsupport@match-trade.com) for a token.
 # Use the DEMO/UAT host for testing; the scripts refuse production unless --prod.
 
-base_url: https://broker-api-v2-demo.match-trader.com
+base_url: https://broker-api-v2-mtruat.match-trade.com
 token: <YOUR_BEARER_TOKEN_HERE>
 
 # For gRPC (optional), the scripts also read these from the environment:
-#   MTR_GRPC_HOST: grpc-broker-api-v2-demo.match-trader.com
+#   MTR_GRPC_HOST: grpc-broker-api-v2-mtruat.match-trade.com
 #   MTR_GRPC_PORT: 8083
