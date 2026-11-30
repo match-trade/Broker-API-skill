@@ -3,7 +3,7 @@
     "section": "balance-operations",
     "operationId": "credit-in",
     "method": "POST",
-    "path": "/v1/trading-accounts/{tradingAccountLogin}/credit-in",
+    "path": "/v2/trading-accounts/{tradingAccountLogin}/credit-in",
     "summary": "Increases the trading account credit by the specified amount.",
     "query": [],
     "body": [
@@ -21,21 +21,30 @@
       }
     ],
     "successCodes": [
-      204
+      200
     ],
     "errorCodes": [
       400,
       401,
       403,
+      429,
       500
+    ],
+    "response": [
+      {
+        "name": "ledgerUid",
+        "type": "string",
+        "example": "1794835830595650956",
+        "desc": "Docs-confirmed (official API docs response schema)."
+      }
     ]
   },
   {
     "section": "balance-operations",
     "operationId": "credit-out",
     "method": "POST",
-    "path": "/v1/trading-accounts/{tradingAccountLogin}/credit-out",
-    "summary": "Decreases the trading account credit by the specified amount.",
+    "path": "/v2/trading-accounts/{tradingAccountLogin}/credit-out",
+    "summary": "Decreases the trading account credit by the specified amount. Docs inconsistency: the status is listed as 204 while a `ledgerUid` body is documented (as for the other balance operations, which return 200) — accept both 200-with-body and 204-empty.",
     "query": [],
     "body": [
       {
@@ -52,13 +61,23 @@
       }
     ],
     "successCodes": [
+      200,
       204
     ],
     "errorCodes": [
       400,
       401,
       403,
+      429,
       500
+    ],
+    "response": [
+      {
+        "name": "ledgerUid",
+        "type": "string",
+        "example": "1794835830595650984",
+        "desc": "Docs-confirmed (official API docs response schema)."
+      }
     ]
   },
   {
@@ -90,20 +109,29 @@
       }
     ],
     "successCodes": [
-      204
+      200
     ],
     "errorCodes": [
       400,
       401,
       403,
+      429,
       500
+    ],
+    "response": [
+      {
+        "name": "ledgerUid",
+        "type": "string",
+        "example": "1794835830595650999",
+        "desc": "Docs-confirmed (official API docs response schema)."
+      }
     ]
   },
   {
     "section": "balance-operations",
     "operationId": "withdraw",
     "method": "POST",
-    "path": "/v1/trading-accounts/{tradingAccountLogin}/withdraw",
+    "path": "/v2/trading-accounts/{tradingAccountLogin}/withdraw",
     "summary": "Debits the trading account balance by the specified amount.",
     "query": [],
     "body": [
@@ -128,13 +156,22 @@
       }
     ],
     "successCodes": [
-      204
+      200
     ],
     "errorCodes": [
       400,
       401,
       403,
+      429,
       500
+    ],
+    "response": [
+      {
+        "name": "ledgerUid",
+        "type": "string",
+        "example": "1794835830595650934",
+        "desc": "Docs-confirmed (official API docs response schema)."
+      }
     ]
   },
   {
@@ -213,6 +250,8 @@
       400,
       401,
       403,
+      404,
+      429,
       500
     ],
     "responseSource": "Official broker-api-v2 docs (Theneo) response schema; cross-checked against live-verified integrator findings 2026-07."
@@ -287,6 +326,8 @@
       400,
       401,
       403,
+      404,
+      429,
       500
     ],
     "responseSource": "Official broker-api-v2 docs (Theneo) response schema; cross-checked against live-verified integrator findings 2026-07."
@@ -398,6 +439,7 @@
       400,
       401,
       403,
+      429,
       500
     ],
     "responseSource": "Official broker-api-v2 docs (Theneo) response schema; cross-checked against live-verified integrator findings 2026-07."
@@ -439,7 +481,47 @@
       400,
       401,
       403,
+      429,
       500
+    ],
+    "response": [
+      {
+        "name": "status",
+        "type": "string",
+        "example": "SUCCESS",
+        "desc": "Docs-confirmed (official API docs response schema)."
+      },
+      {
+        "name": "responses",
+        "type": "array",
+        "desc": "Docs-confirmed (official API docs response schema).",
+        "arrayItems": [
+          {
+            "name": "0",
+            "type": "object",
+            "desc": "Docs-confirmed (official API docs response schema).",
+            "arrayItems": [
+              {
+                "name": "login",
+                "type": "string",
+                "example": "321",
+                "desc": "Docs-confirmed (official API docs response schema)."
+              },
+              {
+                "name": "deleted",
+                "type": "boolean",
+                "example": true,
+                "desc": "Docs-confirmed (official API docs response schema)."
+              },
+              {
+                "name": "errorMessage",
+                "type": "string",
+                "desc": "Docs-confirmed (official API docs response schema)."
+              }
+            ]
+          }
+        ]
+      }
     ]
   },
   {
@@ -628,7 +710,221 @@
       401,
       403,
       404,
+      409,
+      429,
       500
+    ],
+    "response": [
+      {
+        "name": "uuid",
+        "type": "string",
+        "example": "1511e388-8df8-43d1-a593-61fc8547c178",
+        "desc": "Docs-confirmed (official API docs response schema)."
+      },
+      {
+        "name": "created",
+        "type": "string",
+        "example": "2026-05-28T08:49:44.008429926Z",
+        "desc": "Docs-confirmed (official API docs response schema)."
+      },
+      {
+        "name": "brokerId",
+        "type": "number",
+        "example": 1,
+        "desc": "Docs-confirmed (official API docs response schema)."
+      },
+      {
+        "name": "login",
+        "type": "string",
+        "example": "229",
+        "desc": "Docs-confirmed (official API docs response schema)."
+      },
+      {
+        "name": "group",
+        "type": "string",
+        "example": "testUSD",
+        "desc": "Docs-confirmed (official API docs response schema)."
+      },
+      {
+        "name": "leverageRatioPercent",
+        "type": "number",
+        "example": 100,
+        "desc": "Docs-confirmed (official API docs response schema)."
+      },
+      {
+        "name": "accessRight",
+        "type": "string",
+        "example": "FULL",
+        "desc": "Docs-confirmed (official API docs response schema)."
+      },
+      {
+        "name": "isProView",
+        "type": "boolean",
+        "example": false,
+        "desc": "Docs-confirmed (official API docs response schema)."
+      },
+      {
+        "name": "accountType",
+        "type": "string",
+        "example": "DEMO",
+        "desc": "Docs-confirmed (official API docs response schema)."
+      },
+      {
+        "name": "accountDetails",
+        "type": "object",
+        "desc": "Docs-confirmed (official API docs response schema).",
+        "arrayItems": [
+          {
+            "name": "firstName",
+            "type": "string",
+            "example": "Name",
+            "desc": "Docs-confirmed (official API docs response schema)."
+          },
+          {
+            "name": "lastName",
+            "type": "string",
+            "example": "Surname",
+            "desc": "Docs-confirmed (official API docs response schema)."
+          },
+          {
+            "name": "phoneNumber",
+            "type": "string",
+            "desc": "Docs-confirmed (official API docs response schema)."
+          },
+          {
+            "name": "dateOfBirth",
+            "type": "string",
+            "desc": "Docs-confirmed (official API docs response schema)."
+          },
+          {
+            "name": "bankAccount",
+            "type": "string",
+            "desc": "Docs-confirmed (official API docs response schema)."
+          },
+          {
+            "name": "addressDetails",
+            "type": "object",
+            "desc": "Docs-confirmed (official API docs response schema).",
+            "arrayItems": [
+              {
+                "name": "address",
+                "type": "string",
+                "desc": "Docs-confirmed (official API docs response schema)."
+              },
+              {
+                "name": "country",
+                "type": "string",
+                "desc": "Docs-confirmed (official API docs response schema)."
+              },
+              {
+                "name": "state",
+                "type": "string",
+                "desc": "Docs-confirmed (official API docs response schema)."
+              },
+              {
+                "name": "city",
+                "type": "string",
+                "desc": "Docs-confirmed (official API docs response schema)."
+              },
+              {
+                "name": "zipCode",
+                "type": "string",
+                "desc": "Docs-confirmed (official API docs response schema)."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "remarks",
+        "type": "string",
+        "desc": "Docs-confirmed (official API docs response schema)."
+      },
+      {
+        "name": "financeInfo",
+        "type": "object",
+        "desc": "Docs-confirmed (official API docs response schema).",
+        "arrayItems": [
+          {
+            "name": "balance",
+            "type": "number",
+            "example": 0,
+            "desc": "Docs-confirmed (official API docs response schema)."
+          },
+          {
+            "name": "equity",
+            "type": "number",
+            "example": 0,
+            "desc": "Docs-confirmed (official API docs response schema)."
+          },
+          {
+            "name": "profit",
+            "type": "number",
+            "example": 0,
+            "desc": "Docs-confirmed (official API docs response schema)."
+          },
+          {
+            "name": "netProfit",
+            "type": "number",
+            "example": 0,
+            "desc": "Docs-confirmed (official API docs response schema)."
+          },
+          {
+            "name": "margin",
+            "type": "number",
+            "example": 0,
+            "desc": "Docs-confirmed (official API docs response schema)."
+          },
+          {
+            "name": "freeMargin",
+            "type": "number",
+            "example": 0,
+            "desc": "Docs-confirmed (official API docs response schema)."
+          },
+          {
+            "name": "marginLevel",
+            "type": "number",
+            "example": 0,
+            "desc": "Docs-confirmed (official API docs response schema)."
+          },
+          {
+            "name": "credit",
+            "type": "number",
+            "example": 0,
+            "desc": "Docs-confirmed (official API docs response schema)."
+          },
+          {
+            "name": "currency",
+            "type": "string",
+            "example": "USD",
+            "desc": "Docs-confirmed (official API docs response schema)."
+          },
+          {
+            "name": "currencyPrecision",
+            "type": "number",
+            "example": 2,
+            "desc": "Docs-confirmed (official API docs response schema)."
+          },
+          {
+            "name": "netBalance",
+            "type": "number",
+            "example": 0,
+            "desc": "Docs-confirmed (official API docs response schema)."
+          }
+        ]
+      },
+      {
+        "name": "missingInTradingSystem",
+        "type": "boolean",
+        "example": false,
+        "desc": "Docs-confirmed (official API docs response schema)."
+      },
+      {
+        "name": "version",
+        "type": "number",
+        "example": 1409242137,
+        "desc": "Docs-confirmed (official API docs response schema)."
+      }
     ]
   },
   {
@@ -646,7 +942,22 @@
       400,
       401,
       403,
+      404,
+      429,
       500
+    ],
+    "response": [
+      {
+        "name": "deleted",
+        "type": "boolean",
+        "example": true,
+        "desc": "Docs-confirmed (official API docs response schema)."
+      },
+      {
+        "name": "errorMessage",
+        "type": "string",
+        "desc": "Docs-confirmed (official API docs response schema)."
+      }
     ]
   },
   {
@@ -855,6 +1166,12 @@
             "type": "integer",
             "example": 2,
             "desc": "Docs-confirmed (official API docs response schema)."
+          },
+          {
+            "name": "netBalance",
+            "type": "number",
+            "example": 0,
+            "desc": "Docs-confirmed (official API docs response schema)."
           }
         ]
       },
@@ -878,6 +1195,8 @@
       400,
       401,
       403,
+      404,
+      429,
       500
     ],
     "responseSource": "Official broker-api-v2 docs (Theneo) response schema; cross-checked against live-verified integrator findings 2026-07."
@@ -1088,6 +1407,12 @@
             "type": "integer",
             "example": 2,
             "desc": "Docs-confirmed (official API docs response schema)."
+          },
+          {
+            "name": "netBalance",
+            "type": "number",
+            "example": 0,
+            "desc": "Docs-confirmed (official API docs response schema)."
           }
         ]
       },
@@ -1111,6 +1436,8 @@
       400,
       401,
       403,
+      404,
+      429,
       500
     ],
     "responseSource": "Official broker-api-v2 docs (Theneo) response schema; cross-checked against live-verified integrator findings 2026-07."
@@ -1130,13 +1457,6 @@
         "desc": "Filter by exact group name"
       },
       {
-        "name": "accessRights",
-        "type": "array",
-        "required": false,
-        "example": null,
-        "desc": "Filter by one or more access right values"
-      },
-      {
         "name": "page",
         "type": "string",
         "required": false,
@@ -1149,6 +1469,21 @@
         "required": false,
         "example": "5",
         "desc": "Get the number of elements "
+      },
+      {
+        "name": "accessRightsFilter",
+        "type": "array",
+        "required": false,
+        "example": null,
+        "desc": "Filter by account access rights type",
+        "arrayItems": [
+          {
+            "name": "0",
+            "type": "string",
+            "required": false,
+            "example": null
+          }
+        ]
       }
     ],
     "body": [],
@@ -1347,6 +1682,12 @@
                 "type": "integer",
                 "example": 2,
                 "desc": "Docs-confirmed (official API docs response schema)."
+              },
+              {
+                "name": "netBalance",
+                "type": "number",
+                "example": 0,
+                "desc": "Docs-confirmed (official API docs response schema)."
               }
             ]
           },
@@ -1396,6 +1737,7 @@
       400,
       401,
       403,
+      429,
       500
     ],
     "responseSource": "Official broker-api-v2 docs (Theneo) response schema; cross-checked against live-verified integrator findings 2026-07."
@@ -1610,6 +1952,12 @@
                 "type": "integer",
                 "example": 2,
                 "desc": "Docs-confirmed (official API docs response schema)."
+              },
+              {
+                "name": "netBalance",
+                "type": "number",
+                "example": 0,
+                "desc": "Docs-confirmed (official API docs response schema)."
               }
             ]
           },
@@ -1635,6 +1983,8 @@
       400,
       401,
       403,
+      404,
+      429,
       500
     ],
     "responseSource": "Official broker-api-v2 docs (Theneo) response schema; cross-checked against live-verified integrator findings 2026-07."
@@ -1768,6 +2118,8 @@
       400,
       401,
       403,
+      404,
+      429,
       500
     ]
   },
@@ -1905,6 +2257,7 @@
       400,
       401,
       403,
+      429,
       500
     ],
     "responseSource": "Official broker-api-v2 docs (Theneo) response schema; cross-checked against live-verified integrator findings 2026-07."
@@ -1995,6 +2348,12 @@
             "type": "number",
             "example": 1.16437,
             "desc": "Docs-confirmed (official API docs response schema)."
+          },
+          {
+            "name": "tickCount",
+            "type": "number",
+            "example": 251,
+            "desc": "Docs-confirmed (official API docs response schema)."
           }
         ]
       }
@@ -2006,6 +2365,7 @@
       400,
       401,
       403,
+      429,
       500
     ],
     "responseSource": "Official broker-api-v2 docs (Theneo) response schema; cross-checked against live-verified integrator findings 2026-07."
@@ -2187,6 +2547,7 @@
       400,
       401,
       403,
+      429,
       500
     ],
     "responseSource": "Official broker-api-v2 docs (Theneo) response schema; cross-checked against live-verified integrator findings 2026-07."
@@ -2246,7 +2607,15 @@
         "format": "date-time"
       },
       {
-        "name": "accessTypeFilter",
+        "name": "limit",
+        "type": "integer",
+        "required": false,
+        "example": 1,
+        "desc": "Maximum number of records per account",
+        "format": "int32"
+      },
+      {
+        "name": "accessRightsFilter",
         "type": "array",
         "required": false,
         "example": "",
@@ -2254,19 +2623,11 @@
         "arrayItems": [
           {
             "name": "0",
-            "type": "String",
+            "type": "string",
             "required": false,
-            "example": ""
+            "example": "FULL"
           }
         ]
-      },
-      {
-        "name": "limit",
-        "type": "integer",
-        "required": false,
-        "example": 1,
-        "desc": "Maximum number of records per account",
-        "format": "int32"
       }
     ],
     "response": [
@@ -2399,6 +2760,7 @@
       400,
       401,
       403,
+      429,
       500
     ],
     "responseSource": "Official broker-api-v2 docs (Theneo) response schema; cross-checked against live-verified integrator findings 2026-07."
@@ -2426,6 +2788,7 @@
       400,
       401,
       403,
+      429,
       500
     ],
     "responseSource": "Official broker-api-v2 docs (Theneo) response schema; cross-checked against live-verified integrator findings 2026-07."
@@ -2594,6 +2957,8 @@
       400,
       401,
       403,
+      404,
+      429,
       500
     ],
     "responseSource": "Official broker-api-v2 docs (Theneo) response schema; cross-checked against live-verified integrator findings 2026-07."
@@ -2675,11 +3040,19 @@
         "desc": "Filter by account access rights type"
       },
       {
-        "name": "accessTypeFilter",
+        "name": "accessRightsFilter",
         "type": "array",
         "required": false,
         "example": "",
-        "desc": "Extended classification filter (e.g. CORRECTION, CPA, INTERNAL_TRANSFER)"
+        "desc": "Filter by account access rights type",
+        "arrayItems": [
+          {
+            "name": "0",
+            "type": "string",
+            "required": false,
+            "example": ""
+          }
+        ]
       }
     ],
     "response": [
@@ -2753,6 +3126,7 @@
       400,
       401,
       403,
+      429,
       500
     ],
     "responseSource": "Official broker-api-v2 docs (Theneo) response schema; cross-checked against live-verified integrator findings 2026-07."
@@ -2960,8 +3334,20 @@
                 "type": "number",
                 "example": 0,
                 "desc": "Docs-confirmed (official API docs response schema)."
+              },
+              {
+                "name": "oldPartialVolume",
+                "type": "number",
+                "example": 1,
+                "desc": "Docs-confirmed (official API docs response schema)."
               }
             ]
+          },
+          {
+            "name": "trailingDistance",
+            "type": "number",
+            "example": 0,
+            "desc": "Docs-confirmed (official API docs response schema)."
           }
         ]
       }
@@ -2973,6 +3359,7 @@
       400,
       401,
       403,
+      429,
       500
     ],
     "responseSource": "Official broker-api-v2 docs (Theneo) response schema; cross-checked against live-verified integrator findings 2026-07."
@@ -3016,27 +3403,19 @@
         ]
       },
       {
-        "name": "accessRights",
-        "type": "array",
-        "required": false,
-        "example": "",
-        "desc": "Filter by account access rights type",
-        "arrayItems": [
-          {
-            "name": "0",
-            "type": "string",
-            "required": false,
-            "example": "FULL"
-          }
-        ]
-      },
-      {
         "name": "limit",
         "type": "integer",
         "required": false,
         "example": null,
         "desc": "Maximum number of positions returned per account",
         "format": "int32"
+      },
+      {
+        "name": "accessRightsFilter",
+        "type": "array",
+        "required": false,
+        "example": "",
+        "desc": "Filter by account access rights type"
       }
     ],
     "response": [
@@ -3228,8 +3607,20 @@
                     "type": "number",
                     "example": 0,
                     "desc": "Docs-confirmed (official API docs response schema)."
+                  },
+                  {
+                    "name": "oldPartialVolume",
+                    "type": "number",
+                    "example": 1,
+                    "desc": "Docs-confirmed (official API docs response schema)."
                   }
                 ]
+              },
+              {
+                "name": "trailingDistance",
+                "type": "number",
+                "example": 0,
+                "desc": "Docs-confirmed (official API docs response schema)."
               }
             ]
           }
@@ -3243,6 +3634,7 @@
       400,
       401,
       403,
+      429,
       500
     ],
     "responseSource": "Official broker-api-v2 docs (Theneo) response schema; cross-checked against live-verified integrator findings 2026-07."
@@ -3377,6 +3769,12 @@
             "type": "string",
             "example": "2026-05-29T10:43:27.935Z",
             "desc": "Docs-confirmed (official API docs response schema)."
+          },
+          {
+            "name": "trailingDistance",
+            "type": "number",
+            "example": 0,
+            "desc": "Docs-confirmed (official API docs response schema)."
           }
         ]
       }
@@ -3388,6 +3786,7 @@
       400,
       401,
       403,
+      429,
       500
     ],
     "responseSource": "Official broker-api-v2 docs (Theneo) response schema; cross-checked against live-verified integrator findings 2026-07."
@@ -3576,6 +3975,12 @@
                 "type": "string",
                 "example": "2026-05-29T10:43:27.935Z",
                 "desc": "Docs-confirmed (official API docs response schema)."
+              },
+              {
+                "name": "trailingDistance",
+                "type": "number",
+                "example": 0,
+                "desc": "Docs-confirmed (official API docs response schema)."
               }
             ]
           }
@@ -3589,6 +3994,7 @@
       400,
       401,
       403,
+      429,
       500
     ],
     "responseSource": "Official broker-api-v2 docs (Theneo) response schema; cross-checked against live-verified integrator findings 2026-07."
@@ -3697,6 +4103,7 @@
       400,
       401,
       403,
+      429,
       500
     ],
     "responseSource": "Official broker-api-v2 docs (Theneo) response schema; cross-checked against live-verified integrator findings 2026-07."
@@ -4078,6 +4485,7 @@
       400,
       401,
       403,
+      429,
       500
     ],
     "responseSource": "Official broker-api-v2 docs (Theneo) response schema; cross-checked against live-verified integrator findings 2026-07."
@@ -4112,7 +4520,22 @@
       400,
       401,
       403,
+      429,
       500
+    ],
+    "response": [
+      {
+        "name": "status",
+        "type": "string",
+        "example": "OK",
+        "desc": "Docs-confirmed (official API docs response schema)."
+      },
+      {
+        "name": "orderId",
+        "type": "string",
+        "example": "W0222619880136",
+        "desc": "Docs-confirmed (official API docs response schema)."
+      }
     ]
   },
   {
@@ -4159,7 +4582,41 @@
       400,
       401,
       403,
+      429,
       500
+    ],
+    "response": [
+      {
+        "name": "responses",
+        "type": "array",
+        "desc": "Docs-confirmed (official API docs response schema).",
+        "arrayItems": [
+          {
+            "name": "0",
+            "type": "object",
+            "desc": "Docs-confirmed (official API docs response schema).",
+            "arrayItems": [
+              {
+                "name": "status",
+                "type": "string",
+                "example": "OK",
+                "desc": "Docs-confirmed (official API docs response schema)."
+              },
+              {
+                "name": "orderId",
+                "type": "string",
+                "example": "W0222619880132",
+                "desc": "Docs-confirmed (official API docs response schema)."
+              },
+              {
+                "name": "errorMessage",
+                "type": "string",
+                "desc": "Docs-confirmed (official API docs response schema)."
+              }
+            ]
+          }
+        ]
+      }
     ]
   },
   {
@@ -4206,7 +4663,22 @@
       400,
       401,
       403,
+      429,
       500
+    ],
+    "response": [
+      {
+        "name": "status",
+        "type": "string",
+        "example": "OK",
+        "desc": "Docs-confirmed (official API docs response schema)."
+      },
+      {
+        "name": "orderId",
+        "type": "string",
+        "example": "W0222619880133",
+        "desc": "Docs-confirmed (official API docs response schema)."
+      }
     ]
   },
   {
@@ -4264,7 +4736,21 @@
       400,
       401,
       403,
+      429,
       500
+    ],
+    "response": [
+      {
+        "name": "status",
+        "type": "string",
+        "example": "OK",
+        "desc": "Docs-confirmed (official API docs response schema)."
+      },
+      {
+        "name": "orderId",
+        "type": "string",
+        "desc": "Docs-confirmed (official API docs response schema)."
+      }
     ]
   },
   {
@@ -4332,7 +4818,22 @@
       400,
       401,
       403,
+      429,
       500
+    ],
+    "response": [
+      {
+        "name": "status",
+        "type": "string",
+        "example": "OK",
+        "desc": "Docs-confirmed (official API docs response schema)."
+      },
+      {
+        "name": "orderId",
+        "type": "string",
+        "example": "W0222619880146",
+        "desc": "Docs-confirmed (official API docs response schema)."
+      }
     ]
   },
   {
@@ -4416,7 +4917,22 @@
       400,
       401,
       403,
+      429,
       500
+    ],
+    "response": [
+      {
+        "name": "status",
+        "type": "string",
+        "example": "OK",
+        "desc": "Docs-confirmed (official API docs response schema)."
+      },
+      {
+        "name": "orderId",
+        "type": "string",
+        "example": "W0222619880136",
+        "desc": "Docs-confirmed (official API docs response schema)."
+      }
     ]
   },
   {
@@ -4465,7 +4981,22 @@
       400,
       401,
       403,
+      429,
       500
+    ],
+    "response": [
+      {
+        "name": "status",
+        "type": "string",
+        "example": "OK",
+        "desc": "Docs-confirmed (official API docs response schema)."
+      },
+      {
+        "name": "orderId",
+        "type": "string",
+        "example": "W0222619880127",
+        "desc": "Docs-confirmed (official API docs response schema)."
+      }
     ]
   },
   {
@@ -4727,6 +5258,7 @@
       400,
       401,
       403,
+      429,
       500
     ],
     "responseSource": "Official broker-api-v2 docs (Theneo) response schema; cross-checked against live-verified integrator findings 2026-07."
@@ -4790,7 +5322,22 @@
       400,
       401,
       403,
+      429,
       500
+    ],
+    "response": [
+      {
+        "name": "status",
+        "type": "string",
+        "example": "OK",
+        "desc": "Docs-confirmed (official API docs response schema)."
+      },
+      {
+        "name": "orderId",
+        "type": "string",
+        "example": "W0222619880127",
+        "desc": "Docs-confirmed (official API docs response schema)."
+      }
     ]
   },
   {
@@ -4838,7 +5385,53 @@
       400,
       401,
       403,
+      429,
       500
+    ],
+    "response": [
+      {
+        "name": "positionId",
+        "type": "string",
+        "example": "W0222619880132",
+        "desc": "Docs-confirmed (official API docs response schema)."
+      },
+      {
+        "name": "partialResponses",
+        "type": "array",
+        "desc": "Docs-confirmed (official API docs response schema).",
+        "arrayItems": [
+          {
+            "name": "0",
+            "type": "object",
+            "desc": "Docs-confirmed (official API docs response schema).",
+            "arrayItems": [
+              {
+                "name": "uid",
+                "type": "number",
+                "example": 1778495797471240700,
+                "desc": "Docs-confirmed (official API docs response schema)."
+              },
+              {
+                "name": "status",
+                "type": "string",
+                "example": "SUCCESS",
+                "desc": "Docs-confirmed (official API docs response schema)."
+              },
+              {
+                "name": "errorMessage",
+                "type": "string",
+                "desc": "Docs-confirmed (official API docs response schema)."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "status",
+        "type": "string",
+        "example": "SUCCESS",
+        "desc": "Docs-confirmed (official API docs response schema)."
+      }
     ]
   },
   {
@@ -4885,7 +5478,40 @@
       400,
       401,
       403,
+      429,
       500
+    ],
+    "response": [
+      {
+        "name": "0",
+        "type": "object",
+        "desc": "Docs-confirmed (official API docs response schema).",
+        "arrayItems": [
+          {
+            "name": "userAccountUuid",
+            "type": "string",
+            "example": "23314e1b-d7b4-45c9-9ba2-cb0c9711c02c",
+            "desc": "Docs-confirmed (official API docs response schema).",
+            "format": "uuid"
+          },
+          {
+            "name": "deleted",
+            "type": "boolean",
+            "example": true,
+            "desc": "Docs-confirmed (official API docs response schema)."
+          },
+          {
+            "name": "errorMessage",
+            "type": "string",
+            "desc": "Docs-confirmed (official API docs response schema)."
+          },
+          {
+            "name": "tradingAccounts",
+            "type": "array",
+            "desc": "Docs-confirmed (official API docs response schema)."
+          }
+        ]
+      }
     ]
   },
   {
@@ -4911,6 +5537,8 @@
       400,
       401,
       403,
+      404,
+      429,
       500
     ]
   },
@@ -4946,7 +5574,37 @@
       400,
       401,
       403,
+      409,
+      429,
       500
+    ],
+    "response": [
+      {
+        "name": "uuid",
+        "type": "string",
+        "example": "f7290e29-0d78-4c2a-9d6a-33df21d386c0",
+        "desc": "Docs-confirmed (official API docs response schema).",
+        "format": "uuid"
+      },
+      {
+        "name": "created",
+        "type": "string",
+        "example": "2026-05-28T08:00:30.760078746Z",
+        "desc": "Docs-confirmed (official API docs response schema).",
+        "format": "date-time"
+      },
+      {
+        "name": "brokerId",
+        "type": "number",
+        "example": 0,
+        "desc": "Docs-confirmed (official API docs response schema)."
+      },
+      {
+        "name": "email",
+        "type": "string",
+        "example": "test@match-trade.com",
+        "desc": "Docs-confirmed (official API docs response schema)."
+      }
     ]
   },
   {
@@ -4972,7 +5630,34 @@
       400,
       401,
       403,
+      404,
+      429,
       500
+    ],
+    "response": [
+      {
+        "name": "userAccountUuid",
+        "type": "string",
+        "example": "1983dd47-de01-43c8-ad62-e2c15de00a26",
+        "desc": "Docs-confirmed (official API docs response schema).",
+        "format": "uuid"
+      },
+      {
+        "name": "deleted",
+        "type": "boolean",
+        "example": true,
+        "desc": "Docs-confirmed (official API docs response schema)."
+      },
+      {
+        "name": "errorMessage",
+        "type": "string",
+        "desc": "Docs-confirmed (official API docs response schema)."
+      },
+      {
+        "name": "tradingAccounts",
+        "type": "array",
+        "desc": "Docs-confirmed (official API docs response schema)."
+      }
     ]
   },
   {
@@ -5022,6 +5707,8 @@
       400,
       401,
       403,
+      404,
+      429,
       500
     ],
     "responseSource": "Official broker-api-v2 docs (Theneo) response schema; cross-checked against live-verified integrator findings 2026-07."
@@ -5073,6 +5760,8 @@
       400,
       401,
       403,
+      404,
+      429,
       500
     ],
     "responseSource": "Official broker-api-v2 docs (Theneo) response schema; cross-checked against live-verified integrator findings 2026-07."
@@ -5085,18 +5774,35 @@
     "summary": "Retrieves a paginated list of all user accounts within the authenticated broker's scope.",
     "query": [
       {
-        "name": "filters",
-        "type": "object",
-        "required": false,
-        "example": null,
-        "desc": "Filter criteria (e.g. by email, created, updated)"
-      },
-      {
         "name": "pageable",
         "type": "object",
         "required": false,
         "example": null,
         "desc": "Pagination and sorting config"
+      },
+      {
+        "name": "createdFrom",
+        "type": "string",
+        "required": false,
+        "example": null
+      },
+      {
+        "name": "createdTo",
+        "type": "string",
+        "required": false,
+        "example": null
+      },
+      {
+        "name": "updatedFrom",
+        "type": "string",
+        "required": false,
+        "example": null
+      },
+      {
+        "name": "updatedTo",
+        "type": "string",
+        "required": false,
+        "example": null
       }
     ],
     "body": [],
@@ -5170,9 +5876,65 @@
       400,
       401,
       403,
+      429,
       500
     ],
     "responseSource": "Official broker-api-v2 docs (Theneo) response schema; cross-checked against live-verified integrator findings 2026-07."
+  },
+  {
+    "section": "user-accounts",
+    "operationId": "retrieve-one-time-token-for-login",
+    "method": "POST",
+    "path": "/v1/one-time-token",
+    "summary": "Generates a one-time token (OTT) - a Single Sign-On (SSO) mechanism that lets an external system (e.g. a Client Office or other third-party tool) log a user into the platform without re-entering their trading credentials. The flow is one-way only: from the external system to the platform, never the reverse. The token is single-use and short-lived, suited for flows like deep links, support tools, and automated onboarding - anywhere a broker's backend needs to hand off an already-authenticated user to the platform. Only one token per user account is valid at once. Resending the request will disable the previously generated token even if the validity time has not passed.",
+    "query": [],
+    "body": [
+      {
+        "name": "email",
+        "type": "string",
+        "required": true,
+        "example": ""
+      },
+      {
+        "name": "validityTime",
+        "type": "string",
+        "required": false,
+        "example": "",
+        "desc": "Validity time of the one time token in ISO 8601 duration format. Should be between 30 seconds and 1 hour. If not set, token is valid for 15 minutes."
+      },
+      {
+        "name": "selectedTradingAccountLogin",
+        "type": "string",
+        "required": false,
+        "example": "",
+        "desc": "Login of the trading account that will be set after logging into the platform."
+      }
+    ],
+    "successCodes": [
+      200
+    ],
+    "errorCodes": [
+      400,
+      401,
+      403,
+      404,
+      429,
+      500
+    ],
+    "response": [
+      {
+        "name": "token",
+        "type": "string",
+        "example": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+        "desc": "Docs-confirmed (official API docs response schema)."
+      },
+      {
+        "name": "expiration",
+        "type": "string",
+        "example": "2026-07-07T08:27:17.440Z",
+        "desc": "Docs-confirmed (official API docs response schema)."
+      }
+    ]
   },
   {
     "section": "user-accounts",
@@ -5198,6 +5960,8 @@
       400,
       401,
       403,
+      404,
+      429,
       500
     ]
   }

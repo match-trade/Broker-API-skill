@@ -39,8 +39,10 @@ Ordered by how often they bite. Each: **symptom → discriminating check → fix
   don't assume `200` ⇒ unique. (Newer platform builds return `409` properly.)
 
 ## 5. Balance op "didn't apply" / applied twice
-- **Never blind-retry** deposit/withdraw/credit-in/out — they're non-idempotent and
-  return `204` with no id.
+- **Never blind-retry** deposit/withdraw/credit-in/out — they're non-idempotent.
+  Each successful call returns `{ledgerUid}`; a timed-out call gives you nothing.
+- **Check the path version**: `withdraw`, `credit-in`, `credit-out` are on `/v2/`
+  (`deposit` on `/v1/`) — the docs list them there; don't rely on the old `/v1/` paths.
 - **Discriminator**: query the ledger
   (`POST /v1/trading-accounts/trading-data/ledgers`, `types` incl. `DEPOSIT`/
   `WITHDRAWAL`/`CREDIT_IN`/`CREDIT_OUT`) for the login + time window.
@@ -56,7 +58,8 @@ Ordered by how often they bite. Each: **symptom → discriminating check → fix
 
 ## 7. Trade "succeeded" (`200`) but nothing happened / partially happened
 - Trade endpoints return an **acknowledgement**, not fill state.
-- **Discriminator**: inspect `partialResponses[]` — per-item failures live in
+- **Discriminator**: inspect the per-item array (`partialResponses[]` on `reopen`,
+  `responses[]` on `close-all`) — per-item failures live in
   **`errorMessage`** (older builds: `error`). A `200` on a bulk/close/reopen call
   can still contain failed items.
 - **Fix**: confirm via `…/trading-data/open-positions` / `…/orders-history` or the
@@ -79,7 +82,9 @@ Ordered by how often they bite. Each: **symptom → discriminating check → fix
   HTTP header; use a **TLS** channel on public hosts (port 8083).
 
 ## 10. Rate limiting
-- Default **500 req/min**. Tight polling loops trip it.
+- **120 req/min per endpoint**, **60 req/min for bulk endpoints**. Tight polling
+  loops trip it. The `429` body is `{type: "error://broker-api/rate-limit", title,
+  httpStatus: 429, detail}` (no `status`/`path`/`timestamp`).
 - **Fix**: use `*-by-ids` / bulk endpoints, widen poll intervals, and move "live"
   data to the gRPC streams instead of polling REST.
 
@@ -89,13 +94,13 @@ Ordered by how often they bite. Each: **symptom → discriminating check → fix
   (`GET /v1/user-accounts/{uuid}`) before creating the trading account.
 
 ## 12. Hitting `429` sooner than expected
-- **Symptom**: you get throttled well before you think you've sent 500
+- **Symptom**: you get throttled well before you think you've sent 120
   requests in a minute.
-- **Discriminator**: the **500 req/min** figure is a hard ceiling for the whole
-  token/broker, not a per-integration budget you can plan up to — concurrent
-  callers on the same token/broker (multiple services, retries, parallel
-  workers) share it, and bursts count against the same window even if your
-  average rate is well under 500/min. See `environments.md`.
+- **Discriminator**: the limit is a hard ceiling, not a per-integration budget
+  you can plan up to — concurrent callers on the same token/broker (multiple
+  services, retries, parallel workers) share it, bursts count against the same
+  window even if your average rate is well under the limit, and **bulk endpoints
+  have a lower 60 req/min limit**. See `environments.md`.
 - **Fix**: throttle client-side to a rate comfortably **below** the ceiling
   (don't design to run right up against it), add jittered backoff on `429`, and
   prefer the `*-by-ids` / bulk endpoints and the gRPC streams over tight polling

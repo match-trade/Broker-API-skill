@@ -18,7 +18,7 @@ risk tools, and any service integrating directly with Match-Trader.
 
 | Area | Coverage |
 |---|---|
-| REST API | All **46** endpoints — user accounts, trading accounts, balance operations, trading, trading data, prediction market |
+| REST API | All **47** endpoints — user accounts (incl. one-time-token SSO), trading accounts, balance operations, trading, trading data, prediction market |
 | gRPC streaming | All **9** server-streaming services + the full `.proto` |
 | Authentication | Bearer-token, for both REST headers and gRPC metadata |
 | Client tooling | Python client + CLI, gRPC quickstart, machine-readable endpoint catalogue |
@@ -28,7 +28,7 @@ risk tools, and any service integrating directly with Match-Trader.
 ## Quick start
 
 1. **Get a token.** Request an API token from Match-Trade IT-Support
-   (`itsupport@match-trade.com`). Use the demo environment for integration testing.
+   (`itsupport@match-trade.com`). Use the sandbox environment for integration testing.
 2. **Configure credentials.** Copy `.local.md.example` to `.local.md` and paste
    your token. (`.local.md` is git-ignored — never commit it.)
 3. **Verify connectivity** (read-only):
@@ -46,7 +46,7 @@ risk tools, and any service integrating directly with Match-Trader.
    python scripts/grpc_quickstart.py --stream equity
    ```
 
-The client defaults to the **demo** environment and refuses production hosts
+The client defaults to the **sandbox** environment and refuses production hosts
 unless you explicitly pass `--prod`.
 
 ## Layout
@@ -56,7 +56,7 @@ SKILL.md                     entry point — essentials + index
 references/                  deep documentation (read on demand)
   environments.md            base URLs, gRPC host, time, rate limit
   authentication.md          Bearer token (REST header & gRPC metadata)
-  endpoints-rest.md          all 46 REST endpoints by section
+  endpoints-rest.md          all 47 REST endpoints by section
   error-model.md             error body + status codes + retry guidance
   user-accounts.md           lifecycle, duplicate handling (409)
   trading-accounts.md        create/update + optimistic locking
@@ -80,7 +80,7 @@ assets/
 ## Conventions
 
 - Server time is **GMT (UTC+0)**; timestamps are **RFC 3339**.
-- Default rate limit is **120 requests/minute**.
+- Rate limits: **120 requests/minute per endpoint**, **60 requests/minute for bulk endpoints**.
 - All traffic must use **TLS/HTTPS**.
 
 ## Support & documentation

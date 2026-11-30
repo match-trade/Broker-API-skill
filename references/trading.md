@@ -15,7 +15,7 @@ positions, pending orders, and correction orders.
 | POST | `/v1/trading-accounts/positions/open` | `login`, `symbol`, `orderSide`, `volume` | ack (`status`, `orderId`) |
 | POST | `/v1/trading-accounts/positions/close` | `login`, `closePositions[]` | `status`, `orderId` |
 | POST | `/v1/trading-accounts/positions/close-partially` | `login`, `positionId`, `volume` | ack |
-| POST | `/v1/trading-accounts/positions/close-all` | `logins[]` | per-account results |
+| POST | `/v1/trading-accounts/positions/close-all` | `logins[]` | `responses[]` (`status`, `orderId`, `errorMessage`) |
 | POST | `/v1/trading-accounts/positions/edit` | `login`, `id` | ack |
 | POST | `/v1/trading-accounts/positions/reopen` | `login`, `positionId` | `positionId`, `partialResponses`, `status` |
 | POST | `/v1/trading-accounts/pending-order/create` | `login`, `symbol`, `orderSide`, `volume`, `activationPrice`, `type` | ack |
@@ -37,12 +37,13 @@ positions, pending orders, and correction orders.
 
 ## Partial responses — a `200` can still contain failures
 
-Bulk/multi operations (`close`, `close-all`, `reopen`, `bulk-*`) return a
-`partialResponses` array where each item can independently fail. The per-item
-failure field is **`errorMessage`** (renamed from `error` in a recent release —
-handle both if you target older builds). **Always iterate `partialResponses`** and
-treat any item with a non-empty `errorMessage` as failed, even though the HTTP
-status was `200`.
+Bulk/multi operations return per-item results where each item can independently
+fail. The array name differs per endpoint: **`reopen` → `partialResponses`**,
+**`close-all` → `responses`** (trading-account `bulk-delete` also uses
+`responses`). The per-item failure field is **`errorMessage`** (renamed from `error`
+in a recent release — handle both if you target older builds). **Always iterate the
+per-item array** and treat any item with a non-empty `errorMessage` as failed, even
+though the HTTP status was `200`.
 
 ## Symbols / instruments
 

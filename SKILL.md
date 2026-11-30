@@ -4,8 +4,8 @@ description: >
   Integrate with the Match-Trader Broker API v2 (broker-api-v2) — the REST + gRPC
   API for connecting directly to the Match-Trader trading platform. Use this skill
   to build, call, or debug broker-api-v2 requests: create and manage user accounts
-  and trading accounts, run balance operations (deposit, withdraw, credit-in,
-  credit-out), open/close/edit positions, place pending and correction orders,
+  and trading accounts, issue one-time login (SSO) tokens, run balance operations
+  (deposit, withdraw, credit-in, credit-out), open/close/edit positions, place pending and correction orders,
   query trading data (open/closed positions, orders history, ledgers, candles,
   groups, symbols, platform logs), use the Prediction Market (bets/outcomes), and
   consume the real-time gRPC streams (equity, positions, orders, quotations,
@@ -34,11 +34,11 @@ unique `brokerID` encoded in the token — you never pass it in requests.
 | Protocols | **REST** (HTTPS) + **gRPC** (HTTP/2, server-streaming) |
 | Auth | `Authorization: Bearer <token>` on every request (REST header & gRPC metadata) |
 | Base URL (prod) | `https://broker-api-v2-<clientName>.match-trader.com` |
-| Base URL (demo/UAT) | `https://broker-api-v2-demo.match-trader.com` (shared sandbox, `brokerID=0`) |
-| gRPC host (demo) | `grpc-broker-api-v2-demo.match-trader.com` (TLS on public hosts; default port 8083) |
-| REST prefix | `/v1/...` |
+| Base URL (sandbox/UAT) | `https://broker-api-v2-mtruat.match-trade.com` (shared sandbox, `brokerID=0`) |
+| gRPC host (sandbox) | `grpc-broker-api-v2-mtruat.match-trade.com` (TLS on public hosts; default port 8083) |
+| REST prefix | `/v1/...` — except `withdraw`, `credit-in`, `credit-out` on **`/v2/...`** |
 | Time | Server time is **GMT (UTC+0)**; datetimes are **RFC 3339** (e.g. `2024-01-13T09:20:04.651Z`) |
-| Rate limit | **120 requests/minute** (default) |
+| Rate limit | **120 requests/minute per endpoint**; **60/minute for bulk endpoints** (`429` above) |
 | Content-Type | `application/json` |
 
 ## The gotchas that bite (read before coding)
@@ -49,15 +49,17 @@ unique `brokerID` encoded in the token — you never pass it in requests.
    See `references/trading-accounts.md`.
 2. **Balance operations are NOT idempotent.** `deposit`, `withdraw`, `credit-in`,
    `credit-out` apply the adjustment *every* time you call them. A retry after a
-   network timeout can double-book. Use your own dedup key + reconcile.
-   See `references/balance-operations.md`.
+   network timeout can double-book. Use your own dedup key + reconcile. They return
+   `200 {ledgerUid}` — store it. `withdraw`/`credit-in`/`credit-out` live on
+   **`/v2/`**, `deposit` on `/v1/`. See `references/balance-operations.md`.
 3. **Trade endpoints return an acknowledgement, not post-trade state.** A `200`
-   means "accepted", not "filled". Bulk/multi ops return `partialResponses` where
-   individual items can fail (failure field is `errorMessage`). Confirm via
+   means "accepted", not "filled". Bulk/multi ops return per-item results
+   (`partialResponses` on `reopen`, `responses` on `close-all`) where individual
+   items can fail (failure field is `errorMessage`). Confirm via
    trading-data or the gRPC streams. See `references/trading.md`.
 4. **`accessRightsFilter` is the current filter name** (older `accessRights` /
-   `accessTypeFilter` are deprecated). `GET /v1/candles` uses `size` (0–1000), not
-   `amount`. See `references/troubleshooting.md`.
+   `accessTypeFilter` are deprecated). `GET /v1/candles` takes `size` (0–1000), not
+   `amount` (per release notes). See `references/troubleshooting.md`.
 5. **Know your `brokerID`.** The public Theneo sandbox uses `brokerID=0`, shared
    across all integrations (you'll see others' test data). A *provisioned* demo or production
    instance is scoped to your own dedicated broker. Either way the demo
@@ -79,7 +81,7 @@ unique `brokerID` encoded in the token — you never pass it in requests.
 - **Make a REST call (sandbox-default, safe):** `scripts/broker_api.py` — token
   auth, env switch, JSON error parsing, automatic retry on `version` conflict,
   pagination helper. Reads creds from `.local.md` (copy `.local.md.example`).
-- **Look up an endpoint:** `references/endpoints-rest.md` (all 46, by section) or
+- **Look up an endpoint:** `references/endpoints-rest.md` (all 47, by section) or
   `scripts/endpoints.json` (machine-readable, full field schemas).
 - **Consume a gRPC stream:** `references/grpc-streaming.md` +
   `assets/broker_api_v2.proto` + `scripts/grpc_quickstart.py`.
@@ -92,10 +94,10 @@ unique `brokerID` encoded in the token — you never pass it in requests.
 |---|---|---|
 | `references/environments.md` | Base URLs, per-broker pattern, gRPC host/port, TLS, rate limit, time | — |
 | `references/authentication.md` | Bearer token, REST header vs gRPC metadata, how to obtain/rotate | — |
-| `references/endpoints-rest.md` | All 46 REST endpoints by section (method, path, body, query, codes) | Request |
-| `references/user-accounts.md` | User-account lifecycle, duplicate/409, bulk delete, change password | Both |
+| `references/endpoints-rest.md` | All 47 REST endpoints by section (method, path, body, query, codes) | Request |
+| `references/user-accounts.md` | User-account lifecycle, duplicate/409, bulk delete, change password, one-time-token SSO | Both |
 | `references/trading-accounts.md` | Create/update, **optimistic locking**, account types, access rights, groups | Both |
-| `references/balance-operations.md` | deposit/withdraw/credit-in/out, **non-idempotency**, 204 semantics | Request |
+| `references/balance-operations.md` | deposit/withdraw/credit-in/out, **non-idempotency**, `/v2` paths, `ledgerUid` | Both |
 | `references/trading.md` | open/close/edit/reopen, pending & correction orders, ack model, partials | Both |
 | `references/trading-data.md` | Read endpoints, filters, pagination, candles (`size`≤1000), position↔ledger correlation | Both |
 | `references/prediction-market.md` | Bets/outcomes, YES/NO PRED instruments, how to trade them, worked P&L example | Both |
@@ -110,8 +112,10 @@ the reference `.md` files above point into both.
 
 ## Status codes (standard across the API)
 
-`200` OK · `204` No Content (balance ops, some updates) · `400` Bad Request
-(validation) · `401` Unauthorized (missing/invalid token) · `403` Forbidden (token
-valid, no permission/scope) · `404` Not Found (e.g. unknown user on account create)
-· `409` Conflict (duplicate / version) · `500` Internal Server Error. Error bodies
-follow `{status, title, detail, path, type?, timestamp}` — see `references/error-model.md`.
+`200` OK · `204` No Content (some updates: PUT user, change password, PATCH trading
+account) · `400` Bad Request (validation) · `401` Unauthorized (missing/invalid token)
+· `403` Forbidden (token valid, no permission/scope) · `404` Not Found (e.g. unknown
+user on account create) · `409` Conflict (duplicate / version) · `429` Too Many
+Requests (rate limit) · `500` Internal Server Error. Error bodies follow
+`{status, title, detail, path, type?, timestamp}`; `429` uses
+`{type, title, httpStatus, detail}` — see `references/error-model.md`.

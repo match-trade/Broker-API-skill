@@ -5,7 +5,42 @@ All notable changes to this skill are documented here. This project adheres to
 
 ## [Unreleased]
 
+### Added
+- `POST /v1/one-time-token` (one-time login token / SSO) in `scripts/endpoints.json`,
+  `references/endpoints-rest.md` and `references/user-accounts.md` — body, response,
+  redemption URL, single-active-token rule, permission + IP-whitelist gates.
+- `429 Too Many Requests` documented on every endpoint, with its distinct body shape
+  `{type, title, httpStatus, detail}`; `404`/`409` added where the docs list them
+  (incl. `409 trading-account/already-exists` on create trading account).
+- Response schemas for the write endpoints that had none (create/delete user & trading
+  account, bulk-deletes, balance operations, all trading endpoints).
+- New response fields: `financeInfo.netBalance`, `trailingDistance` (positions,
+  orders history), `partials[].oldPartialVolume`, candle `tickCount`.
+
+### Changed
+- Synced with Broker API v2 docs v1.3 (published 2026-11-23).
+- **`withdraw`, `credit-in`, `credit-out` moved to `/v2/...`** (`deposit` stays on `/v1/`).
+- **Balance operations return `200 {"ledgerUid": "..."}`** instead of an empty `204`;
+  reconciliation guidance now uses the returned `ledgerUid`. The docs list `204` for
+  `credit-out` while documenting the same body — both are accepted.
+- Sandbox host is now `broker-api-v2-mtruat.match-trade.com` /
+  `grpc-broker-api-v2-mtruat.match-trade.com` (scripts, snippets, `.local.md.example`,
+  references). `scripts/broker_api.py` treats both the new and the old sandbox host as
+  non-production.
+- Rate limits: 120 req/min **per endpoint** and **60 req/min for bulk endpoints**
+  (stale 500/min mentions removed; `RATE_LIMIT_PER_MIN` corrected).
+- `GET /v1/user-accounts` query is `pageable`, `createdFrom`, `createdTo`,
+  `updatedFrom`, `updatedTo` (was a generic `filters`).
+- Per-item bulk result arrays named per endpoint: `partialResponses` (reopen) vs
+  `responses` (close-all, trading-account bulk-delete).
+
 ### Fixed
+- `assets/broker_api_v2.proto`: `map&lt;…&gt;` HTML entities replaced with `map<…>` —
+  the proto did not compile.
+- `scripts/endpoints.json` still used the deprecated `accessRights` /
+  `accessTypeFilter` names; now `accessRightsFilter` everywhere, matching the docs.
+- `assets/snippets/auth.curl.sh`: removed a stray `e` line (aborted the script under
+  `set -e`) and fixed the `/v1/usr-accounts` typo.
 - **All response example files (`assets/examples/*_response.json`) and every `response`
   schema in `scripts/endpoints.json` regenerated from the official broker-api-v2 docs
   response schemas** (cross-checked against live-verified integrator captures). The previous

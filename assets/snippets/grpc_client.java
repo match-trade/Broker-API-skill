@@ -19,7 +19,7 @@ public class grpc_client {
 
   // ---------- REST ----------
   static HttpResponse<String> rest(String method, String path, String jsonBody) throws Exception {
-    String base  = System.getenv().getOrDefault("MTR_BASE", "https://broker-api-v2-demo.match-trader.com");
+    String base  = System.getenv().getOrDefault("MTR_BASE", "https://broker-api-v2-mtruat.match-trade.com");
     String token = System.getenv("MTR_TOKEN");
     HttpRequest.BodyPublisher pub = (jsonBody == null)
         ? HttpRequest.BodyPublishers.noBody()
@@ -34,12 +34,12 @@ public class grpc_client {
         .send(req, HttpResponse.BodyHandlers.ofString());
     if (res.statusCode() >= 400)        // body = {status,title,detail,path,timestamp}
       throw new RuntimeException("HTTP " + res.statusCode() + ": " + res.body());
-    return res;                          // 204 -> empty body (balance ops)
+    return res;                          // 204 -> empty body (some updates)
   }
 
   // ---------- gRPC: consume the equity stream ----------
   static void equityStream() {
-    String host  = System.getenv().getOrDefault("MTR_GRPC_HOST", "grpc-broker-api-v2-demo.match-trader.com");
+    String host  = System.getenv().getOrDefault("MTR_GRPC_HOST", "grpc-broker-api-v2-mtruat.match-trade.com");
     String token = System.getenv("MTR_TOKEN");
 
     ManagedChannel channel = ManagedChannelBuilder

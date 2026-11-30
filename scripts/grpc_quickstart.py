@@ -12,7 +12,7 @@ Requirements:
 Creds from env (or .local.md via broker_api.py): MTR_TOKEN, optional MTR_GRPC_HOST.
 
 Usage:
-    python grpc_quickstart.py                 # equity stream on the demo host
+    python grpc_quickstart.py                 # equity stream on the sandbox host
     python grpc_quickstart.py --stream positions --logins 149937
     python grpc_quickstart.py --stream quotations --symbols EURUSD,GBPUSD
 
@@ -25,7 +25,7 @@ import argparse, importlib, os, subprocess, sys, tempfile, time
 HERE = os.path.dirname(os.path.abspath(__file__))
 PROTO = os.path.normpath(os.path.join(HERE, "..", "assets", "broker_api_v2.proto"))
 PROTO_DIR = os.path.dirname(PROTO)
-DEFAULT_HOST = os.environ.get("MTR_GRPC_HOST", "grpc-broker-api-v2-demo.match-trader.com")
+DEFAULT_HOST = os.environ.get("MTR_GRPC_HOST", "grpc-broker-api-v2-mtruat.match-trade.com")
 PORT = int(os.environ.get("MTR_GRPC_PORT", "8083"))
 
 # rpc -> (Service stub class, method name, Request class, request-builder)

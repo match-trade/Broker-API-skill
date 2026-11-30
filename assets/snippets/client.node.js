@@ -29,7 +29,7 @@ class BrokerApi {
       },
       body: body === undefined ? undefined : JSON.stringify(body),
     });
-    if (res.status === 204) return null;                 // balance ops / some updates
+    if (res.status === 204) return null;                 // some updates (PATCH/PUT)
     const text = await res.text();
     const data = text ? JSON.parse(text) : null;
     if (!res.ok) throw new BrokerApiError(res.status, data); // includes 409 (dup/version)
@@ -64,7 +64,7 @@ class BrokerApi {
 (async () => {
   if (!process.env.MTR_TOKEN) return;
   const api = new BrokerApi(
-    process.env.MTR_BASE ?? "https://broker-api-v2-demo.match-trader.com",
+    process.env.MTR_BASE ?? "https://broker-api-v2-mtruat.match-trade.com",
     process.env.MTR_TOKEN,
   );
   console.log("groups:", await api.get("/v1/group-names"));
